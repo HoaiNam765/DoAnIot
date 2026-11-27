@@ -1,0 +1,161 @@
+# Kịch bản demo và bảng kiểm thử – Nhóm N21
+
+Từ 21/11/2026, cổng **chỉ mở khi thẻ RFID hợp lệ VÀ khuôn mặt khớp chủ thẻ**. Thiếu một trong hai thì không mở:
+
+- Sinh viên chưa đăng ký khuôn mặt bị từ chối.
+- Trang Giám sát cổng không còn tự mở cổng bằng khuôn mặt.
+- Mất Node-RED thì ESP32 (firmware v6) cũng không mở.
+
+Riêng nút **Mở cổng từ xa** là giám thị mở tay, không tính là điểm danh.
+
+Tài liệu này dùng để chạy hệ thống, thêm sinh viên mới, quay video demo và điền **kết quả thật** vào bảng kiểm thử. Chưa chạy thì để trống, không ghi trước.
+
+## 1. Chạy hệ thống (mỗi lần demo)
+
+1. **Node-RED** (Terminal 1):
+   - Chạy `cd C:\IOT\Project\NodeRED_N21`, rồi `npm start`.
+   - Chờ hai dòng `Server now running at http://127.0.0.1:1880/` và `Connected to broker`.
+   - Không đóng cửa sổ này.
+2. **Camera AI** (Terminal 2):
+   - Chạy `cd C:\IOT\Project\CameraAI_N21`, rồi `.venv\Scripts\python.exe camera_ao.py --khong-cua-so`.
+   - Chờ dòng `Da mo webcam 0` và dòng `MQTT ket noi ... Success`.
+3. **ESP32 trên Wokwi** (VS Code):
+   - Mở thư mục `Wokwi_N21_VSCode`, bấm **Build** của PlatformIO, rồi `F1` → **Wokwi: Start Simulator**.
+   - Serial phải hiện `He thong san sang (firmware v6 - the + khuon mat)`.
+4. **Dashboard**:
+   - Mở http://127.0.0.1:1880/dashboard và đăng nhập. Tài khoản và mật khẩu nằm ở mục `dashboard` trong `NodeRED_N21/bi_mat.json`.
+   - Trang **Thiết bị & RFID** phải báo gate01 và cam01 đều online.
+   - Trình soạn flow (để xem hoặc chụp flow) ở http://127.0.0.1:1880.
+5. **Đo thời gian** (tuỳ chọn, Terminal 3): chạy `cd C:\IOT\Project\NodeRED_N21`, rồi `..\CameraAI_N21\.venv\Scripts\python.exe kiem_thu\do_thoi_gian.py` (xem mục 7).
+
+Tắt hệ thống: `Ctrl + C` ở từng Terminal, rồi `F1` → **Wokwi: Stop Simulator**.
+
+## 2. Thẻ ảo trên Wokwi
+
+Quẹt thẻ: bấm vào RC522, chọn thẻ (hoặc gõ phím tắt), rồi bấm **Tap** (phím `t`).
+
+| Thẻ (phím) | UID | Sinh viên hiện tại |
+|---|---|---|
+| Blue (`b`) | `01:02:03:04` | N21_01 – Đặng Hoài Nam |
+| Green (`g`) | `11:22:33:44` | N21_02 – Bùi Phụ Nhiên |
+| Yellow (`y`) | `55:66:77:88` | N21_03 – Nguyễn Nhật Trường |
+| Red (`r`) | `AA:BB:CC:DD` | Không có trong CSDL, dùng để demo thẻ lạ |
+| NFC Tag (`n`) | `04:11:22:33:44:55:66` | **Còn trống**, dùng cho sinh viên mới |
+| Key Fob (`k`) | `C0:FF:EE:99` | **Còn trống**, dùng cho sinh viên mới |
+
+## 3. Thêm sinh viên mới vào thẻ RFID
+
+1. Chọn một thẻ còn trống, ví dụ Key Fob `C0:FF:EE:99`.
+2. Vào **Quản lý thi** → **Thêm / sửa sinh viên**. Nhập MSSV, họ tên, và điền `C0:FF:EE:99` vào ô **Mã thẻ RFID** (giữ dấu `:`). Bấm lưu.
+3. Vào **Quản lý thi** → **Đăng ký khuôn mặt**:
+   - Tìm và chọn đúng sinh viên đó, bấm **Bật camera đăng ký**.
+   - Chính người đó đứng trước webcam (chỉ một người trong khung), bấm **Chụp 20 ảnh khuôn mặt**, nhìn thẳng rồi xoay nhẹ đầu.
+   - Chờ báo đã lưu, rồi bấm **Tắt camera**.
+4. Vào **Quản lý thi** → **Đăng ký dự thi**: chọn một ca chưa bắt đầu và chọn sinh viên.
+5. Kiểm tra ở trang **Thông tin sinh viên**: có mã thẻ, khuôn mặt "Đã đăng ký" và có ảnh.
+6. Thử: người đó nhìn vào webcam, quẹt Key Fob (`k` rồi `t`) → LCD `NHIN VAO CAMERA` → khớp thì cổng mở.
+
+Lưu ý:
+- Mỗi thẻ chỉ gán cho một sinh viên.
+- Mỗi người chỉ đăng ký một MSSV. Một khuôn mặt nằm dưới nhiều MSSV sẽ làm dữ liệu rối.
+- Muốn đổi thẻ cho một sinh viên: lưu lại cùng MSSV với mã thẻ mới. Xoá sinh viên ở form **Xóa sinh viên**.
+
+## 4. Chuẩn bị ca demo
+
+- **Tạo ca thi** (trang Quản lý thi): môn "Demo IoT N21", ngày hôm nay, bắt đầu sau 5–10 phút, kết thúc sau giờ bắt đầu 60 phút, phòng `A104`.
+- **Đăng ký dự thi**: đăng ký N21_01 (Blue), N21_02 (Green), và sinh viên mới nếu có. **Không** đăng ký N21_03 (Yellow).
+- **Không bấm "Đặt lại ca demo"**: nút này xoá điểm danh và đăng ký của ca 1, 2.
+- **Luật giờ ca**:
+  - Được vào từ 30 phút trước giờ bắt đầu.
+  - Vào trước giờ bắt đầu ghi `HOP_LE`; trễ tối đa 15 phút ghi `MUON`; trễ hơn thì bị từ chối.
+  - Đăng ký dự thi chỉ làm được trước giờ bắt đầu.
+
+## 5. Trình tự demo (video 6–8 phút)
+
+Kịch bản viết cho trường hợp chỉ có Nam đứng trước webcam. Nên chia màn hình: bên trái VS Code (mạch Wokwi và Serial), bên phải Dashboard.
+
+| Bước | Mã | Thao tác | Kết quả mong đợi |
+|---|---|---|---|
+| Mở đầu | – | Giới thiệu kiến trúc 4 tầng, mạch Wokwi, các trang Dashboard | – |
+| 1 | T01 | Wokwi đang chạy, mở trang **Thiết bị & RFID** | gate01 và cam01 đều online |
+| 2 | T02 | Quẹt thẻ **Red** | `THE_LA`: LCD `THE KHONG HOP LE`, đèn đỏ, bíp 3 lần; có cảnh báo |
+| 3 | T03 | Quẹt thẻ **Yellow** | `SAI_CA`: LCD `SAI CA THI! / Hom nay ko co ca`; có cảnh báo |
+| 4 | T04 | Nam nhìn camera, quẹt thẻ **Green** (thẻ của Nhiên) | LCD `NHIN VAO CAMERA`, rồi `SAI_NGUOI` (LCD `SAI NGUOI!`); cảnh báo nghi thi hộ kèm ảnh |
+| 5 | T05 | Nam nhìn camera, quẹt thẻ **Blue**; khi cổng mở, bấm **Simulate motion** ở PIR | Mặt khớp → LCD `MOI VAO / DANG HOAI NAM`, servo mở; PIR thấy người → cổng đóng sau khoảng 1 giây |
+| 6 | T06 | Quẹt thẻ **Blue** lần nữa | `DA_DIEM_DANH`, bíp 1 lần, cổng không mở |
+| 7 | T07 | Quẹt thẻ của sinh viên chưa đăng ký khuôn mặt (ví dụ Key Fob đã gán thẻ nhưng chưa chụp mặt) | `CHUA_DANG_KY_MAT`: LCD `CHUA CO MAU MAT`, không mở |
+| 8 | T08 | Tắt camera (`Ctrl + C` ở Terminal 2), quẹt thẻ **Green** | cam01 offline kèm cảnh báo; sau 10 giây `CAMERA_LOI`, không mở. Sau bước này bật lại camera |
+| 9 | T09 | Nếu có người thứ hai: đăng ký khuôn mặt cho sinh viên mới (mục 3), người đó quẹt Key Fob | Mặt khớp → cổng mở |
+| 10 | T10 | Bấm **Mở cổng từ xa** | LCD `MOI VAO / MO TU XA`, cổng tự đóng sau 10 giây (giám thị mở tay, không tính điểm danh) |
+| 11 | T11 | **Pause Simulation** khoảng 30 giây rồi **Resume** | gate01 offline kèm cảnh báo, rồi online lại |
+| 12 | T12 | Mở **Điểm danh theo ca**, chọn ca Demo | N21_01 "Đã vào" kèm giờ vào; N21_02 "Chưa vào" |
+| 13 | T14 | Tắt Node-RED (`Ctrl + C` ở Terminal 1), quẹt thẻ **Blue** | Sau 5 giây LCD `MAT KET NOI / Goi giam thi`, không mở. Bật lại Node-RED |
+| Kết | – | Tóm tắt: cổng chỉ mở khi đủ thẻ + khuôn mặt; luồng lên (thiết bị → Dashboard) và luồng xuống (Dashboard → servo) | – |
+
+Nếu đã bật Telegram, quay thêm màn hình điện thoại lúc nhận cảnh báo. Lúc ca bắt đầu và sau khi ca kết thúc, Telegram cũng gửi tin báo sĩ số.
+
+## 6. Bảng kiểm thử (đã điền)
+
+Minh chứng: lưu ảnh vào `Nop_cuoi_N21/minh_chung/`, đặt tên theo mã (ví dụ `T05_the_va_mat.png`), hoặc ghi mốc giây trong video.
+
+Đã chạy ngày 27–28/11/2026 với firmware v6 trên Wokwi web, Node-RED, SQLite và webcam (khuôn mặt thật của Nam). Ảnh ở `minh_chung/28-11_Kiem_thu_toan_trinh/`, video `N21_Demo_CongThi_RFID_CameraAI.mp4`.
+
+| Mã | Nội dung | Luật / tầng | Kết quả mong đợi | Kết quả thực tế | Đạt? | Minh chứng |
+|---|---|---|---|---|---|---|
+| T01 | Kết nối thiết bị | Tầng 1–2 | gate01, cam01 online | gate01 online 23:55, cam01 online 00:09 | Đạt | `T01_ket_noi_Dashboard.png` |
+| T02 | Thẻ lạ | R1 | `THE_LA`, cảnh báo | LCD `THE KHONG HOP LE`, bíp 3 lần, ghi `THE_LA` | Đạt | `T02_the_la_Wokwi.png` |
+| T03 | Thẻ không có ca | R1, R4 | `SAI_CA`, cảnh báo | LCD `SAI CA THI! / Hom nay ko co ca` | Đạt | `T03_sai_ca_Wokwi.png` |
+| T04 | Cầm thẻ người khác | Thẻ + mặt | `SAI_NGUOI`, cảnh báo kèm ảnh | LCD `SAI NGUOI!`, điểm 0,334 (giống N21_01) | Đạt | `T04_sai_nguoi_Wokwi.png` |
+| T05 | Thẻ hợp lệ, mặt khớp, rồi PIR | R1, R3, thẻ + mặt | Mở; đóng khoảng 1 s sau PIR; ghi giờ vào | Mặt khớp 0,719, mở; PIR → đóng; giờ vào 00:10:34 | Đạt | `T05_the_va_mat_mo_cong_Wokwi.png` |
+| T06 | Quẹt lại khi đã vào | Chống trùng | `DA_DIEM_DANH`, không mở | LCD `DA DIEM DANH`, bíp 1 lần | Đạt | `T06_da_diem_danh_Wokwi.png` |
+| T07 | Sinh viên chưa đăng ký mặt | Thẻ + mặt | `CHUA_DANG_KY_MAT`, không mở | LCD `CHUA CO MAU MAT`, không mở | Đạt | `T07_chua_dang_ky_mat_Wokwi.png` |
+| T08 | Camera ngừng phản hồi | Bất thường, R5 | cam01 offline; `CAMERA_LOI` sau 10 s | cam01 offline; sau 11,2 s `LOI CAMERA` | Đạt | `T08_camera_loi_Wokwi.png` |
+| T09 | Sinh viên mới (thẻ mới + đăng ký mặt) | Tầng 4 | Quẹt thẻ mới, mặt khớp → mở | Thêm SV + chụp 20 ảnh trên Dashboard; Key Fob → mặt khớp 0,704, mở | Đạt | `T09_T13_sv_moi_muon_Wokwi.png` |
+| T10 | Mở cổng từ xa | Downlink, R3 | Mở; tự đóng sau 10 s | LCD `MOI VAO / MO TU XA`, tự đóng sau 10 s | Đạt | `T10_mo_cong_tu_xa_Wokwi.png` |
+| T11 | Mất kết nối cổng | R5 (LWT) | offline → online | offline sau 21 s, online lại 14 s sau khi chạy tiếp | Đạt | `T11_mat_ket_noi_Dashboard.png` |
+| T12 | Tra cứu điểm danh | Tầng 4 | Đúng danh sách và giờ vào | N21_01 Đã vào 00:10:34; 2 SV Chưa vào | Đạt | `T12_diem_danh_theo_ca_Dashboard.png` |
+| T13 | Đến muộn (tuỳ chọn) | R2 | Trễ ≤ 15 phút: `MUON` (vẫn phải khớp mặt); trễ hơn: từ chối | Trễ 14 phút: `MUON 14 PHUT`, mở; trễ 17 phút: `QUA GIO VAO THI` | Đạt | `T09_T13_*.png`, `T13_qua_muon_Wokwi.png` |
+| T14 | Node-RED tắt | Dự phòng | Sau 5 s LCD `MAT KET NOI`, không mở | Sau 5 s `MAT KET NOI`, không mở | Đạt | `T14_mat_Node-RED_Wokwi.png` |
+| T15 | Báo cáo ca qua Telegram (tuỳ chọn) | Tầng 4 | Tin báo sĩ số lúc bắt đầu và kết thúc ca | Chưa chạy: chưa tạo bot | Chưa kiểm được | – |
+
+Lưu ý: trên Wokwi, thẻ ảo **NFC Tag** chỉ đọc được 4 byte đầu (`04:11:22:33`). Muốn dùng thẻ này cho sinh viên mới thì điền mã `04:11:22:33`; Key Fob `C0:FF:EE:99` dùng bình thường.
+
+## 7. Đo số liệu cho báo cáo
+
+**A. Thời gian phản hồi.** Để `do_thoi_gian.py` chạy suốt buổi demo. Khi dừng (`Ctrl + C`), công cụ in bảng thống kê và lưu CSV vào `NodeRED_N21/kiem_thu/ket_qua_do/`. Có hai chỉ số:
+- Quẹt thẻ → lệnh mở/từ chối (đã gồm thời gian camera xác minh mặt).
+- Yêu cầu chụp → kết quả xác minh 1:1.
+
+Các mốc thời gian lấy tại laptop khi bản tin đi qua broker HiveMQ, nên số đo đã gồm thời gian truyền mạng.
+
+**B. Tỷ lệ xác minh đúng.** Phần này không cần quẹt thẻ: công cụ tự gửi yêu cầu chụp cho camera. Chỉ cần camera đang chạy, Node-RED có thể tắt.
+1. Nam đứng trước webcam, chạy `..\CameraAI_N21\.venv\Scripts\python.exe kiem_thu\do_thoi_gian.py --nguoi N21_01 --chup N21_01 --so-lan 10`. Giữa các lần, đổi góc mặt hoặc ánh sáng. Kết quả đúng là "khớp".
+2. Vẫn Nam đứng đó, chạy `... --nguoi N21_01 --chup N21_02 --so-lan 5` (so với mẫu của người khác). Kết quả đúng là "không khớp".
+3. Ghi lại số lần đúng, sai, không thấy mặt và điểm trung bình từ bảng công cụ in ra.
+
+Kết quả đo ngày 28/11/2026 (CSV `kiem_thu/ket_qua_do/do_20261128_*.csv`):
+
+| Người thật | So với mẫu | Điều kiện | Số lần | Đúng | Sai | Không thấy mặt | Điểm TB khi khớp |
+|---|---|---|---|---|---|---|---|
+| N21_01 | N21_01 | Đủ sáng, nhìn thẳng, xoay nhẹ | 10 | 10 | 0 | 0 | 0,714 |
+| N21_01 | N21_01 | Thiếu sáng / nghiêng | 5 | 5 | 0 | 0 | 0,675 |
+| N21_01 | N21_02 | Đủ sáng | 5 | 5 | 0 | 0 | – |
+
+Thời gian: quẹt thẻ → lệnh có so mặt trung bình 934 ms (3 lần, 917–959); không qua camera 168 ms (6 lần); chụp → kết quả xác minh 1:1 trung bình 385 ms (20 lần, 236–619).
+
+## 8. Bật Telegram (làm một lần, trước buổi demo)
+
+1. Trên Telegram, nhắn `@BotFather` lệnh `/newbot`, đặt tên bot, nhận **token**.
+2. Nhắn một tin bất kỳ cho bot, hoặc thêm bot vào nhóm chat của 3 bạn rồi nhắn trong nhóm.
+3. Mở `https://api.telegram.org/bot<TOKEN>/getUpdates` trên trình duyệt, lấy số ở `"chat":{"id": ...}` (nếu là nhóm thì số này âm).
+4. Điền vào `NodeRED_N21/bi_mat.json`: `"telegram": {"token": "<TOKEN>", "chat_id": "<ID>"}`, rồi khởi động lại Node-RED.
+5. Thử: quẹt thẻ Red → điện thoại nhận `[N21 Cong thi] The la - cong gate01 ...`. Cảnh báo nghi thi hộ sẽ kèm ảnh.
+
+Không gửi token cho ai và không nộp `bi_mat.json`.
+
+## 9. Mẹo quay video
+
+- Chạy thử một lần trước, rồi tạo ca mới để quay lại từ đầu với dữ liệu sạch.
+- Quay toàn màn hình 1080p bằng Snipping Tool (`Win + Shift + R`) hoặc OBS. Thuyết minh hoặc chèn chữ ngắn cho từng bước theo mã test.
+- Đặt tên video `N21_Demo_CongThi_RFID_CameraAI.mp4`. Không để lộ mật khẩu hay token trên màn hình.
+- Dữ liệu đã dọn ngày 20/11/2026: chỉ N21_01, N21_02, N21_03 còn mẫu khuôn mặt (xem `sao_luu/don_du_lieu_20261120/KHOI_PHUC.md`).

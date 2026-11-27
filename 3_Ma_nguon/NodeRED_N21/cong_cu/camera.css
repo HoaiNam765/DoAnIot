@@ -1,0 +1,37 @@
+.n21-camera {font-family:inherit;color:#172435;padding:4px;line-height:1.5}
+.n21-camera h2 {font-size:1.5rem;margin:0 0 6px;font-weight:750;letter-spacing:-.03em}
+.n21-camera h3 {font-size:1.08rem;margin:0 0 14px;font-weight:700}
+.n21-camera p {margin:6px 0 14px}
+.n21-heading {display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+.n21-camera a {color:#087b5a;font-weight:650;text-decoration:none}
+.n21-health {display:flex;gap:20px;flex-wrap:wrap;background:#f3f7f7;padding:10px 14px;border-radius:9px;margin-bottom:18px;font-size:.88rem}
+.n21-camera .ok {color:#087f5b}.n21-camera .warn {color:#9a5b05}
+.n21-top {display:grid;grid-template-columns:minmax(240px,1fr) minmax(300px,2fr);gap:20px}
+.n21-panel {border:1px solid #dce4e8;background:white;border-radius:12px;padding:20px}
+.n21-camera input,.n21-camera select {width:100%;padding:10px 12px;border:1px solid #bdcbd4;border-radius:7px;background:#fff;color:#172435;font:inherit;min-height:44px}
+.n21-camera input:focus,.n21-camera select:focus,.n21-camera button:focus-visible {outline:3px solid #a1dfce;outline-offset:2px}
+.n21-camera button {border:1px solid #bdcbd4;border-radius:7px;padding:9px 14px;background:white;color:#213b4c;font:inherit;cursor:pointer;min-height:42px}
+.n21-camera button:disabled {opacity:.5;cursor:not-allowed}.n21-camera button.primary {background:#07825e;border-color:#07825e;color:white;font-weight:650}
+.n21-camera .n21-exam {display:flex;flex-direction:column;align-items:flex-start;text-align:left;width:100%;gap:5px;margin:9px 0;padding:13px}
+.n21-camera .n21-exam.selected {border:2px solid #07825e;background:#edf9f5;opacity:1}
+.n21-exam span,.n21-exam small {font-size:.84rem}.n21-exams {max-height:390px;overflow:auto;margin-top:14px}
+.n21-muted {color:#687b88;font-size:.86rem}.n21-preview {position:relative;background:#102433;border-radius:10px;aspect-ratio:16/9;max-height:330px;overflow:hidden;margin:15px 0;display:flex;justify-content:center;align-items:center}
+.n21-preview img {height:100%;width:100%;object-fit:contain}.n21-preview-label {position:absolute;color:#d2e1e7;padding:12px;text-align:center}
+.n21-actions {display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}
+.n21-alert {border-radius:8px;padding:13px 16px;margin:12px 0;background:#eaf1fb;color:#234d77;border-left:4px solid #4074b1}
+.n21-alert small {display:block;margin-top:5px}.n21-alert.success {background:#e8f8ef;color:#136d46;border-color:#15945d}.n21-alert.error {background:#fff0ee;color:#a52f27;border-color:#cf4539}
+.n21-roster {margin-top:20px}.n21-count {font-size:.95rem}.n21-count b {color:#087f5b;font-size:1.3rem}
+.n21-table-wrap {overflow:auto;margin-top:14px}.n21-camera table {border-collapse:collapse;width:100%;text-align:left;font-size:.92rem}
+.n21-camera th {background:#f4f7f8;color:#526774;font-size:.8rem;font-weight:700;white-space:nowrap}
+.n21-camera th,.n21-camera td {padding:13px 14px;border-bottom:1px solid #e4ebee;vertical-align:middle}.n21-camera td {white-space:nowrap}
+.n21-badge {display:inline-block;border-radius:20px;background:#f0f3f5;color:#687986;padding:4px 10px;font-size:.8rem}.n21-badge.present {background:#dff4e9;color:#087448}.n21-badge.review {background:#fff0cf;color:#8e5705}
+.n21-form-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:18px 0}.n21-form-grid label {display:flex;flex-direction:column;gap:7px;font-weight:600;font-size:.9rem}
+.n21-date-filters {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}.n21-date-filters label{display:flex;flex-direction:column;gap:5px;font-size:.85rem;font-weight:600}.n21-date-filters input{min-width:0}
+.n21-badge.CHUAN_BI_MO{background:#e8f0ff;color:#295d98}.n21-badge.DANG_MO{background:#dff4e9;color:#087448}.n21-badge.DA_DONG{background:#f0f1f4;color:#596779}.n21-badge.LOI_LICH{background:#fff0ee;color:#a52f27}
+.n21-stats {display:flex;gap:50px;margin:15px 0}.n21-stats div {display:flex;flex-direction:column}.n21-stats b {font-size:1.9rem}.n21-stats span {font-size:.85rem;color:#687986}
+.n21-field {display:flex;flex-direction:column;gap:9px;font-size:.9rem;font-weight:600}
+.n21-camera progress {width:100%;height:14px;margin-top:10px;accent-color:#07825e}
+.n21-saved-photo {display:flex;gap:18px;align-items:center;margin:16px 0}.n21-saved-photo img {width:96px;height:96px;border-radius:9px;object-fit:cover}
+.n21-student-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px}
+.n21-student-card {display:flex;align-items:flex-start;gap:18px}.n21-portrait {width:112px;height:112px;flex-shrink:0;border-radius:10px;overflow:hidden;background:#edf2f5;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.78rem;color:#687b88}.n21-portrait img {width:100%;height:100%;object-fit:cover}.n21-portrait span {padding:10px}.n21-student-detail {min-width:0;overflow-wrap:anywhere}.n21-student-detail h3 {margin-bottom:10px}.n21-student-detail dl {margin-bottom:10px}.n21-student-detail dt {font-size:.75rem;color:#687b88}.n21-student-detail dd {margin:0 0 8px;font-size:.92rem}.n21-student-detail a {font-size:.84rem}
+@media(max-width:800px){.n21-top{grid-template-columns:1fr}.n21-panel{padding:14px}.n21-exams{max-height:230px}.n21-stats{gap:25px}.n21-heading{align-items:flex-start}.n21-camera h2{font-size:1.25rem}}

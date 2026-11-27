@@ -1,0 +1,595 @@
+﻿ets Jul 29 2019 12:21:46
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1156
+load:0x40078000,len:11456
+ho 0 tail 12 room 4
+load:0x40080400,len:2972
+entry 0x400805dc
+He thong san sang (firmware v6 - the + khuon mat). Quet the roi nhin vao camera.
+Dang ket noi Wi-Fi Wokwi-GUEST...
+Wi-Fi OK, IP: 10.10.0.2
+Dang ket noi MQTT broker.hivemq.com...
+MQTT OK
+Da dang ky nhan lenh (QoS 1): n21/gate01/cmd
+[MQTT nhan] n21/gate01/cmd  day khong phai JSON
+   -> JSON loi, bo qua: InvalidInput
+[MQTT nhan] n21/gate01/cmd  {"act": "abc"}
+   -> Lenh khong ho tro, bo qua: abc
+[MQTT nhan] n21/gate01/cmd  {"act": "open"}
+   -> LENH MO CONG TU XA
+[Trang thai] CHO -> MO_CONG
+   Het thoi gian -> tu dong cong
+[Trang thai] MO_CONG -> CHO
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+Dang ket noi MQTT broker.hivemq.com...
+MQTT OK
+Da dang ky nhan lenh (QoS 1): n21/gate01/cmd
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+Quet the: AA:BB:CC:DD
+[MQTT gui] n21/gate01/rfid  {"uid":"AA:BB:CC:DD","ma_yc":56202}
+[Trang thai] CHO -> CHO_DUYET
+[MQTT nhan] n21/gate01/cmd  {"act":"deny","d1":"THE KHONG HOP LE","d2":"Lien he giam thi","bip":3,"ma_yc":56202}
+   -> NODE-RED TU CHOI
+[Trang thai] CHO_DUYET -> BAO_LOI
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[Trang thai] BAO_LOI -> CHO
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"open","d1":"MOI VAO","d2":"MO TU XA"}
+   -> LENH MO CONG TU XA
+[Trang thai] CHO -> MO_CONG
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+   Het thoi gian -> tu dong cong
+[Trang thai] MO_CONG -> CHO
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+Dang ket noi MQTT broker.hivemq.com...
+MQTT loi, ma = -4 -> thu lai sau 5 s
+Dang ket noi MQTT broker.hivemq.com...
+MQTT OK
+Da dang ky nhan lenh (QoS 1): n21/gate01/cmd
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+Quet the: 55:66:77:88
+[MQTT gui] n21/gate01/rfid  {"uid":"55:66:77:88","ma_yc":56203}
+[Trang thai] CHO -> CHO_DUYET
+[MQTT nhan] n21/gate01/cmd  {"act":"deny","d1":"SAI CA THI!","d2":"Hom nay ko co ca","bip":3,"ma_yc":56203}
+   -> NODE-RED TU CHOI
+[Trang thai] CHO_DUYET -> BAO_LOI
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[Trang thai] BAO_LOI -> CHO
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+Quet the: 04:11:22:33
+[MQTT gui] n21/gate01/rfid  {"uid":"04:11:22:33","ma_yc":56204}
+[Trang thai] CHO -> CHO_DUYET
+[MQTT nhan] n21/gate01/cmd  {"act":"deny","d1":"THE KHONG HOP LE","d2":"Lien he giam thi","bip":3,"ma_yc":56204}
+   -> NODE-RED TU CHOI
+[Trang thai] CHO_DUYET -> BAO_LOI
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[Trang thai] BAO_LOI -> CHO
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+Quet the: 04:11:22:33
+[MQTT gui] n21/gate01/rfid  {"uid":"04:11:22:33","ma_yc":56205}
+[Trang thai] CHO -> CHO_DUYET
+[MQTT nhan] n21/gate01/cmd  {"act":"deny","d1":"CHUA CO MAU MAT","d2":"Lien he giam thi","bip":3,"ma_yc":56205}
+   -> NODE-RED TU CHOI
+[Trang thai] CHO_DUYET -> BAO_LOI
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[Trang thai] BAO_LOI -> CHO
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+Quet the: 11:22:33:44
+[MQTT gui] n21/gate01/rfid  {"uid":"11:22:33:44","ma_yc":56206}
+[Trang thai] CHO -> CHO_DUYET
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"wait","ma_yc":56206,"d1":"NHIN VAO CAMERA","d2":"Dang xac minh..","them_ms":12000}
+   -> Node-RED dang xac minh khuon mat, cho them
+[MQTT nhan] n21/gate01/cmd  {"act":"deny","d1":"SAI NGUOI!","d2":"Goi giam thi","bip":3,"ma_yc":56206}
+   -> NODE-RED TU CHOI
+[Trang thai] CHO_DUYET -> BAO_LOI
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[Trang thai] BAO_LOI -> CHO
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+Quet the: 01:02:03:04
+[MQTT gui] n21/gate01/rfid  {"uid":"01:02:03:04","ma_yc":56207}
+[Trang thai] CHO -> CHO_DUYET
+[MQTT nhan] n21/gate01/cmd  {"act":"wait","ma_yc":56207,"d1":"NHIN VAO CAMERA","d2":"Dang xac minh..","them_ms":12000}
+   -> Node-RED dang xac minh khuon mat, cho them
+[MQTT nhan] n21/gate01/cmd  {"act":"open","d1":"MOI VAO","d2":"DANG HOAI NAM","ma_yc":56207}
+   -> NODE-RED CHO VAO
+[Trang thai] CHO_DUYET -> MO_CONG
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+   PIR: sinh vien da di qua -> dong cong
+[Trang thai] MO_CONG -> CHO
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+Quet the: 01:02:03:04
+[MQTT gui] n21/gate01/rfid  {"uid":"01:02:03:04","ma_yc":56208}
+[Trang thai] CHO -> CHO_DUYET
+[MQTT nhan] n21/gate01/cmd  {"act":"deny","d1":"DA DIEM DANH","d2":"DANG HOAI NAM","bip":1,"ma_yc":56208}
+   -> NODE-RED TU CHOI
+[Trang thai] CHO_DUYET -> BAO_LOI
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[Trang thai] BAO_LOI -> CHO
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+Quet the: C0:FF:EE:99
+[MQTT gui] n21/gate01/rfid  {"uid":"C0:FF:EE:99","ma_yc":56209}
+[Trang thai] CHO -> CHO_DUYET
+[MQTT nhan] n21/gate01/cmd  {"act":"wait","ma_yc":56209,"d1":"NHIN VAO CAMERA","d2":"Dang xac minh..","them_ms":12000}
+   -> Node-RED dang xac minh khuon mat, cho them
+[MQTT nhan] n21/gate01/cmd  {"act":"open","d1":"MUON 14 PHUT","d2":"SV MOI DEMO","ma_yc":56209}
+   -> NODE-RED CHO VAO
+[Trang thai] CHO_DUYET -> MO_CONG
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+   Het thoi gian -> tu dong cong
+[Trang thai] MO_CONG -> CHO
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+Quet the: 55:66:77:88
+[MQTT gui] n21/gate01/rfid  {"uid":"55:66:77:88","ma_yc":56210}
+[Trang thai] CHO -> CHO_DUYET
+[MQTT nhan] n21/gate01/cmd  {"act":"deny","d1":"QUA GIO VAO THI","d2":"Tre 17 phut","bip":3,"ma_yc":56210}
+   -> NODE-RED TU CHOI
+[Trang thai] CHO_DUYET -> BAO_LOI
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[Trang thai] BAO_LOI -> CHO
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+Quet the: 11:22:33:44
+[MQTT gui] n21/gate01/rfid  {"uid":"11:22:33:44","ma_yc":56211}
+[Trang thai] CHO -> CHO_DUYET
+[MQTT nhan] n21/gate01/cmd  {"act":"wait","ma_yc":56211,"d1":"NHIN VAO CAMERA","d2":"Dang xac minh..","them_ms":12000}
+   -> Node-RED dang xac minh khuon mat, cho them
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"deny","d1":"LOI CAMERA","d2":"Goi giam thi","bip":3,"ma_yc":56211}
+   -> NODE-RED TU CHOI
+[Trang thai] CHO_DUYET -> BAO_LOI
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[Trang thai] BAO_LOI -> CHO
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+[MQTT nhan] n21/gate01/cmd  {"act":"face_ping"}
+Quet the: 01:02:03:04
+[MQTT gui] n21/gate01/rfid  {"uid":"01:02:03:04","ma_yc":56212}
+[Trang thai] CHO -> CHO_DUYET
+   Node-RED khong tra loi -> che do du phong
+   -> [DU PHONG] THE HOP LE NHUNG KHONG XAC MINH DUOC KHUON MAT -> KHONG MO
+[MQTT gui] {"uid":"01:02:03:04","ket_qua":"CHUA_XAC_MINH_MAT","che_do":"DU_PHONG"}
+[Trang thai] CHO_DUYET -> BAO_LOI
+[Trang thai] BAO_LOI -> CHO

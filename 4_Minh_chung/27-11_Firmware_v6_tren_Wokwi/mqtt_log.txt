@@ -1,0 +1,7 @@
+﻿23:35:59.507 n21/gate01/status online
+23:35:59.723 n21/gate01/state {"trang_thai":"CHO","cong_mo":false}
+23:36:36.903 n21/gate01/cmd day khong phai JSON
+23:36:45.537 n21/gate01/cmd {"act": "abc"}
+23:36:54.112 n21/gate01/cmd {"act": "open"}
+23:36:54.524 n21/gate01/state {"trang_thai":"MO_CONG","cong_mo":true}
+23:37:05.004 n21/gate01/state {"trang_thai":"CHO","cong_mo":false}

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>So do kien truc 4 tang N21</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #ffffff; }
+  svg { display: block; }
+  .tieu-de-cot { font: 700 21px "Segoe UI", Calibri, Arial, sans-serif; fill: #ffffff; letter-spacing: 0.5px; }
+  .phu-cot { font: 400 14px "Segoe UI", Calibri, Arial, sans-serif; fill: #A9B4C4; }
+  .ten-hop { font: 700 18px "Segoe UI", Calibri, Arial, sans-serif; fill: #0E1726; }
+  .phu-hop { font: 600 13.5px "Segoe UI", Calibri, Arial, sans-serif; fill: #10B981; }
+  .dong { font: 400 14.5px "Segoe UI", Calibri, Arial, sans-serif; fill: #2B3648; }
+  .nhom { font: 700 12.5px "Segoe UI", Calibri, Arial, sans-serif; fill: #6B778A; letter-spacing: 0.6px; }
+  .ma { font: 400 13.5px Consolas, "Courier New", monospace; fill: #2B3648; }
+  .nhan-len { font: 600 13px "Segoe UI", Calibri, Arial, sans-serif; fill: #0E9F70; }
+  .nhan-xuong { font: 600 13px "Segoe UI", Calibri, Arial, sans-serif; fill: #C77C02; }
+  .nhan-xam { font: 400 13px "Segoe UI", Calibri, Arial, sans-serif; fill: #6B778A; }
+  .chu-thich { font: 400 14.5px "Segoe UI", Calibri, Arial, sans-serif; fill: #2B3648; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <marker id="mui-len" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#10B981"/>
+    </marker>
+    <marker id="mui-xuong" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="mui-xam" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8A94A6"/>
+    </marker>
+  </defs>
+
+  <!-- 4 cột tầng -->
+  <g>
+    <rect x="50" y="36" width="300" height="724" rx="14" fill="#F4F6F9" stroke="#D5DBE3"/>
+    <rect x="450" y="36" width="300" height="724" rx="14" fill="#F4F6F9" stroke="#D5DBE3"/>
+    <rect x="850" y="36" width="300" height="724" rx="14" fill="#F4F6F9" stroke="#D5DBE3"/>
+    <rect x="1250" y="36" width="300" height="724" rx="14" fill="#F4F6F9" stroke="#D5DBE3"/>
+    <path d="M64,36 h272 a14,14 0 0 1 14,14 v52 h-300 v-52 a14,14 0 0 1 14,-14 z" fill="#0E1726"/>
+    <path d="M464,36 h272 a14,14 0 0 1 14,14 v52 h-300 v-52 a14,14 0 0 1 14,-14 z" fill="#0E1726"/>
+    <path d="M864,36 h272 a14,14 0 0 1 14,14 v52 h-300 v-52 a14,14 0 0 1 14,-14 z" fill="#0E1726"/>
+    <path d="M1264,36 h272 a14,14 0 0 1 14,14 v52 h-300 v-52 a14,14 0 0 1 14,-14 z" fill="#0E1726"/>
+    <text class="tieu-de-cot" x="70" y="68">TẦNG 1 · THIẾT BỊ</text>
+    <text class="phu-cot" x="70" y="89">Sensing / Physical</text>
+    <text class="tieu-de-cot" x="470" y="68">TẦNG 2 · MẠNG</text>
+    <text class="phu-cot" x="470" y="89">Network / Connectivity</text>
+    <text class="tieu-de-cot" x="870" y="68">TẦNG 3 · XỬ LÝ</text>
+    <text class="phu-cot" x="870" y="89">Middleware</text>
+    <text class="tieu-de-cot" x="1270" y="68">TẦNG 4 · ỨNG DỤNG</text>
+    <text class="phu-cot" x="1270" y="89">Application</text>
+  </g>
+
+  <!-- Tầng 1 -->
+  <rect x="66" y="124" width="268" height="318" rx="10" fill="#ffffff" stroke="#C9D2DD"/>
+  <text class="ten-hop" x="82" y="154">ESP32 · mô phỏng Wokwi</text>
+  <text class="phu-hop" x="82" y="176">Firmware v6 · máy trạng thái</text>
+  <text class="nhom" x="82" y="206">ĐẦU VÀO</text>
+  <text class="dong" x="82" y="229">• RC522 + 4 thẻ RFID ảo</text>
+  <text class="dong" x="82" y="252">• PIR (thay cảm biến IR)</text>
+  <text class="nhom" x="82" y="284">ĐẦU RA</text>
+  <text class="dong" x="82" y="307">• Servo đóng/mở cổng</text>
+  <text class="dong" x="82" y="330">• LCD 1602 I2C</text>
+  <text class="dong" x="82" y="353">• LED xanh/đỏ, còi</text>
+  <text class="nhom" x="82" y="385">LUẬT TRÊN THIẾT BỊ</text>
+  <text class="dong" x="82" y="408">• R3 tự đóng (PIR / 10 giây)</text>
+  <text class="dong" x="82" y="431">• Mất Node-RED: không mở cổng</text>
+
+  <rect x="66" y="470" width="268" height="230" rx="10" fill="#ffffff" stroke="#C9D2DD"/>
+  <text class="ten-hop" x="82" y="500">Camera AI</text>
+  <text class="phu-hop" x="82" y="522">Webcam laptop (thiết bị thật)</text>
+  <text class="dong" x="82" y="552">• Python + OpenCV</text>
+  <text class="dong" x="82" y="575">• YuNet phát hiện khuôn mặt</text>
+  <text class="dong" x="82" y="598">• SFace so khớp (ngưỡng 0,363)</text>
+  <text class="dong" x="82" y="621">• Bắt buộc đi cùng thẻ RFID</text>
+  <text class="dong" x="82" y="644">• So mặt 1:1 với chủ thẻ</text>
+  <text class="dong" x="82" y="667">• Đăng ký 20 ảnh / sinh viên</text>
+
+  <!-- Tầng 2 -->
+  <rect x="466" y="124" width="268" height="86" rx="10" fill="#ffffff" stroke="#C9D2DD"/>
+  <text class="ten-hop" x="482" y="154">Wi-Fi Wokwi-GUEST</text>
+  <text class="dong" x="482" y="180">ESP32 mô phỏng ra Internet</text>
+
+  <rect x="466" y="232" width="268" height="468" rx="10" fill="#ffffff" stroke="#C9D2DD"/>
+  <text class="ten-hop" x="482" y="262">MQTT · HiveMQ</text>
+  <text class="phu-hop" x="482" y="284">broker.hivemq.com:1883</text>
+  <text class="ma" x="482" y="318">↑ n21/gate01/rfid</text>
+  <text class="ma" x="482" y="342">↑ n21/gate01/status (LWT)</text>
+  <text class="ma" x="482" y="366">↑ n21/gate01/state</text>
+  <text class="ma" x="482" y="390">↑ n21/gate01/ack</text>
+  <text class="ma" x="482" y="414">↓ n21/gate01/cmd (QoS 1)</text>
+  <text class="ma" x="482" y="444">↑ n21/cam01/recognized</text>
+  <text class="ma" x="482" y="468">↑ n21/cam01/photo</text>
+  <text class="ma" x="482" y="492">↑ n21/cam01/status (LWT)</text>
+  <text class="ma" x="482" y="516">↑ n21/cam01/auto_status</text>
+  <text class="ma" x="482" y="540">↑ n21/cam01/enroll_status</text>
+  <text class="ma" x="482" y="564">↓ n21/cam01/capture</text>
+  <text class="ma" x="482" y="588">↓ n21/cam01/auto</text>
+  <line x1="482" y1="608" x2="718" y2="608" stroke="#E2E7EE"/>
+  <text class="dong" x="482" y="632">↑ thiết bị gửi lên</text>
+  <text class="dong" x="482" y="655">↓ lệnh gửi xuống thiết bị</text>
+  <text class="dong" x="482" y="678">LWT: tự báo offline khi rớt mạng</text>
+
+  <!-- Tầng 3 -->
+  <rect x="866" y="124" width="268" height="330" rx="10" fill="#ffffff" stroke="#C9D2DD"/>
+  <text class="ten-hop" x="882" y="154">Node-RED 5</text>
+  <text class="phu-hop" x="882" y="176">Chạy trên laptop của Nam</text>
+  <text class="dong" x="882" y="206">• R1 đúng sinh viên, ca, phòng</text>
+  <text class="dong" x="882" y="229">• R2 đến muộn tối đa 15 phút</text>
+  <text class="dong" x="882" y="252">• R4 lịch ca, mở trước 30 phút</text>
+  <text class="dong" x="882" y="275">• R5 giám sát thiết bị, camera</text>
+  <text class="dong" x="882" y="298">• Chống vào lặp theo ca</text>
+  <text class="dong" x="882" y="321">• Bắt buộc thẻ + khuôn mặt</text>
+  <text class="dong" x="882" y="344">• Gửi lệnh mở / từ chối / chờ</text>
+  <text class="dong" x="882" y="367">• Ghi log, báo cảnh báo</text>
+  <text class="dong" x="882" y="400">Ảnh camera phục vụ qua HTTP</text>
+  <text class="dong" x="882" y="423">có đăng nhập (/anh/)</text>
+
+  <rect x="866" y="480" width="268" height="220" rx="10" fill="#ffffff" stroke="#C9D2DD"/>
+  <text class="ten-hop" x="882" y="510">SQLite · n21.db</text>
+  <text class="dong" x="882" y="540">• sinh_vien · phong_thi</text>
+  <text class="dong" x="882" y="563">• ca_thi · dang_ky_thi</text>
+  <text class="dong" x="882" y="586">• diem_danh (log sự kiện)</text>
+  <text class="dong" x="882" y="609">• camera_vao (chờ ACK, đối soát)</text>
+  <text class="dong" x="882" y="632">• trang_thai_thiet_bi</text>
+  <line x1="1000" y1="456" x2="1000" y2="478" stroke="#0E1726" stroke-width="2" marker-start="url(#mui-xam)" marker-end="url(#mui-xam)"/>
+
+  <!-- Tầng 4 -->
+  <rect x="1266" y="124" width="268" height="330" rx="10" fill="#ffffff" stroke="#C9D2DD"/>
+  <text class="ten-hop" x="1282" y="154">Dashboard 2.0</text>
+  <text class="phu-hop" x="1282" y="176">FlowFuse · có đăng nhập</text>
+  <text class="dong" x="1282" y="206">• Giám sát cổng theo ca</text>
+  <text class="dong" x="1282" y="229">• Quản lý thi, đăng ký mặt</text>
+  <text class="dong" x="1282" y="252">• Điểm danh theo ca</text>
+  <text class="dong" x="1282" y="275">• Thiết bị &amp; RFID</text>
+  <text class="dong" x="1282" y="298">• Thông tin sinh viên</text>
+  <text class="nhom" x="1282" y="332">ĐIỀU KHIỂN TỪ XA</text>
+  <text class="dong" x="1282" y="355">• Mở cổng từ xa</text>
+  <text class="dong" x="1282" y="378">• Theo dõi lượt vào theo ca</text>
+  <text class="dong" x="1282" y="401">• Thêm SV, gán thẻ, đăng ký mặt</text>
+
+  <rect x="1266" y="480" width="268" height="220" rx="10" fill="#ffffff" stroke="#C9D2DD"/>
+  <text class="ten-hop" x="1282" y="510">Telegram Bot</text>
+  <text class="phu-hop" x="1282" y="532">Cảnh báo từ xa</text>
+  <text class="dong" x="1282" y="562">• Thẻ lạ, sai ca, sai phòng</text>
+  <text class="dong" x="1282" y="585">• Nghi thi hộ (kèm ảnh)</text>
+  <text class="dong" x="1282" y="608">• Thiết bị mất kết nối</text>
+  <text class="dong" x="1282" y="631">• Báo sĩ số đầu / cuối ca</text>
+
+  <!-- Mũi tên giữa tầng 1 và 2 -->
+  <line x1="336" y1="250" x2="462" y2="250" stroke="#10B981" stroke-width="3" marker-end="url(#mui-len)"/>
+  <text class="nhan-len" x="357" y="240">sự kiện</text>
+  <line x1="462" y1="318" x2="336" y2="318" stroke="#F59E0B" stroke-width="3" marker-end="url(#mui-xuong)"/>
+  <text class="nhan-xuong" x="372" y="341">lệnh</text>
+  <line x1="336" y1="560" x2="462" y2="560" stroke="#10B981" stroke-width="3" marker-end="url(#mui-len)"/>
+  <text class="nhan-len" x="353" y="550">kết quả</text>
+  <line x1="462" y1="620" x2="336" y2="620" stroke="#F59E0B" stroke-width="3" marker-end="url(#mui-xuong)"/>
+  <text class="nhan-xuong" x="346" y="643">yêu cầu chụp</text>
+
+  <!-- Mũi tên giữa tầng 2 và 3 -->
+  <line x1="736" y1="250" x2="862" y2="250" stroke="#10B981" stroke-width="3" marker-end="url(#mui-len)"/>
+  <text class="nhan-len" x="760" y="240">subscribe</text>
+  <line x1="862" y1="318" x2="736" y2="318" stroke="#F59E0B" stroke-width="3" marker-end="url(#mui-xuong)"/>
+  <text class="nhan-xuong" x="769" y="341">publish</text>
+
+  <!-- Mũi tên giữa tầng 3 và 4 -->
+  <line x1="1136" y1="250" x2="1262" y2="250" stroke="#10B981" stroke-width="3" marker-end="url(#mui-len)"/>
+  <text class="nhan-len" x="1166" y="240">kết quả</text>
+  <line x1="1262" y1="318" x2="1136" y2="318" stroke="#F59E0B" stroke-width="3" marker-end="url(#mui-xuong)"/>
+  <text class="nhan-xuong" x="1158" y="341">điều khiển</text>
+  <path d="M1136,420 H1200 V590 H1262" fill="none" stroke="#10B981" stroke-width="3" marker-end="url(#mui-len)"/>
+  <text class="nhan-len" x="1207" y="512">Bot</text>
+  <text class="nhan-len" x="1207" y="528">API</text>
+
+  <!-- Ảnh không qua MQTT -->
+  <path d="M200,700 V738 H1000 V702" fill="none" stroke="#8A94A6" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#mui-xam)"/>
+  <rect x="292" y="714" width="482" height="22" rx="4" fill="#ffffff"/>
+  <text class="nhan-xam" x="300" y="730">Ảnh lưu thành file cục bộ (anh_chup/), CSDL chỉ ghi tên file, không gửi qua MQTT</text>
+
+  <!-- Chú thích -->
+  <line x1="60" y1="812" x2="120" y2="812" stroke="#10B981" stroke-width="3" marker-end="url(#mui-len)"/>
+  <text class="chu-thich" x="132" y="817">Uplink: sự kiện, dữ liệu từ thiết bị lên ứng dụng</text>
+  <line x1="560" y1="812" x2="500" y2="812" stroke="#F59E0B" stroke-width="3" marker-end="url(#mui-xuong)"/>
+  <text class="chu-thich" x="572" y="817">Downlink: lệnh từ ứng dụng xuống thiết bị</text>
+  <line x1="935" y1="812" x2="995" y2="812" stroke="#8A94A6" stroke-width="2" stroke-dasharray="7 6"/>
+  <text class="chu-thich" x="1007" y="817">Đường đi của ảnh camera</text>
+  <text class="chu-thich" x="60" y="858">ESP32 và các linh kiện chạy mô phỏng trên Wokwi · webcam laptop là thiết bị thật · máy chủ là laptop của Nam</text>
+</svg>
+</body>
+</html>

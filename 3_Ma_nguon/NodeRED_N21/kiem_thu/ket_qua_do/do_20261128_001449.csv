@@ -1,0 +1,20 @@
+﻿thoi_diem,chi_so,ms,ghi_chu
+2026-11-28 00:14:27,chup_xac_minh,373.0,(khớp)
+2026-11-28 00:14:29,chup_xac_minh,373.0,(khớp)
+2026-11-28 00:14:31,chup_xac_minh,378.2,(khớp)
+2026-11-28 00:14:33,chup_xac_minh,388.8,(khớp)
+2026-11-28 00:14:35,chup_xac_minh,377.3,(khớp)
+2026-11-28 00:14:37,chup_xac_minh,378.5,(khớp)
+2026-11-28 00:14:39,chup_xac_minh,378.5,(khớp)
+2026-11-28 00:14:41,chup_xac_minh,381.3,(khớp)
+2026-11-28 00:14:43,chup_xac_minh,373.1,(khớp)
+2026-11-28 00:14:45,chup_xac_minh,382.2,(khớp)
+
+chi_so,so_lan,trung_binh_ms,nho_nhat_ms,lon_nhat_ms,trung_vi_ms
+Quẹt thẻ -> lệnh mở/từ chối,0,,,,
+Yêu cầu chụp -> kết quả xác minh 1:1,10,378,373,389,378
+Camera nhận diện -> lệnh mở cổng,0,,,,
+Lệnh mở cổng -> ESP32 xác nhận,0,,,,
+
+nguoi_that,xac_minh_dung,xac_minh_sai,khong_thay_mat,diem_tb_khi_khop
+N21_01,10,0,0,0.714

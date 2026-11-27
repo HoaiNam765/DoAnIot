@@ -1,0 +1,15 @@
+﻿thoi_diem,chi_so,ms,ghi_chu
+2026-11-28 00:14:57,chup_xac_minh,331.0,(không khớp)
+2026-11-28 00:14:59,chup_xac_minh,398.6,(không khớp)
+2026-11-28 00:15:01,chup_xac_minh,375.3,(không khớp)
+2026-11-28 00:15:03,chup_xac_minh,375.2,(không khớp)
+2026-11-28 00:15:05,chup_xac_minh,618.9,(không khớp)
+
+chi_so,so_lan,trung_binh_ms,nho_nhat_ms,lon_nhat_ms,trung_vi_ms
+Quẹt thẻ -> lệnh mở/từ chối,0,,,,
+Yêu cầu chụp -> kết quả xác minh 1:1,5,420,331,619,375
+Camera nhận diện -> lệnh mở cổng,0,,,,
+Lệnh mở cổng -> ESP32 xác nhận,0,,,,
+
+nguoi_that,xac_minh_dung,xac_minh_sai,khong_thay_mat,diem_tb_khi_khop
+N21_01,5,0,0,

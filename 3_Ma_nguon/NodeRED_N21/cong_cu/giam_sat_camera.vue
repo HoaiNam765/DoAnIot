@@ -1,0 +1,44 @@
+<template>
+  <section class="n21-camera">
+    <div class="n21-heading"><div><h2>{{chiTheMat?'Theo dõi sinh viên vào phòng theo ca':'Đón sinh viên theo ca thi'}}</h2><p>{{chiTheMat?'Sinh viên quẹt thẻ ở cổng, camera xác minh khuôn mặt; cổng chỉ mở khi cả hai hợp lệ.':'Chọn ca, mở camera và nhận diện từng sinh viên để vào phòng.'}}</p></div><a href="/dashboard/diem-danh">Tra cứu điểm danh →</a></div>
+    <div class="n21-health"><span :class="state.gate_ready?'ok':'warn'">● {{state.gate_ready?'Cổng sẵn sàng':'Cổng chưa sẵn sàng · cần firmware v5'}}</span><span :class="state.camera_ready?'ok':'warn'">● {{state.camera_ready?'Camera sẵn sàng':'Camera chưa sẵn sàng · chạy lại Camera AI'}}</span></div>
+    <div v-if="error" class="n21-alert error" role="alert">{{error}}</div>
+    <div class="n21-top">
+      <aside class="n21-panel"><h3>1. Chọn ca thi</h3><input v-model="search" placeholder="Tìm môn thi, phòng hoặc mã ca" aria-label="Tìm ca thi" :disabled="!!state.session">
+        <div class="n21-date-filters"><label>Từ ngày<input type="date" v-model="dateFrom" :disabled="!!state.session" aria-label="Giám sát: từ ngày"></label><label>Đến ngày<input type="date" v-model="dateTo" :disabled="!!state.session" aria-label="Giám sát: đến ngày"></label></div><div class="n21-actions"><button :disabled="!!state.session" @click="today">Hôm nay</button><button :disabled="!!state.session" @click="dateFrom='';dateTo=''">Bỏ lọc ngày</button></div><p v-if="dateFrom&&dateTo&&dateFrom>dateTo" class="n21-alert error">Từ ngày phải trước hoặc bằng Đến ngày.</p>
+        <div class="n21-exams"><button v-for="c in filteredExams" :key="c.ma_ca" class="n21-exam" :class="{selected:Number(selected)===c.ma_ca}" :disabled="busy || !!state.session" @click="selectExam(c)"><strong>Ca {{c.ma_ca}} · {{c.ten_mon}}</strong><span>{{date(c.ngay)}} · {{c.gio_bat_dau}}–{{c.gio_ket_thuc}} · {{c.ma_phong}}</span><small class="n21-badge" :class="c.ma_trang_thai">{{c.trang_thai}}</small></button><p v-if="!filteredExams.length" class="n21-muted">Không có ca thi phù hợp bộ lọc.</p></div>
+        <p class="n21-muted">Ca đã đóng vẫn xem được nhưng không nhận thêm sinh viên. Bỏ lọc ngày để xem tất cả các ca.</p>
+      </aside>
+      <div class="n21-panel"><h3>{{chiTheMat?'2. Vào phòng bằng thẻ + khuôn mặt':'2. Nhận diện và mở cổng'}}</h3><div v-if="current"><strong>{{current.ten_mon}} · {{current.ma_phong}}</strong><p class="n21-muted">Nhận sinh viên từ 30 phút trước giờ thi; cho phép trễ tối đa 15 phút.</p><p v-if="!current.cho_vao" class="warn">{{current.ly_do}}</p></div><p v-else class="n21-muted">Chọn một ca thi ở bên trái để bắt đầu.</p>
+        <div v-if="chiTheMat" class="n21-alert info" role="status"><strong>Cổng chỉ mở khi thẻ hợp lệ và khuôn mặt khớp chủ thẻ.</strong><small>Sinh viên quẹt thẻ ở đầu đọc rồi nhìn vào camera. Theo dõi từng lượt ở <a href="/dashboard/thiet-bi">Thiết bị &amp; RFID</a>.</small></div>
+        <template v-else>
+        <div class="n21-preview"><img v-if="state.session && preview" :src="preview" alt="Camera trực tiếp" @error="previewFailed=true" @load="previewFailed=false"><div v-if="!state.session || previewFailed" class="n21-preview-label">{{state.session?'Đang chờ hình từ camera…':'Camera chưa mở'}}</div></div>
+        <div class="n21-actions"><button class="primary" :disabled="busy || !current || !current.cho_vao || !!state.session || !state.camera_ready || !state.gate_ready" @click="start">{{busy?'Đang xử lý…':'Mở camera · bắt đầu nhận diện'}}</button><button v-if="state.session" :disabled="busy || state.session.owner!==owner" @click="stop">Dừng camera</button></div>
+        <p v-if="state.camera_note" class="warn">{{state.camera_note}}</p><p v-if="state.session" class="n21-muted">Mỗi lượt một người. Rời khung hình khoảng 2 giây trước khi quét lại. Đổi ca: dừng camera trước.</p>
+        <div v-if="state.latest" class="n21-alert" :class="eventClass" role="status" aria-live="polite"><strong>{{state.latest.text}}</strong><small>{{state.latest.at}}</small></div>
+        </template>
+      </div>
+    </div>
+    <div class="n21-panel n21-roster"><div class="n21-heading"><h3>3. Sinh viên đăng ký {{current?'· Ca '+current.ma_ca:''}}</h3><div class="n21-count"><b>{{present}}</b> đã vào / {{rows.length}} đăng ký</div></div><input v-model="studentSearch" placeholder="Tìm họ tên hoặc MSSV" aria-label="Tìm sinh viên">
+      <div class="n21-table-wrap"><table><thead><tr><th>MSSV</th><th>Họ tên</th><th>Khuôn mặt</th><th>Điểm danh</th><th>Thời gian vào</th></tr></thead><tbody><tr v-for="s in filteredStudents" :key="s.mssv"><td>{{s.mssv}}</td><td>{{s.ho_ten}}</td><td><span :class="s.da_dang_ky_mat?'ok':'warn'">{{s.da_dang_ky_mat?'Đã đăng ký':'Chưa đăng ký'}}</span></td><td><span class="n21-badge" :class="s.gio_vao?'present':s.xu_ly==='CAN_KIEM_TRA'?'review':''">{{status(s)}}</span></td><td>{{s.gio_vao||'—'}}</td></tr><tr v-if="!filteredStudents.length"><td colspan="5">{{selected?'Chưa có sinh viên phù hợp.':'Hãy chọn ca thi.'}}</td></tr></tbody></table></div><p class="n21-muted">{{chiTheMat?'Giờ vào là lúc thẻ và khuôn mặt cùng hợp lệ. Quẹt lại khi đã vào sẽ báo Đã điểm danh, cổng không mở.':'Giờ vào được ghi khi ESP32 xác nhận mở cổng. Nhận diện lại người đã vào sẽ báo lỗi và không mở cổng lần nữa.'}}</p>
+    </div>
+  </section>
+</template>
+<script>
+export default {
+  data(){return{state:{exams:[],roster:[],session:null},selected:'',dateFrom:'',dateTo:'',search:'',studentSearch:'',error:'',busy:false,loading:false,preview:'',previewFailed:false,owner:'',lastBeat:0,timer:null,previewTimer:null}},
+  computed:{chiTheMat(){return this.state.mo_cong_bang_mat===false},current(){return(this.state.exams||[]).find(c=>c.ma_ca===Number(this.selected))},rows(){return this.state.roster||[]},present(){return this.rows.filter(s=>s.gio_vao).length},filteredExams(){const q=this.search.toLocaleLowerCase('vi');return(this.state.exams||[]).filter(c=>(!this.dateFrom||c.ngay>=this.dateFrom)&&(!this.dateTo||c.ngay<=this.dateTo)&&`${c.ma_ca} ${c.ten_mon} ${c.ma_phong} ${c.ngay}`.toLocaleLowerCase('vi').includes(q))},filteredStudents(){const q=this.studentSearch.toLocaleLowerCase('vi');return this.rows.filter(s=>`${s.mssv} ${s.ho_ten}`.toLocaleLowerCase('vi').includes(q))},eventClass(){return this.state.latest?.code==='DA_VAO'?'success':['SAN_SANG','DANG_MO'].includes(this.state.latest?.code)?'info':'error'}},
+  watch:{filteredExams(list){if(this.selected&&!this.state.session&&!list.some(c=>c.ma_ca===Number(this.selected))){this.selected='';this.state.roster=[]}}},
+  methods:{
+    today(){const d=new Date(),p=n=>String(n).padStart(2,'0');this.dateFrom=this.dateTo=`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`},
+    date(s){return s.split('-').reverse().join('/')},status(s){return s.gio_vao?'Đã vào':s.xu_ly==='CAN_KIEM_TRA'?'Cần kiểm tra cổng':s.xu_ly==='DANG_MO'?'Đang mở cổng':'Chưa vào'},
+    async api(action,body){const r=await fetch('/n21/api/'+action,{method:body?'POST':'GET',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined,cache:'no-store'});const j=await r.json();if(!r.ok)throw new Error(j.error||'Không kết nối được hệ thống.');return j},
+    async refresh(){if(this.loading)return;this.loading=true;try{this.state=await this.api('overview'+(this.selected?'?ma_ca='+encodeURIComponent(this.selected):''));if(this.state.session && Number(this.selected)!==this.state.session.ma_ca){this.selected=this.state.session.ma_ca;this.state=await this.api('overview?ma_ca='+this.selected)}if(this.state.session?.owner===this.owner && Date.now()-this.lastBeat>7000){await this.api('heartbeat',{owner:this.owner});this.lastBeat=Date.now()}if(!this.state.session)this.preview=''}catch(e){this.error=e.message}finally{this.loading=false}},
+    async selectExam(c){this.selected=c.ma_ca;this.error='';await this.refresh()},
+    async start(){this.error='';this.busy=true;try{this.state=await this.api('start',{ma_ca:Number(this.selected),owner:this.owner});this.lastBeat=Date.now()}catch(e){this.error=e.message}finally{this.busy=false}},
+    async stop(){this.error='';this.busy=true;try{await this.api('stop',{owner:this.owner});await this.refresh()}catch(e){this.error=e.message}finally{this.busy=false}}
+  },
+  mounted(){this.today();this.owner=sessionStorage.getItem('n21-face-owner')||crypto.randomUUID();sessionStorage.setItem('n21-face-owner',this.owner);this.refresh();this.timer=setInterval(()=>this.refresh(),2000);this.previewTimer=setInterval(()=>{if(this.state.session)this.preview='/n21/api/preview?t='+Date.now()},800)},
+  beforeUnmount(){clearInterval(this.timer);clearInterval(this.previewTimer);if(this.state.session?.owner===this.owner)fetch('/n21/api/stop',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({owner:this.owner}),keepalive:true}).catch(()=>{})}
+}
+</script>

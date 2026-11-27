@@ -1,0 +1,2354 @@
+[
+  {
+    "id": "215d6a2900000001",
+    "type": "mqtt-broker",
+    "name": "HiveMQ cong cong",
+    "broker": "broker.hivemq.com",
+    "port": "1883",
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "30",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthRetain": "false",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closeQos": "0",
+    "closeRetain": "false",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willRetain": "false",
+    "willPayload": "",
+    "willMsg": {},
+    "userProps": "",
+    "sessionExpiry": ""
+  },
+  {
+    "id": "215d6a2900000002",
+    "type": "sqlitedb",
+    "db": "n21.db",
+    "mode": "RWC"
+  },
+  {
+    "id": "215d6a2900000003",
+    "type": "ui-base",
+    "name": "N21 Cong thi",
+    "path": "/dashboard",
+    "appIcon": "",
+    "includeClientData": true,
+    "acceptsClientConfig": [
+      "ui-notification",
+      "ui-control"
+    ],
+    "showPathInSidebar": false,
+    "headerContent": "page",
+    "navigationStyle": "default",
+    "titleBarStyle": "default",
+    "showReconnectNotification": true,
+    "notificationDisplayTime": 1,
+    "showDisconnectNotification": true,
+    "allowInstall": false
+  },
+  {
+    "id": "215d6a2900000004",
+    "type": "ui-theme",
+    "name": "N21",
+    "colors": {
+      "surface": "#0E1726",
+      "primary": "#10B981",
+      "bgPage": "#F3F5F7",
+      "groupBg": "#ffffff",
+      "groupOutline": "#d9d9e0"
+    },
+    "sizes": {
+      "density": "default",
+      "pagePadding": "12px",
+      "groupGap": "12px",
+      "groupBorderRadius": "6px",
+      "widgetGap": "12px"
+    }
+  },
+  {
+    "id": "215d6a2900000005",
+    "type": "ui-page",
+    "name": "Giám sát cổng",
+    "ui": "215d6a2900000003",
+    "path": "/giam-sat",
+    "icon": "shield-account",
+    "layout": "grid",
+    "theme": "215d6a2900000004",
+    "breakpoints": [
+      {
+        "name": "Default",
+        "px": "0",
+        "cols": "3"
+      },
+      {
+        "name": "Tablet",
+        "px": "576",
+        "cols": "6"
+      },
+      {
+        "name": "Small Desktop",
+        "px": "768",
+        "cols": "9"
+      },
+      {
+        "name": "Desktop",
+        "px": "1024",
+        "cols": "12"
+      }
+    ],
+    "order": 1,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "215d6a2900000006",
+    "type": "ui-page",
+    "name": "Quản lý thi",
+    "ui": "215d6a2900000003",
+    "path": "/quan-ly",
+    "icon": "database-edit",
+    "layout": "grid",
+    "theme": "215d6a2900000004",
+    "breakpoints": [
+      {
+        "name": "Default",
+        "px": "0",
+        "cols": "3"
+      },
+      {
+        "name": "Tablet",
+        "px": "576",
+        "cols": "6"
+      },
+      {
+        "name": "Small Desktop",
+        "px": "768",
+        "cols": "9"
+      },
+      {
+        "name": "Desktop",
+        "px": "1024",
+        "cols": "12"
+      }
+    ],
+    "order": 2,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "215d6a2900000007",
+    "type": "ui-group",
+    "name": "Trạng thái",
+    "page": "f521000000000013",
+    "width": "4",
+    "height": "1",
+    "order": 1,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "215d6a2900000008",
+    "type": "ui-group",
+    "name": "Lần quẹt gần nhất",
+    "page": "f521000000000013",
+    "width": "4",
+    "height": "1",
+    "order": 2,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "215d6a2900000009",
+    "type": "ui-group",
+    "name": "Điều khiển (giám thị)",
+    "page": "f521000000000013",
+    "width": "4",
+    "height": "1",
+    "order": 3,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "215d6a290000000a",
+    "type": "ui-group",
+    "name": "Lịch sử điểm danh (30 lần gần nhất)",
+    "page": "f521000000000013",
+    "width": "12",
+    "height": "1",
+    "order": 4,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "215d6a290000000b",
+    "type": "ui-group",
+    "name": "Sinh viên",
+    "page": "215d6a2900000006",
+    "width": "6",
+    "height": "1",
+    "order": 1,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "215d6a290000000c",
+    "type": "ui-group",
+    "name": "Ca thi",
+    "page": "215d6a2900000006",
+    "width": "6",
+    "height": "1",
+    "order": 2,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "215d6a290000000d",
+    "type": "ui-group",
+    "name": "Đăng ký dự thi",
+    "page": "215d6a2900000006",
+    "width": "12",
+    "height": "1",
+    "order": 3,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "215d6a290000000e",
+    "type": "tab",
+    "label": "W5 - Xu ly cong thi",
+    "disabled": false,
+    "info": "Tầng 3 Middleware: nhận mã thẻ từ ESP32, tra SQLite, áp luật R1/R2/R4, (W6) xác minh khuôn mặt, gửi lệnh mở/từ chối xuống cổng, ghi log, cảnh báo."
+  },
+  {
+    "id": "215d6a290000000f",
+    "type": "ui-notification",
+    "z": "215d6a290000000e",
+    "ui": "215d6a2900000003",
+    "position": "top right",
+    "colorDefault": true,
+    "color": "#000000",
+    "displayTime": "6",
+    "showCountdown": true,
+    "outputs": 0,
+    "allowDismiss": true,
+    "dismissText": "Đóng",
+    "allowConfirm": false,
+    "confirmText": "OK",
+    "raw": false,
+    "className": "",
+    "name": "Thông báo dashboard",
+    "x": 2220,
+    "y": 598,
+    "wires": []
+  },
+  {
+    "id": "215d6a2900000010",
+    "type": "http request",
+    "z": "215d6a290000000e",
+    "name": "Gửi Telegram",
+    "method": "use",
+    "ret": "obj",
+    "paytoqs": "ignore",
+    "url": "",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": false,
+    "headers": [],
+    "x": 2220,
+    "y": 667,
+    "wires": [
+      [
+        "215d6a2a00000011"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2a00000011",
+    "type": "debug",
+    "z": "215d6a290000000e",
+    "name": "Kết quả Telegram",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 2520,
+    "y": 667,
+    "wires": []
+  },
+  {
+    "id": "215d6a2a00000012",
+    "type": "function",
+    "z": "215d6a290000000e",
+    "name": "Soạn tin Telegram",
+    "func": "\n// ===== Tiện ích chung (sinh tự động) =====\nconst pad = (x) => String(x).padStart(2, '0');\nconst ngayNay = (d = new Date()) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());\nconst gioNay = (d = new Date()) => pad(d.getHours()) + ':' + pad(d.getMinutes());\nconst thoiGian = (d = new Date()) => ngayNay(d) + ' ' + gioNay(d) + ':' + pad(d.getSeconds());\nconst doiPhut = (hhmm) => { const [h, m] = String(hhmm).split(':').map(Number); return h * 60 + m; };\nconst phutSangGio = (p) => pad(Math.floor(((p % 1440) + 1440) % 1440 / 60)) + ':' + pad(((p % 60) + 60) % 60);\nconst khongDau = (s) => String(s || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toUpperCase();\n// =========================================\n// Gửi cảnh báo qua Telegram Bot. Token và chat_id đặt trong bi_mat.json (không ghi vào flow).\n// Cảnh báo có ảnh (vd nghi thi hộ) -> cổng 2: đọc file ảnh rồi sendPhoto; còn lại -> cổng 1: sendMessage.\nconst tg = global.get('telegram') || {};\nif (!tg.token || !tg.chat_id) {\n    node.status({ fill: 'grey', shape: 'ring', text: 'chua cau hinh Telegram' });\n    return null;\n}\nconst noiDung = '[N21 Cong thi] ' + msg.payload;\nconst anh = (typeof msg.anh === 'string' && /^[\\w.-]+\\.jpg$/.test(msg.anh)) ? msg.anh : null;\nconst thuMuc = global.get('thuMucAnh');\nnode.status({ fill: 'green', shape: 'dot', text: 'da gui ' + gioNay() + (anh ? ' (kem anh)' : '') });\nif (anh && thuMuc) {\n    return [null, { filename: thuMuc + '/' + anh, anh: anh, caption: noiDung, chat_id: tg.chat_id,\n                    tg_url: 'https://api.telegram.org/bot' + tg.token + '/sendPhoto' }];\n}\nmsg.url = 'https://api.telegram.org/bot' + tg.token + '/sendMessage';\nmsg.method = 'POST';\nmsg.headers = { 'content-type': 'application/json' };\nmsg.payload = { chat_id: tg.chat_id, text: noiDung };\nreturn [msg, null];\n",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 1920,
+    "y": 667,
+    "wires": [
+      [
+        "215d6a2900000010"
+      ],
+      [
+        "a21e1e9a00000001"
+      ]
+    ]
+  },
+  {
+    "id": "a21e1e9a00000001",
+    "type": "file in",
+    "z": "215d6a290000000e",
+    "name": "Đọc ảnh cảnh báo",
+    "filename": "filename",
+    "filenameType": "msg",
+    "format": "",
+    "chunk": false,
+    "sendError": true,
+    "encoding": "none",
+    "allProps": false,
+    "x": 1960,
+    "y": 727,
+    "wires": [
+      [
+        "a21e1e9a00000002"
+      ]
+    ]
+  },
+  {
+    "id": "a21e1e9a00000002",
+    "type": "function",
+    "z": "215d6a290000000e",
+    "name": "Đính kèm ảnh Telegram",
+    "func": "// Gửi ảnh cảnh báo bằng sendPhoto (multipart/form-data); msg.payload là nội dung file ảnh.\n// Không đọc được ảnh (file mất) thì vẫn gửi cảnh báo dạng chữ.\nconst ok = Buffer.isBuffer(msg.payload) && msg.payload.length > 0;\nif (!ok) {\n    msg.url = String(msg.tg_url).replace('/sendPhoto', '/sendMessage');\n    msg.method = 'POST';\n    msg.headers = { 'content-type': 'application/json' };\n    msg.payload = { chat_id: msg.chat_id, text: msg.caption + ' (khong doc duoc anh)' };\n} else {\n    msg.url = msg.tg_url;\n    msg.method = 'POST';\n    msg.headers = { 'content-type': 'multipart/form-data' };\n    msg.payload = {\n        chat_id: String(msg.chat_id),\n        caption: String(msg.caption).slice(0, 1000),\n        photo: { value: msg.payload, options: { filename: msg.anh, contentType: 'image/jpeg' } }\n    };\n}\ndelete msg.tg_url;\ndelete msg.filename;\nreturn msg;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 2180,
+    "y": 727,
+    "wires": [
+      [
+        "215d6a2900000010"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2a00000013",
+    "type": "comment",
+    "z": "215d6a290000000e",
+    "name": "① Khởi tạo CSDL + dữ liệu mẫu",
+    "info": "Chạy 1 lần khi Deploy/khởi động. Tạo bảng (nếu chưa có) và ca thi demo cho hôm nay nếu chưa có ca nào.",
+    "x": 255,
+    "y": 46,
+    "wires": []
+  },
+  {
+    "id": "215d6a2a00000014",
+    "type": "debug",
+    "z": "215d6a290000000e",
+    "name": "CSDL sẵn sàng",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 1290,
+    "y": 92,
+    "wires": []
+  },
+  {
+    "id": "215d6a2a00000016",
+    "type": "function",
+    "z": "215d6a290000000e",
+    "name": "Có ca thi hôm nay chưa?",
+    "func": "\n// ===== Tiện ích chung (sinh tự động) =====\nconst pad = (x) => String(x).padStart(2, '0');\nconst ngayNay = (d = new Date()) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());\nconst gioNay = (d = new Date()) => pad(d.getHours()) + ':' + pad(d.getMinutes());\nconst thoiGian = (d = new Date()) => ngayNay(d) + ' ' + gioNay(d) + ':' + pad(d.getSeconds());\nconst doiPhut = (hhmm) => { const [h, m] = String(hhmm).split(':').map(Number); return h * 60 + m; };\nconst phutSangGio = (p) => pad(Math.floor(((p % 1440) + 1440) % 1440 / 60)) + ':' + pad(((p % 60) + 60) % 60);\nconst khongDau = (s) => String(s || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toUpperCase();\n// =========================================\n// Nếu hôm nay chưa có ca nào -> tạo ca demo (bắt đầu cách đây 5 phút) để test ngay\nif (msg.payload.length && msg.payload[0].so_ca > 0) return null;\nmsg.tre_phut = 5;\nreturn msg;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 990,
+    "y": 161,
+    "wires": [
+      [
+        "215d6a2a0000001c"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2a00000017",
+    "type": "sqlite",
+    "z": "215d6a290000000e",
+    "mydb": "215d6a2900000002",
+    "sqlquery": "msg.topic",
+    "sql": "",
+    "name": "Đếm ca hôm nay",
+    "x": 690,
+    "y": 161,
+    "wires": [
+      [
+        "215d6a2a00000016"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2a00000018",
+    "type": "function",
+    "z": "215d6a290000000e",
+    "name": "Kiểm tra ca hôm nay",
+    "func": "\n// ===== Tiện ích chung (sinh tự động) =====\nconst pad = (x) => String(x).padStart(2, '0');\nconst ngayNay = (d = new Date()) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());\nconst gioNay = (d = new Date()) => pad(d.getHours()) + ':' + pad(d.getMinutes());\nconst thoiGian = (d = new Date()) => ngayNay(d) + ' ' + gioNay(d) + ':' + pad(d.getSeconds());\nconst doiPhut = (hhmm) => { const [h, m] = String(hhmm).split(':').map(Number); return h * 60 + m; };\nconst phutSangGio = (p) => pad(Math.floor(((p % 1440) + 1440) % 1440 / 60)) + ':' + pad(((p % 60) + 60) % 60);\nconst khongDau = (s) => String(s || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toUpperCase();\n// =========================================\nmsg.topic = 'SELECT COUNT(*) AS so_ca FROM ca_thi WHERE ngay = $ngay';\nmsg.payload = [ngayNay()];\nreturn msg;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 990,
+    "y": 92,
+    "wires": [
+      [
+        "215d6a2a00000017",
+        "215d6a2a00000014"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2a00000019",
+    "type": "sqlite",
+    "z": "215d6a290000000e",
+    "mydb": "215d6a2900000002",
+    "sqlquery": "batch",
+    "sql": "",
+    "name": "Chạy schema",
+    "x": 690,
+    "y": 92,
+    "wires": [
+      [
+        "215d6a2a00000018"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2a0000001a",
+    "type": "function",
+    "z": "215d6a290000000e",
+    "name": "Schema + mặc định",
+    "func": "\n// ===== Tiện ích chung (sinh tự động) =====\nconst pad = (x) => String(x).padStart(2, '0');\nconst ngayNay = (d = new Date()) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());\nconst gioNay = (d = new Date()) => pad(d.getHours()) + ':' + pad(d.getMinutes());\nconst thoiGian = (d = new Date()) => ngayNay(d) + ' ' + gioNay(d) + ':' + pad(d.getSeconds());\nconst doiPhut = (hhmm) => { const [h, m] = String(hhmm).split(':').map(Number); return h * 60 + m; };\nconst phutSangGio = (p) => pad(Math.floor(((p % 1440) + 1440) % 1440 / 60)) + ':' + pad(((p % 60) + 60) % 60);\nconst khongDau = (s) => String(s || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toUpperCase();\n// =========================================\n// Mặc định: tắt xác minh khuôn mặt (bật trên Dashboard khi camera AI đang chạy)\nmsg.topic = \"-- N21 - Cong thi RFID + Camera AI: co so du lieu SQLite (file NodeRED_N21/n21.db)\\n-- Node-RED tu chay doan nay khi khoi dong (node \\\"Khoi tao CSDL\\\"); file nay de doc va dua vao bao cao.\\n\\n-- Sinh viên: thẻ RFID và trạng thái đăng ký khuôn mặt\\nCREATE TABLE IF NOT EXISTS sinh_vien (\\n    mssv            TEXT PRIMARY KEY,\\n    ho_ten          TEXT NOT NULL,\\n    uid             TEXT UNIQUE,              -- mã thẻ RFID, dạng 01:02:03:04\\n    da_dang_ky_mat  INTEGER NOT NULL DEFAULT 0 -- 1 = camera AI đã lưu khuôn mặt\\n);\\n\\n-- Phòng thi: mỗi phòng gắn với một cổng (ESP32)\\nCREATE TABLE IF NOT EXISTS phong_thi (\\n    ma_phong  TEXT PRIMARY KEY,\\n    ten_phong TEXT,\\n    ma_cong   TEXT NOT NULL                   -- gate01 = cổng trong mô phỏng Wokwi\\n);\\n\\n-- Ca thi: môn, ngày, giờ, phòng\\nCREATE TABLE IF NOT EXISTS ca_thi (\\n    ma_ca        INTEGER PRIMARY KEY AUTOINCREMENT,\\n    ten_mon      TEXT NOT NULL,\\n    ngay         TEXT NOT NULL,               -- YYYY-MM-DD\\n    gio_bat_dau  TEXT NOT NULL,               -- HH:MM\\n    gio_ket_thuc TEXT NOT NULL,               -- HH:MM\\n    ma_phong     TEXT NOT NULL REFERENCES phong_thi(ma_phong)\\n);\\n\\n-- Đăng ký dự thi: sinh viên nào thi ca nào\\nCREATE TABLE IF NOT EXISTS dang_ky_thi (\\n    ma_ca INTEGER NOT NULL REFERENCES ca_thi(ma_ca),\\n    mssv  TEXT    NOT NULL REFERENCES sinh_vien(mssv),\\n    PRIMARY KEY (ma_ca, mssv)\\n);\\n\\n-- Lịch sử điểm danh (log sự kiện): mọi lần quẹt thẻ / mở cổng từ xa\\nCREATE TABLE IF NOT EXISTS diem_danh (\\n    id         INTEGER PRIMARY KEY AUTOINCREMENT,\\n    thoi_gian  TEXT NOT NULL,                 -- YYYY-MM-DD HH:MM:SS (giờ máy)\\n    ma_cong    TEXT,\\n    uid        TEXT,\\n    mssv       TEXT,\\n    ma_ca      INTEGER,\\n    ket_qua    TEXT NOT NULL,                 -- HOP_LE, MUON, THE_LA, SAI_CA, SAI_PHONG, QUA_MUON,\\n                                              -- DA_DIEM_DANH, SAI_NGUOI, KHONG_THAY_MAT, CAMERA_LOI, MO_TU_XA, DU_PHONG\\n    ghi_chu    TEXT,\\n    diem_giong REAL,                          -- độ giống khuôn mặt (SFace, cosine)\\n    anh        TEXT                           -- tên file ảnh trong NodeRED_N21/anh_chup\\n);\\n\\n-- Lịch sử trạng thái thiết bị (online/offline) cho cổng và camera\\nCREATE TABLE IF NOT EXISTS trang_thai_thiet_bi (\\n    id         INTEGER PRIMARY KEY AUTOINCREMENT,\\n    thoi_gian  TEXT NOT NULL,\\n    thiet_bi   TEXT NOT NULL,                 -- gate01 / cam01\\n    trang_thai TEXT NOT NULL                  -- online / offline\\n);\\n\\n-- Dữ liệu mẫu (chỉ thêm khi chưa có). MSSV tạm N21_01..03, sửa lại trên Dashboard.\\nINSERT OR IGNORE INTO phong_thi VALUES ('A104', 'Phong A104', 'gate01');\\nINSERT OR IGNORE INTO phong_thi VALUES ('A105', 'Phong A105', 'gate02');\\nINSERT OR IGNORE INTO sinh_vien (mssv, ho_ten, uid) VALUES ('N21_01', 'Đặng Hoài Nam',      '01:02:03:04');\\nINSERT OR IGNORE INTO sinh_vien (mssv, ho_ten, uid) VALUES ('N21_02', 'Bùi Phụ Nhiên',      '11:22:33:44');\\nINSERT OR IGNORE INTO sinh_vien (mssv, ho_ten, uid) VALUES ('N21_03', 'Nguyễn Nhật Trường', '55:66:77:88');\\n-- Thẻ Red AA:BB:CC:DD cố ý không có trong bảng -> THE_LA\\n\";\nreturn msg;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 420,
+    "y": 92,
+    "wires": [
+      [
+        "215d6a2a00000019"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2a0000001b",
+    "type": "inject",
+    "z": "215d6a290000000e",
+    "name": "Khởi động",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "0.5",
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 165,
+    "y": 92,
+    "wires": [
+      [
+        "215d6a2a0000001a"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2a0000001c",
+    "type": "function",
+    "z": "215d6a290000000e",
+    "name": "SQL ca demo",
+    "func": "if (global.get('n21_face_active')) { node.warn('Dung camera truoc khi dat lai ca demo'); return null; }\n\n// ===== Tiện ích chung (sinh tự động) =====\nconst pad = (x) => String(x).padStart(2, '0');\nconst ngayNay = (d = new Date()) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());\nconst gioNay = (d = new Date()) => pad(d.getHours()) + ':' + pad(d.getMinutes());\nconst thoiGian = (d = new Date()) => ngayNay(d) + ' ' + gioNay(d) + ':' + pad(d.getSeconds());\nconst doiPhut = (hhmm) => { const [h, m] = String(hhmm).split(':').map(Number); return h * 60 + m; };\nconst phutSangGio = (p) => pad(Math.floor(((p % 1440) + 1440) % 1440 / 60)) + ':' + pad(((p % 60) + 60) % 60);\nconst khongDau = (s) => String(s || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toUpperCase();\n// =========================================\n// Ca 1: bắt đầu cách đây tre_phut phút, 120 phút, phòng A104 (cổng gate01) -> N21_01, N21_02\n// Ca 2: bắt đầu sau 3 giờ -> N21_03 (thẻ Yellow) để test SAI_CA\nconst tre = Number(msg.tre_phut ?? (msg.payload && msg.payload.tre_phut) ?? 5) || 0;\nconst bay = doiPhut(gioNay());\n// Không cho ca vượt qua nửa đêm: rút ngắn giờ kết thúc thay vì dời giờ bắt đầu\nconst bd1 = Math.max(0, Math.min(bay - tre, 1438));\nconst bd2 = (bay + 180 <= 1378) ? bay + 180 : Math.min(bay + 31, 1438);   // ca 2 luôn chưa mở cửa (> 30 phút nữa)\nconst ngay = ngayNay();\nmsg.topic = [\n  \"DELETE FROM camera_vao WHERE ma_ca IN (1, 2)\",\n  \"DELETE FROM diem_danh WHERE ma_ca IN (1, 2)\",\n  \"DELETE FROM dang_ky_thi WHERE ma_ca IN (1, 2)\",\n  \"DELETE FROM ca_thi WHERE ma_ca IN (1, 2)\",\n  \"INSERT INTO ca_thi (ma_ca, ten_mon, ngay, gio_bat_dau, gio_ket_thuc, ma_phong) VALUES (1, 'Internet of Things', '\" + ngay + \"', '\" + phutSangGio(bd1) + \"', '\" + phutSangGio(Math.min(bd1 + 120, 1439)) + \"', 'A104')\",\n  \"INSERT INTO ca_thi (ma_ca, ten_mon, ngay, gio_bat_dau, gio_ket_thuc, ma_phong) VALUES (2, 'Mang may tinh', '\" + ngay + \"', '\" + phutSangGio(bd2) + \"', '\" + phutSangGio(Math.min(bd2 + 60, 1439)) + \"', 'A104')\",\n  \"INSERT OR IGNORE INTO dang_ky_thi VALUES (1, 'N21_01'), (1, 'N21_02'), (2, 'N21_03')\"\n].join(';\\n') + ';';\nmsg.payload = 'Ca demo: ca 1 bat dau ' + phutSangGio(bd1) + ' (tre ' + tre + ' phut), ca 2 bat dau ' + phutSangGio(bd2);\nreturn msg;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 990,
+    "y": 230,
+    "wires": [
+      [
+        "215d6a2a0000001d"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2a0000001d",
+    "type": "sqlite",
+    "z": "215d6a290000000e",
+    "mydb": "215d6a2900000002",
+    "sqlquery": "batch",
+    "sql": "",
+    "name": "Ghi ca demo",
+    "x": 1290,
+    "y": 230,
+    "wires": [
+      [
+        "215d6a2a00000014"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2a0000001e",
+    "type": "comment",
+    "z": "215d6a290000000e",
+    "name": "② Quẹt thẻ: tra CSDL → luật R1 đúng ca, R2 đến muộn ≤15 phút, R4 lịch ca, đúng phòng → BẮT BUỘC khớp khuôn mặt chủ thẻ → lệnh xuống cổng",
+    "info": "ESP32 v4 gửi {\"uid\",\"ma_yc\"} và chờ lệnh. ESP32 v3 (tự quyết) gửi thêm \"ket_qua\": Node-RED chỉ ghi log.",
+    "x": 645,
+    "y": 345,
+    "wires": []
+  },
+  {
+    "id": "215d6a2a0000001f",
+    "type": "mqtt out",
+    "z": "215d6a290000000e",
+    "name": "Lệnh xuống thiết bị",
+    "topic": "",
+    "qos": "1",
+    "retain": "",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "215d6a2900000001",
+    "x": 2220,
+    "y": 391,
+    "wires": []
+  },
+  {
+    "id": "215d6a2b00000020",
+    "type": "sqlite",
+    "z": "215d6a290000000e",
+    "mydb": "215d6a2900000002",
+    "sqlquery": "msg.topic",
+    "sql": "",
+    "name": "Ghi log điểm danh",
+    "x": 2220,
+    "y": 460,
+    "wires": [
+      [
+        "215d6a2c0000002f"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2b00000021",
+    "type": "ui-template",
+    "z": "215d6a290000000e",
+    "group": "215d6a2900000008",
+    "page": "",
+    "ui": "",
+    "name": "Lần quẹt gần nhất",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "head": "",
+    "format": "<template>\n    <div v-if=\"msg && msg.payload && msg.payload.ket_qua\" class=\"lq\">\n        <div class=\"kq\" :style=\"{ background: msg.payload.mau }\">{{ msg.payload.ket_qua }}</div>\n        <div class=\"ten\">{{ msg.payload.ho_ten || 'Không rõ chủ thẻ' }}<span v-if=\"msg.payload.mssv\"> · {{ msg.payload.mssv }}</span></div>\n        <div class=\"phu\">{{ msg.payload.thoi_gian }} · thẻ {{ msg.payload.uid }}</div>\n        <div class=\"phu\" v-if=\"msg.payload.ghi_chu\">{{ msg.payload.ghi_chu }}</div>\n        <img v-if=\"msg.payload.anh\" :src=\"'/anh/' + msg.payload.anh\" class=\"anh\" alt=\"Ảnh camera AI\">\n    </div>\n    <div v-else class=\"phu\">Chưa có lần quẹt thẻ nào kể từ khi mở trang.</div>\n</template>\n\n<style scoped>\n.lq { display: flex; flex-direction: column; gap: 6px; }\n.kq { color: #fff; font-weight: 700; font-size: 1.3rem; padding: 8px 12px; border-radius: 6px; text-align: center; letter-spacing: 1px; }\n.ten { font-weight: 600; font-size: 1.05rem; }\n.phu { color: #5b6470; font-size: 0.9rem; }\n.anh { width: 100%; border-radius: 6px; margin-top: 4px; }\n</style>\n",
+    "storeOutMessages": true,
+    "passthru": false,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 2235,
+    "y": 529,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "215d6a2b00000022",
+    "type": "function",
+    "z": "215d6a290000000e",
+    "name": "Gửi lệnh + ghi log",
+    "func": "\n// ===== Tiện ích chung (sinh tự động) =====\nconst pad = (x) => String(x).padStart(2, '0');\nconst ngayNay = (d = new Date()) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());\nconst gioNay = (d = new Date()) => pad(d.getHours()) + ':' + pad(d.getMinutes());\nconst thoiGian = (d = new Date()) => ngayNay(d) + ' ' + gioNay(d) + ':' + pad(d.getSeconds());\nconst doiPhut = (hhmm) => { const [h, m] = String(hhmm).split(':').map(Number); return h * 60 + m; };\nconst phutSangGio = (p) => pad(Math.floor(((p % 1440) + 1440) % 1440 / 60)) + ':' + pad(((p % 60) + 60) % 60);\nconst khongDau = (s) => String(s || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toUpperCase();\n// =========================================\n// Nhận \"quyết định\" -> 1) lệnh MQTT xuống cổng  2) ghi log SQLite  3) cập nhật dashboard  4) cảnh báo\nconst qd = msg.payload;\nconst ten = khongDau(qd.ho_ten).slice(0, 16);\nconst caiCong = 'n21/' + (qd.ma_cong || 'gate01') + '/cmd';\n\n// Đang chờ camera: báo ESP32 kéo dài thời gian chờ, chưa ghi log\nif (qd.ket_qua === 'CHO_CAMERA') {\n    node.status({ fill: 'blue', shape: 'ring', text: 'cho camera: ' + qd.mssv });\n    return [{ topic: caiCong, payload: { act: 'wait', ma_yc: qd.ma_yc, d1: 'NHIN VAO CAMERA', d2: 'Dang xac minh..', them_ms: 12000 } }, null, null, null];\n}\n\n// Nội dung LCD 16x2 (không dấu, tối đa 16 ký tự; dòng 1 chừa 3 ô cho đồng hồ đếm ngược khi mở cổng)\nconst LCD = {\n    HOP_LE:         ['MOI VAO', ten],\n    MUON:           ['MUON ' + qd.tre + ' PHUT', ten],\n    MO_TU_XA:       ['MOI VAO', 'MO TU XA'],\n    THE_LA:         ['THE KHONG HOP LE', 'Lien he giam thi'],\n    SAI_CA:         ['SAI CA THI!', qd.lcd2 || 'Khong co ca nay'],\n    SAI_PHONG:      ['SAI PHONG THI!', 'Den phong ' + (qd.phong_dung || '?')],\n    QUA_MUON:       ['QUA GIO VAO THI', 'Tre ' + qd.tre + ' phut'],\n    DA_DIEM_DANH:   ['DA DIEM DANH', ten],\n    SAI_NGUOI:      ['SAI NGUOI!', 'Goi giam thi'],\n    KHONG_THAY_MAT: ['KHONG THAY MAT', 'Quet lai the'],\n    CAMERA_LOI:     ['LOI CAMERA', 'Goi giam thi'],\n    CHUA_DANG_KY_MAT: ['CHUA CO MAU MAT', 'Lien he giam thi']\n};\nconst MO = ['HOP_LE', 'MUON', 'MO_TU_XA'];\nlet lenh = null;\nif (!qd.chi_ghi_log) {\n    const [d1, d2] = (LCD[qd.ket_qua] || [qd.ket_qua, '']).map((s) => String(s).slice(0, 16));\n    lenh = MO.includes(qd.ket_qua)\n        ? { act: 'open', d1, d2 }\n        : { act: 'deny', d1, d2, bip: qd.ket_qua === 'DA_DIEM_DANH' ? 1 : 3 };\n    if (qd.ma_yc !== null && qd.ma_yc !== undefined) lenh.ma_yc = qd.ma_yc;\n}\n\nconst now = thoiGian();\nconst ghiLog = {\n    topic: 'INSERT INTO diem_danh (thoi_gian, ma_cong, uid, mssv, ma_ca, ket_qua, ghi_chu, diem_giong, anh) VALUES ($a, $b, $c, $d, $e, $f, $g, $h, $i)',\n    payload: [now, qd.ma_cong || 'gate01', qd.uid || null, qd.mssv || null, qd.ma_ca || null, qd.ket_qua, qd.ghi_chu || '', qd.diem_giong ?? null, qd.anh || null]\n};\nconst vao = MO.includes(qd.ket_qua);\nconst hienThi = { payload: { thoi_gian: now, uid: qd.uid || '-', mssv: qd.mssv, ho_ten: qd.ho_ten, ket_qua: qd.ket_qua, ghi_chu: qd.ghi_chu, anh: qd.anh || null, diem: qd.diem_giong ?? null, mau: vao ? '#10B981' : (qd.ket_qua === 'DA_DIEM_DANH' ? '#F59E0B' : '#E5484D') } };\n\n// Cảnh báo: nghi thi hộ, camera lỗi, thẻ lạ, sai ca, sai phòng, quá giờ (kèm tên ảnh nếu có)\nconst CANH_BAO = { SAI_NGUOI: 'NGHI THI HO', KHONG_THAY_MAT: 'Khong thay khuon mat', CAMERA_LOI: 'Camera khong phan hoi', THE_LA: 'The la', SAI_CA: 'Sai ca thi', SAI_PHONG: 'Sai phong thi', QUA_MUON: 'Qua gio vao thi', CHUA_DANG_KY_MAT: 'Chua dang ky khuon mat' };\nlet canhBao = null;\nif (CANH_BAO[qd.ket_qua]) {\n    canhBao = { payload: CANH_BAO[qd.ket_qua] + ' - cong ' + (qd.ma_cong || 'gate01') + ', the ' + (qd.uid || '-') + (qd.ho_ten ? ' (' + qd.ho_ten + ')' : '') + (qd.ghi_chu ? ': ' + qd.ghi_chu : '') + ' luc ' + now, anh: qd.anh || null };\n}\nnode.status({ fill: vao ? 'green' : 'red', shape: 'dot', text: qd.ket_qua + ' ' + (qd.mssv || qd.uid || '') });\nreturn [lenh ? { topic: caiCong, payload: lenh } : null, ghiLog, hienThi, canhBao];\n",
+    "outputs": 4,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 1890,
+    "y": 460,
+    "wires": [
+      [
+        "215d6a2a0000001f"
+      ],
+      [
+        "215d6a2b00000020"
+      ],
+      [
+        "215d6a2b00000021"
+      ],
+      [
+        "215d6a290000000f",
+        "215d6a2a00000012"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2b00000023",
+    "type": "mqtt out",
+    "z": "215d6a290000000e",
+    "name": "Yêu cầu chụp (cam01)",
+    "topic": "",
+    "qos": "1",
+    "retain": "",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "215d6a2900000001",
+    "x": 1590,
+    "y": 529,
+    "wires": []
+  },
+  {
+    "id": "215d6a2b00000024",
+    "type": "function",
+    "z": "215d6a290000000e",
+    "name": "Áp luật R1 R2 R4 + phòng",
+    "func": "\n// ===== Tiện ích chung (sinh tự động) =====\nconst pad = (x) => String(x).padStart(2, '0');\nconst ngayNay = (d = new Date()) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());\nconst gioNay = (d = new Date()) => pad(d.getHours()) + ':' + pad(d.getMinutes());\nconst thoiGian = (d = new Date()) => ngayNay(d) + ' ' + gioNay(d) + ':' + pad(d.getSeconds());\nconst doiPhut = (hhmm) => { const [h, m] = String(hhmm).split(':').map(Number); return h * 60 + m; };\nconst phutSangGio = (p) => pad(Math.floor(((p % 1440) + 1440) % 1440 / 60)) + ':' + pad(((p % 60) + 60) % 60);\nconst khongDau = (s) => String(s || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toUpperCase();\n// =========================================\n// Đầu vào: msg.yc (yêu cầu), msg.payload = các dòng đăng ký thi hôm nay của chủ thẻ\nconst MO_TRUOC = 30;      // mở cửa trước giờ thi 30 phút\nconst TRE_TOI_DA = 15;    // R2: trễ <= 15 phút vẫn cho vào (ghi MUON), trễ hơn -> từ chối\nconst CHO_CAMERA_MS = 10000;\nconst yc = msg.yc;\nconst rows = msg.payload || [];\nconst bay = doiPhut(gioNay());\nconst qd = { ...yc, mssv: null, ho_ten: null, ma_ca: null, ket_qua: null, ghi_chu: '' };\nconst tra = () => [{ payload: qd }, null];\nif (global.get('n21_face_active') && !yc.tu_quyet) { qd.ket_qua='DANG_NHAN_DIEN'; qd.ghi_chu='Dang nhan dien bang camera, khong quet the'; return tra(); }\n\n// Thiết bị tự quyết (firmware v3 hoặc ESP32 chạy chế độ dự phòng): chỉ ghi log\nif (yc.tu_quyet) {\n    if (rows.length) { qd.mssv = rows[0].mssv; qd.ho_ten = rows[0].ho_ten; }\n    qd.ket_qua = yc.che_do === 'DU_PHONG' ? 'DU_PHONG' : yc.tu_quyet;\n    qd.ghi_chu = 'Thiet bi tu quyet (' + yc.che_do + '): ' + yc.tu_quyet;\n    qd.chi_ghi_log = true;\n    return tra();\n}\n// Thẻ không có trong CSDL\nif (!rows.length) { qd.ket_qua = 'THE_LA'; qd.ghi_chu = 'The khong co trong CSDL'; return tra(); }\n\nconst sv = rows[0];\nqd.mssv = sv.mssv; qd.ho_ten = sv.ho_ten;\nconst cacCa = rows.filter((r) => r.ma_ca !== null);\n// R4 lịch ca: chỉ các ca đang trong khung giờ (từ 30 phút trước giờ bắt đầu đến giờ kết thúc)\nconst dangMo = cacCa.filter((r) => Date.now() >= new Date(ngayNay() + 'T' + r.gio_bat_dau + ':00').getTime() - MO_TRUOC * 60000 && Date.now() < new Date(ngayNay() + 'T' + r.gio_ket_thuc + ':00').getTime());\nif (!dangMo.length) {\n    qd.ket_qua = 'SAI_CA';\n    const sau = cacCa.filter((r) => doiPhut(r.gio_bat_dau) - MO_TRUOC > bay).sort((a, b) => doiPhut(a.gio_bat_dau) - doiPhut(b.gio_bat_dau))[0];\n    qd.lcd2 = sau ? 'Ca ' + sau.ma_ca + ' luc ' + sau.gio_bat_dau : 'Hom nay ko co ca';\n    qd.ghi_chu = sau ? 'Chua den gio: ca ' + sau.ma_ca + ' bat dau ' + sau.gio_bat_dau : 'Khong co ca thi dang mo';\n    return tra();\n}\n// R1 đúng ca + đúng phòng (phòng gắn với cổng)\nconst ca = dangMo.find((r) => r.ma_cong === yc.ma_cong);\nif (!ca) {\n    qd.ma_ca = dangMo[0].ma_ca; qd.ket_qua = 'SAI_PHONG'; qd.phong_dung = dangMo[0].ma_phong;\n    qd.ghi_chu = 'Ca ' + dangMo[0].ma_ca + ' thi o phong ' + dangMo[0].ma_phong;\n    return tra();\n}\nqd.ma_ca = ca.ma_ca;\nif (ca.da_vao > 0) { qd.ket_qua = 'DA_DIEM_DANH'; qd.ghi_chu = 'Da vao ca ' + ca.ma_ca; return tra(); }\n// R2 đến muộn\nconst tre = bay - doiPhut(ca.gio_bat_dau);\nqd.tre = tre;\nif (Date.now() > new Date(ngayNay() + 'T' + ca.gio_bat_dau + ':00').getTime() + TRE_TOI_DA * 60000) { qd.ket_qua = 'QUA_MUON'; qd.ghi_chu = 'Tre ' + tre + ' phut (toi da ' + TRE_TOI_DA + ')'; return tra(); }\nqd.ket_qua = tre > 0 ? 'MUON' : 'HOP_LE';\nif (tre > 0) qd.ghi_chu = 'Tre ' + tre + ' phut';\n\n// Bắt buộc 2 lớp: thẻ hợp lệ VÀ khuôn mặt khớp chủ thẻ thì mới mở cổng\nif (!sv.da_dang_ky_mat) {\n    qd.ket_qua = 'CHUA_DANG_KY_MAT';\n    qd.ghi_chu = 'Sinh vien chua dang ky khuon mat, khong the xac minh';\n    return tra();\n}\nconst maCam = 'cam-' + Date.now();\nconst cho = flow.get('cho_camera') || {};\ncho[maCam] = { qd, han: Date.now() + CHO_CAMERA_MS };\nflow.set('cho_camera', cho);\nreturn [{ payload: { ...qd, ket_qua: 'CHO_CAMERA' } }, { topic: 'n21/cam01/capture', payload: { ma_yc: maCam, mssv: sv.mssv } }];\n",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 1290,
+    "y": 460,
+    "wires": [
+      [
+        "215d6a2b00000022"
+      ],
+      [
+        "215d6a2b00000023"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2b00000025",
+    "type": "sqlite",
+    "z": "215d6a290000000e",
+    "mydb": "215d6a2900000002",
+    "sqlquery": "msg.topic",
+    "sql": "",
+    "name": "Tra cứu sinh viên + ca hôm nay",
+    "x": 975,
+    "y": 460,
+    "wires": [
+      [
+        "215d6a2b00000024"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2b00000026",
+    "type": "function",
+    "z": "215d6a290000000e",
+    "name": "Chuẩn bị tra cứu",
+    "func": "\n// ===== Tiện ích chung (sinh tự động) =====\nconst pad = (x) => String(x).padStart(2, '0');\nconst ngayNay = (d = new Date()) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());\nconst gioNay = (d = new Date()) => pad(d.getHours()) + ':' + pad(d.getMinutes());\nconst thoiGian = (d = new Date()) => ngayNay(d) + ' ' + gioNay(d) + ':' + pad(d.getSeconds());\nconst doiPhut = (hhmm) => { const [h, m] = String(hhmm).split(':').map(Number); return h * 60 + m; };\nconst phutSangGio = (p) => pad(Math.floor(((p % 1440) + 1440) % 1440 / 60)) + ':' + pad(((p % 60) + 60) % 60);\nconst khongDau = (s) => String(s || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toUpperCase();\n// =========================================\nconst p = msg.payload;\nif (!p || typeof p !== 'object' || !p.uid) { node.warn('Tin rfid khong hop le: ' + JSON.stringify(p)); return null; }\nconst ma_cong = (msg.topic.split('/')[1]) || 'gate01';\nconst yc = { uid: String(p.uid).toUpperCase(), ma_yc: p.ma_yc ?? null, ma_cong };\nif (p.ket_qua) { yc.tu_quyet = p.ket_qua; yc.che_do = p.che_do || 'V3'; }\nmsg.yc = yc;\nmsg.topic = \"SELECT sv.mssv, sv.ho_ten, sv.da_dang_ky_mat, c.ma_ca, c.ten_mon, c.gio_bat_dau, c.gio_ket_thuc, c.ma_phong, p.ma_cong, \" +\n    \"(SELECT COUNT(*) FROM diem_danh d WHERE d.mssv = sv.mssv AND d.ma_ca = c.ma_ca AND d.ket_qua IN ('HOP_LE','MUON')) AS da_vao \" +\n    \"FROM sinh_vien sv \" +\n    \"LEFT JOIN dang_ky_thi dk ON dk.mssv = sv.mssv \" +\n    \"LEFT JOIN ca_thi c ON c.ma_ca = dk.ma_ca AND c.ngay = $ngay \" +\n    \"LEFT JOIN phong_thi p ON p.ma_phong = c.ma_phong \" +\n    \"WHERE sv.uid = $uid\";\nmsg.payload = [ngayNay(), yc.uid];\nreturn msg;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 660,
+    "y": 460,
+    "wires": [
+      [
+        "215d6a2b00000025"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2b00000027",
+    "type": "mqtt in",
+    "z": "215d6a290000000e",
+    "name": "n21/+/rfid",
+    "topic": "n21/+/rfid",
+    "qos": "1",
+    "datatype": "json",
+    "broker": "215d6a2900000001",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 210,
+    "y": 460,
+    "wires": [
+      [
+        "215d6a2b00000026"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2b00000028",
+    "type": "function",
+    "z": "215d6a290000000e",
+    "name": "Kết quả camera AI",
+    "func": "\n// ===== Tiện ích chung (sinh tự động) =====\nconst pad = (x) => String(x).padStart(2, '0');\nconst ngayNay = (d = new Date()) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());\nconst gioNay = (d = new Date()) => pad(d.getHours()) + ':' + pad(d.getMinutes());\nconst thoiGian = (d = new Date()) => ngayNay(d) + ' ' + gioNay(d) + ':' + pad(d.getSeconds());\nconst doiPhut = (hhmm) => { const [h, m] = String(hhmm).split(':').map(Number); return h * 60 + m; };\nconst phutSangGio = (p) => pad(Math.floor(((p % 1440) + 1440) % 1440 / 60)) + ':' + pad(((p % 60) + 60) % 60);\nconst khongDau = (s) => String(s || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toUpperCase();\n// =========================================\n// Nhận kết quả xác minh khuôn mặt từ camera ảo (Python) và chuyển thành quyết định\nconst p = msg.payload || {};\nconst cho = flow.get('cho_camera') || {};\nconst muc = cho[p.ma_yc];\nif (!muc) { node.warn('Ket qua camera khong khop yeu cau nao (co the da het gio)'); return null; }\ndelete cho[p.ma_yc]; flow.set('cho_camera', cho);\nconst qd = { ...muc.qd, anh: p.anh || null, diem_giong: (typeof p.diem === 'number') ? Number(p.diem.toFixed(3)) : null };\nif (!p.co_mat) { qd.ket_qua = 'KHONG_THAY_MAT'; qd.ghi_chu = 'Camera khong thay khuon mat'; }\nelse if (!p.khop) {\n    qd.ket_qua = 'SAI_NGUOI';\n    qd.ghi_chu = 'Mat khong khop ' + qd.mssv + ' (diem ' + (qd.diem_giong ?? '?') + ')' + (p.giong_nhat ? ', giong ' + p.giong_nhat : '');\n} else {\n    qd.ghi_chu = (qd.ghi_chu ? qd.ghi_chu + '; ' : '') + 'Khop khuon mat ' + qd.diem_giong;\n}\nreturn { payload: qd };\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 1290,
+    "y": 598,
+    "wires": [
+      [
+        "215d6a2b00000022"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2b00000029",
+    "type": "mqtt in",
+    "z": "215d6a290000000e",
+    "name": "n21/cam01/photo",
+    "topic": "n21/cam01/photo",
+    "qos": "1",
+    "datatype": "json",
+    "broker": "215d6a2900000001",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 960,
+    "y": 598,
+    "wires": [
+      [
+        "215d6a2b00000028"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2b0000002a",
+    "type": "function",
+    "z": "215d6a290000000e",
+    "name": "Hết giờ chờ camera",
+    "func": "\n// ===== Tiện ích chung (sinh tự động) =====\nconst pad = (x) => String(x).padStart(2, '0');\nconst ngayNay = (d = new Date()) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());\nconst gioNay = (d = new Date()) => pad(d.getHours()) + ':' + pad(d.getMinutes());\nconst thoiGian = (d = new Date()) => ngayNay(d) + ' ' + gioNay(d) + ':' + pad(d.getSeconds());\nconst doiPhut = (hhmm) => { const [h, m] = String(hhmm).split(':').map(Number); return h * 60 + m; };\nconst phutSangGio = (p) => pad(Math.floor(((p % 1440) + 1440) % 1440 / 60)) + ':' + pad(((p % 60) + 60) % 60);\nconst khongDau = (s) => String(s || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toUpperCase();\n// =========================================\n// Kịch bản bất thường: camera không trả lời trong 10 giây -> từ chối + cảnh báo\nconst cho = flow.get('cho_camera') || {};\nconst ra = [];\nfor (const k of Object.keys(cho)) {\n    if (Date.now() > cho[k].han) {\n        ra.push({ payload: { ...cho[k].qd, ket_qua: 'CAMERA_LOI', ghi_chu: 'Camera khong phan hoi sau 10 giay' } });\n        delete cho[k];\n    }\n}\nif (!ra.length) return null;\nflow.set('cho_camera', cho);\nreturn [ra];\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 1290,
+    "y": 667,
+    "wires": [
+      [
+        "215d6a2b00000022"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2b0000002b",
+    "type": "inject",
+    "z": "215d6a290000000e",
+    "name": "Mỗi 1 giây",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "1",
+    "crontab": "",
+    "once": false,
+    "onceDelay": "1",
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 975,
+    "y": 667,
+    "wires": [
+      [
+        "215d6a2b0000002a"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2b0000002c",
+    "type": "comment",
+    "z": "215d6a290000000e",
+    "name": "③ Lịch sử điểm danh → bảng trên Dashboard (cập nhật sau mỗi lần ghi log và mỗi 30 s)",
+    "info": "",
+    "x": 435,
+    "y": 782,
+    "wires": []
+  },
+  {
+    "id": "215d6a2c0000002d",
+    "type": "ui-table",
+    "z": "215d6a290000000e",
+    "group": "215d6a290000000a",
+    "name": "Bảng lịch sử",
+    "label": "",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "maxrows": 10,
+    "passthru": false,
+    "autocols": true,
+    "showSearch": true,
+    "deselect": true,
+    "selectionType": "none",
+    "columns": [],
+    "mobileBreakpoint": "sm",
+    "mobileBreakpointType": "defaults",
+    "action": "replace",
+    "className": "",
+    "x": 1620,
+    "y": 828,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "215d6a2c0000002e",
+    "type": "sqlite",
+    "z": "215d6a290000000e",
+    "mydb": "215d6a2900000002",
+    "sqlquery": "msg.topic",
+    "sql": "",
+    "name": "Đọc 30 log gần nhất",
+    "x": 1290,
+    "y": 828,
+    "wires": [
+      [
+        "215d6a2c0000002d"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2c0000002f",
+    "type": "function",
+    "z": "215d6a290000000e",
+    "name": "SQL lịch sử",
+    "func": "\n// ===== Tiện ích chung (sinh tự động) =====\nconst pad = (x) => String(x).padStart(2, '0');\nconst ngayNay = (d = new Date()) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());\nconst gioNay = (d = new Date()) => pad(d.getHours()) + ':' + pad(d.getMinutes());\nconst thoiGian = (d = new Date()) => ngayNay(d) + ' ' + gioNay(d) + ':' + pad(d.getSeconds());\nconst doiPhut = (hhmm) => { const [h, m] = String(hhmm).split(':').map(Number); return h * 60 + m; };\nconst phutSangGio = (p) => pad(Math.floor(((p % 1440) + 1440) % 1440 / 60)) + ':' + pad(((p % 60) + 60) % 60);\nconst khongDau = (s) => String(s || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toUpperCase();\n// =========================================\nmsg.topic = \"SELECT d.thoi_gian AS 'Thời gian', d.uid AS 'Thẻ', IFNULL(s.ho_ten, '-') AS 'Họ tên', IFNULL(d.mssv, '-') AS 'MSSV', IFNULL(d.ma_ca, '-') AS 'Ca', d.ket_qua AS 'Kết quả', d.ghi_chu AS 'Ghi chú', IFNULL(d.diem_giong, '') AS 'Độ giống' \" +\n    \"FROM diem_danh d LEFT JOIN sinh_vien s ON s.mssv = d.mssv ORDER BY d.id DESC LIMIT 30\";\nmsg.payload = [];\nreturn msg;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 975,
+    "y": 828,
+    "wires": [
+      [
+        "215d6a2c0000002e"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2c00000030",
+    "type": "inject",
+    "z": "215d6a290000000e",
+    "name": "Mỗi 30 giây",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "30",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "2",
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 660,
+    "y": 828,
+    "wires": [
+      [
+        "215d6a2c0000002f"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2c00000031",
+    "type": "ui-event",
+    "z": "215d6a290000000e",
+    "ui": "215d6a2900000003",
+    "name": "Khi mở trang",
+    "x": 660,
+    "y": 874,
+    "wires": [
+      [
+        "215d6a2c0000002f",
+        "215d6a2c0000003d"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2c00000032",
+    "type": "comment",
+    "z": "215d6a290000000e",
+    "name": "④ Trạng thái cổng & camera (LWT online/offline) → log + cảnh báo khi mất kết nối (R5 watchdog)",
+    "info": "",
+    "x": 495,
+    "y": 920,
+    "wires": []
+  },
+  {
+    "id": "215d6a2c00000033",
+    "type": "ui-text",
+    "z": "215d6a290000000e",
+    "group": "215d6a2900000007",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "name": "Cổng gate01",
+    "label": "Cổng gate01",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": true,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 1620,
+    "y": 943,
+    "wires": []
+  },
+  {
+    "id": "215d6a2c00000034",
+    "type": "ui-text",
+    "z": "215d6a290000000e",
+    "group": "215d6a2900000007",
+    "order": 2,
+    "width": 0,
+    "height": 0,
+    "name": "Camera cam01",
+    "label": "Camera AI cam01",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": true,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 1620,
+    "y": 989,
+    "wires": []
+  },
+  {
+    "id": "215d6a2c00000035",
+    "type": "sqlite",
+    "z": "215d6a290000000e",
+    "mydb": "215d6a2900000002",
+    "sqlquery": "msg.topic",
+    "sql": "",
+    "name": "Ghi trạng thái",
+    "x": 1620,
+    "y": 1035,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "215d6a2c00000036",
+    "type": "function",
+    "z": "215d6a290000000e",
+    "name": "Trạng thái thiết bị",
+    "func": "\n// ===== Tiện ích chung (sinh tự động) =====\nconst pad = (x) => String(x).padStart(2, '0');\nconst ngayNay = (d = new Date()) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());\nconst gioNay = (d = new Date()) => pad(d.getHours()) + ':' + pad(d.getMinutes());\nconst thoiGian = (d = new Date()) => ngayNay(d) + ' ' + gioNay(d) + ':' + pad(d.getSeconds());\nconst doiPhut = (hhmm) => { const [h, m] = String(hhmm).split(':').map(Number); return h * 60 + m; };\nconst phutSangGio = (p) => pad(Math.floor(((p % 1440) + 1440) % 1440 / 60)) + ':' + pad(((p % 60) + 60) % 60);\nconst khongDau = (s) => String(s || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toUpperCase();\n// =========================================\nconst thietBi = msg.topic.split('/')[1];               // gate01 / cam01\nconst tt = String(msg.payload).trim();\nconst truoc = flow.get('tt_' + thietBi);\nflow.set('tt_' + thietBi, tt);\nconst hien = { payload: (tt === 'online' ? '🟢 online' : '🔴 offline') + ' (' + gioNay() + ')' };\nconst ra = [thietBi === 'gate01' ? hien : null, thietBi === 'cam01' ? hien : null, null, null];\nif (truoc !== tt) {\n    ra[2] = { topic: 'INSERT INTO trang_thai_thiet_bi (thoi_gian, thiet_bi, trang_thai) VALUES ($a, $b, $c)', payload: [thoiGian(), thietBi, tt] };\n    if (tt === 'offline' && truoc !== undefined) ra[3] = { payload: 'Thiet bi ' + thietBi + ' MAT KET NOI luc ' + thoiGian() };\n}\nreturn ra;\n",
+    "outputs": 4,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 1290,
+    "y": 989,
+    "wires": [
+      [
+        "215d6a2c00000033"
+      ],
+      [
+        "215d6a2c00000034"
+      ],
+      [
+        "215d6a2c00000035"
+      ],
+      [
+        "215d6a290000000f",
+        "215d6a2a00000012"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2c00000037",
+    "type": "mqtt in",
+    "z": "215d6a290000000e",
+    "name": "n21/+/status",
+    "topic": "n21/+/status",
+    "qos": "1",
+    "datatype": "utf8",
+    "broker": "215d6a2900000001",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 960,
+    "y": 989,
+    "wires": [
+      [
+        "215d6a2c00000036"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2c00000038",
+    "type": "comment",
+    "z": "215d6a290000000e",
+    "name": "⑤ R4 lịch ca thi: mỗi 30 s xác định ca đang diễn ra ở cổng gate01, thông báo khi ca bắt đầu / kết thúc",
+    "info": "",
+    "x": 480,
+    "y": 1104,
+    "wires": []
+  },
+  {
+    "id": "215d6a2c00000039",
+    "type": "ui-text",
+    "z": "215d6a290000000e",
+    "group": "215d6a2900000007",
+    "order": 3,
+    "width": 0,
+    "height": 0,
+    "name": "Ca hiện tại",
+    "label": "Ca hiện tại",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": true,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 1620,
+    "y": 1150,
+    "wires": []
+  },
+  {
+    "id": "215d6a2c0000003a",
+    "type": "ui-text",
+    "z": "215d6a290000000e",
+    "group": "215d6a2900000007",
+    "order": 4,
+    "width": 0,
+    "height": 0,
+    "name": "Sĩ số",
+    "label": "Có mặt / đăng ký",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": true,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 1620,
+    "y": 1196,
+    "wires": []
+  },
+  {
+    "id": "215d6a2c0000003b",
+    "type": "function",
+    "z": "215d6a290000000e",
+    "name": "Ca đang diễn ra",
+    "func": "\n// ===== Tiện ích chung (sinh tự động) =====\nconst pad = (x) => String(x).padStart(2, '0');\nconst ngayNay = (d = new Date()) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());\nconst gioNay = (d = new Date()) => pad(d.getHours()) + ':' + pad(d.getMinutes());\nconst thoiGian = (d = new Date()) => ngayNay(d) + ' ' + gioNay(d) + ':' + pad(d.getSeconds());\nconst doiPhut = (hhmm) => { const [h, m] = String(hhmm).split(':').map(Number); return h * 60 + m; };\nconst phutSangGio = (p) => pad(Math.floor(((p % 1440) + 1440) % 1440 / 60)) + ':' + pad(((p % 60) + 60) % 60);\nconst khongDau = (s) => String(s || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toUpperCase();\n// =========================================\nconst bay = doiPhut(gioNay());\nconst dsCa = msg.payload || [];\nconst ca = dsCa.find((c) => bay >= doiPhut(c.gio_bat_dau) - 30 && bay <= doiPhut(c.gio_ket_thuc));\nconst da = flow.get('thong_bao_ca') || {};\nconst thongBao = [];\nfor (const c of dsCa) {\n    const kBd = ngayNay() + '-bd-' + c.ma_ca, kKt = ngayNay() + '-kt-' + c.ma_ca;\n    const bd = doiPhut(c.gio_bat_dau), kt = doiPhut(c.gio_ket_thuc);\n    if (bay >= bd && bay <= bd + 2 && !da[kBd]) { da[kBd] = 1; thongBao.push({ payload: 'Ca ' + c.ma_ca + ' (' + c.ten_mon + ', phong ' + c.ma_phong + ') BAT DAU ' + c.gio_bat_dau + '. Da vao: ' + c.so_vao + '/' + c.so_dk }); }\n    if (bay > kt && bay <= kt + 5 && !da[kKt]) { da[kKt] = 1; thongBao.push({ payload: 'Ca ' + c.ma_ca + ' (' + c.ten_mon + ') KET THUC. Co mat ' + c.so_vao + '/' + c.so_dk + ', vang ' + (c.so_dk - c.so_vao) }); }\n}\nflow.set('thong_bao_ca', da);\nreturn [\n    { payload: ca ? 'Ca ' + ca.ma_ca + ' · ' + ca.ten_mon + ' · ' + ca.gio_bat_dau + '–' + ca.gio_ket_thuc + ' · ' + ca.ma_phong : 'Không có ca đang mở' },\n    { payload: ca ? ca.so_vao + ' / ' + ca.so_dk : '-' },\n    thongBao.length ? thongBao : null\n];\n",
+    "outputs": 3,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 1290,
+    "y": 1173,
+    "wires": [
+      [
+        "215d6a2c00000039"
+      ],
+      [
+        "215d6a2c0000003a"
+      ],
+      [
+        "215d6a290000000f",
+        "215d6a2a00000012"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2c0000003c",
+    "type": "sqlite",
+    "z": "215d6a290000000e",
+    "mydb": "215d6a2900000002",
+    "sqlquery": "msg.topic",
+    "sql": "",
+    "name": "Ca hôm nay của cổng",
+    "x": 975,
+    "y": 1173,
+    "wires": [
+      [
+        "215d6a2c0000003b"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2c0000003d",
+    "type": "function",
+    "z": "215d6a290000000e",
+    "name": "SQL ca hôm nay",
+    "func": "\n// ===== Tiện ích chung (sinh tự động) =====\nconst pad = (x) => String(x).padStart(2, '0');\nconst ngayNay = (d = new Date()) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());\nconst gioNay = (d = new Date()) => pad(d.getHours()) + ':' + pad(d.getMinutes());\nconst thoiGian = (d = new Date()) => ngayNay(d) + ' ' + gioNay(d) + ':' + pad(d.getSeconds());\nconst doiPhut = (hhmm) => { const [h, m] = String(hhmm).split(':').map(Number); return h * 60 + m; };\nconst phutSangGio = (p) => pad(Math.floor(((p % 1440) + 1440) % 1440 / 60)) + ':' + pad(((p % 60) + 60) % 60);\nconst khongDau = (s) => String(s || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toUpperCase();\n// =========================================\nmsg.topic = \"SELECT c.ma_ca, c.ten_mon, c.gio_bat_dau, c.gio_ket_thuc, c.ma_phong, \" +\n    \"(SELECT COUNT(*) FROM dang_ky_thi d WHERE d.ma_ca = c.ma_ca) AS so_dk, \" +\n    \"(SELECT COUNT(DISTINCT x.mssv) FROM diem_danh x WHERE x.ma_ca = c.ma_ca AND x.ket_qua IN ('HOP_LE','MUON')) AS so_vao \" +\n    \"FROM ca_thi c JOIN phong_thi p ON p.ma_phong = c.ma_phong WHERE c.ngay = $ngay AND p.ma_cong = $cong ORDER BY c.gio_bat_dau\";\nmsg.payload = [ngayNay(), 'gate01'];\nreturn msg;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 660,
+    "y": 1173,
+    "wires": [
+      [
+        "215d6a2c0000003c"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2c0000003e",
+    "type": "inject",
+    "z": "215d6a290000000e",
+    "name": "Mỗi 30 giây",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "30",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "3",
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 330,
+    "y": 1173,
+    "wires": [
+      [
+        "215d6a2c0000003d"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2c0000003f",
+    "type": "comment",
+    "z": "215d6a290000000e",
+    "name": "⑥ Điều khiển từ Dashboard: giám thị mở cổng từ xa (ghi log MO_TU_XA, không tính điểm danh)",
+    "info": "",
+    "x": 450,
+    "y": 1288,
+    "wires": []
+  },
+  {
+    "id": "215d6a2c00000040",
+    "type": "ui-button",
+    "z": "215d6a290000000e",
+    "group": "215d6a2900000009",
+    "name": "Mở cổng từ xa",
+    "label": "Mở cổng từ xa",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "emulateClick": false,
+    "tooltip": "Gửi lệnh mở cổng gate01",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "gate-open",
+    "iconPosition": "left",
+    "payload": "open",
+    "payloadType": "str",
+    "topic": "mo_tu_xa",
+    "topicType": "str",
+    "buttonColor": "",
+    "textColor": "",
+    "iconColor": "",
+    "enableClick": true,
+    "enablePointerdown": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "enablePointerup": false,
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "x": 225,
+    "y": 1334,
+    "wires": [
+      [
+        "215d6a2c00000041"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2c00000041",
+    "type": "function",
+    "z": "215d6a290000000e",
+    "name": "Lệnh mở từ xa",
+    "func": "\n// ===== Tiện ích chung (sinh tự động) =====\nconst pad = (x) => String(x).padStart(2, '0');\nconst ngayNay = (d = new Date()) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());\nconst gioNay = (d = new Date()) => pad(d.getHours()) + ':' + pad(d.getMinutes());\nconst thoiGian = (d = new Date()) => ngayNay(d) + ' ' + gioNay(d) + ':' + pad(d.getSeconds());\nconst doiPhut = (hhmm) => { const [h, m] = String(hhmm).split(':').map(Number); return h * 60 + m; };\nconst phutSangGio = (p) => pad(Math.floor(((p % 1440) + 1440) % 1440 / 60)) + ':' + pad(((p % 60) + 60) % 60);\nconst khongDau = (s) => String(s || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toUpperCase();\n// =========================================\nconst nguoi = (msg._client && msg._client.user && msg._client.user.username) || 'giam thi';\nreturn { payload: { ket_qua: 'MO_TU_XA', ma_cong: 'gate01', ma_yc: null, ghi_chu: 'Mo tu Dashboard boi ' + nguoi } };\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 600,
+    "y": 1334,
+    "wires": [
+      [
+        "215d6a2b00000022"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2c00000046",
+    "type": "tab",
+    "label": "W6 - Quan ly thi",
+    "disabled": false,
+    "info": "Tầng 4 Ứng dụng: quản lý sinh viên, ca thi, đăng ký dự thi; ra lệnh camera AI chụp dataset khuôn mặt."
+  },
+  {
+    "id": "215d6a2c00000047",
+    "type": "ui-notification",
+    "z": "215d6a2c00000046",
+    "ui": "215d6a2900000003",
+    "position": "top right",
+    "colorDefault": true,
+    "color": "#000000",
+    "displayTime": "6",
+    "showCountdown": true,
+    "outputs": 0,
+    "allowDismiss": true,
+    "dismissText": "Đóng",
+    "allowConfirm": false,
+    "confirmText": "OK",
+    "raw": false,
+    "className": "",
+    "name": "Thông báo quản lý",
+    "x": 1860,
+    "y": 184,
+    "wires": []
+  },
+  {
+    "id": "215d6a2c00000048",
+    "type": "mqtt out",
+    "z": "215d6a2c00000046",
+    "name": "Lệnh camera (cam01)",
+    "topic": "",
+    "qos": "1",
+    "retain": "",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "215d6a2900000001",
+    "x": 1860,
+    "y": 598,
+    "wires": []
+  },
+  {
+    "id": "215d6a2c00000049",
+    "type": "ui-table",
+    "z": "215d6a2c00000046",
+    "group": "215d6a290000000b",
+    "name": "Bảng sinh viên",
+    "label": "",
+    "order": 9,
+    "width": 0,
+    "height": 0,
+    "maxrows": 10,
+    "passthru": false,
+    "autocols": true,
+    "showSearch": true,
+    "deselect": true,
+    "selectionType": "none",
+    "columns": [],
+    "mobileBreakpoint": "sm",
+    "mobileBreakpointType": "defaults",
+    "action": "replace",
+    "className": "",
+    "x": 1860,
+    "y": 299,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "215d6a2c0000004c",
+    "type": "sqlite",
+    "z": "215d6a2c00000046",
+    "mydb": "215d6a2900000002",
+    "sqlquery": "msg.topic",
+    "sql": "",
+    "name": "Đọc sinh viên",
+    "x": 1560,
+    "y": 299,
+    "wires": [
+      [
+        "215d6a2c00000049"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2c0000004d",
+    "type": "sqlite",
+    "z": "215d6a2c00000046",
+    "mydb": "215d6a2900000002",
+    "sqlquery": "msg.topic",
+    "sql": "",
+    "name": "Đọc ca thi",
+    "x": 1560,
+    "y": 391,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "215d6a2c0000004e",
+    "type": "sqlite",
+    "z": "215d6a2c00000046",
+    "mydb": "215d6a2900000002",
+    "sqlquery": "msg.topic",
+    "sql": "",
+    "name": "Đọc đăng ký",
+    "x": 1560,
+    "y": 483,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "215d6a2c0000004f",
+    "type": "function",
+    "z": "215d6a2c00000046",
+    "name": "SQL đọc 3 bảng",
+    "func": "\n// ===== Tiện ích chung (sinh tự động) =====\nconst pad = (x) => String(x).padStart(2, '0');\nconst ngayNay = (d = new Date()) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());\nconst gioNay = (d = new Date()) => pad(d.getHours()) + ':' + pad(d.getMinutes());\nconst thoiGian = (d = new Date()) => ngayNay(d) + ' ' + gioNay(d) + ':' + pad(d.getSeconds());\nconst doiPhut = (hhmm) => { const [h, m] = String(hhmm).split(':').map(Number); return h * 60 + m; };\nconst phutSangGio = (p) => pad(Math.floor(((p % 1440) + 1440) % 1440 / 60)) + ':' + pad(((p % 60) + 60) % 60);\nconst khongDau = (s) => String(s || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toUpperCase();\n// =========================================\nconst sv = { topic: \"SELECT mssv AS 'MSSV', ho_ten AS 'Họ tên', uid AS 'Thẻ RFID', CASE da_dang_ky_mat WHEN 1 THEN 'Đã có' ELSE 'Chưa' END AS 'Khuôn mặt' FROM sinh_vien ORDER BY mssv\", payload: [] };\nconst ca = { topic: \"SELECT c.ma_ca AS 'Mã ca', c.ten_mon AS 'Môn', c.ngay AS 'Ngày', c.gio_bat_dau || '–' || c.gio_ket_thuc AS 'Giờ', c.ma_phong AS 'Phòng', p.ma_cong AS 'Cổng' FROM ca_thi c LEFT JOIN phong_thi p ON p.ma_phong = c.ma_phong ORDER BY c.ngay DESC, c.gio_bat_dau\", payload: [] };\nconst dk = { topic: \"SELECT d.ma_ca AS 'Mã ca', c.ten_mon AS 'Môn', c.ngay || ' ' || c.gio_bat_dau AS 'Bắt đầu', d.mssv AS 'MSSV', s.ho_ten AS 'Họ tên', c.ma_phong AS 'Phòng' FROM dang_ky_thi d LEFT JOIN ca_thi c ON c.ma_ca = d.ma_ca LEFT JOIN sinh_vien s ON s.mssv = d.mssv ORDER BY d.ma_ca, d.mssv\", payload: [] };\nreturn [sv, ca, dk];\n",
+    "outputs": 3,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 1260,
+    "y": 391,
+    "wires": [
+      [
+        "215d6a2c0000004c"
+      ],
+      [
+        "215d6a2c0000004d"
+      ],
+      [
+        "215d6a2c0000004e"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2c00000050",
+    "type": "inject",
+    "z": "215d6a2c00000046",
+    "name": "Mỗi 60 giây",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "60",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "2",
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 960,
+    "y": 391,
+    "wires": [
+      [
+        "215d6a2c0000004f"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2c00000051",
+    "type": "ui-event",
+    "z": "215d6a2c00000046",
+    "ui": "215d6a2900000003",
+    "name": "Khi mở trang",
+    "x": 960,
+    "y": 448,
+    "wires": [
+      [
+        "215d6a2c0000004f"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2c00000052",
+    "type": "sqlite",
+    "z": "215d6a2c00000046",
+    "mydb": "215d6a2900000002",
+    "sqlquery": "msg.topic",
+    "sql": "",
+    "name": "Ghi thay đổi",
+    "x": 960,
+    "y": 184,
+    "wires": [
+      [
+        "215d6a2c00000053"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2c00000053",
+    "type": "function",
+    "z": "215d6a2c00000046",
+    "name": "Báo kết quả",
+    "func": "\n// ===== Tiện ích chung (sinh tự động) =====\nconst pad = (x) => String(x).padStart(2, '0');\nconst ngayNay = (d = new Date()) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());\nconst gioNay = (d = new Date()) => pad(d.getHours()) + ':' + pad(d.getMinutes());\nconst thoiGian = (d = new Date()) => ngayNay(d) + ' ' + gioNay(d) + ':' + pad(d.getSeconds());\nconst doiPhut = (hhmm) => { const [h, m] = String(hhmm).split(':').map(Number); return h * 60 + m; };\nconst phutSangGio = (p) => pad(Math.floor(((p % 1440) + 1440) % 1440 / 60)) + ':' + pad(((p % 60) + 60) % 60);\nconst khongDau = (s) => String(s || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toUpperCase();\n// =========================================\nreturn [{ payload: msg.thong_bao || 'Da luu' }, msg];\n",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 1260,
+    "y": 184,
+    "wires": [
+      [
+        "215d6a2c00000047"
+      ],
+      [
+        "215d6a2c0000004f"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2c00000054",
+    "type": "comment",
+    "z": "215d6a2c00000046",
+    "name": "Biểu mẫu trên trang Quản lý → SQL → báo kết quả + làm mới bảng",
+    "info": "",
+    "x": 390,
+    "y": 69,
+    "wires": []
+  },
+  {
+    "id": "215d6a2c00000055",
+    "type": "ui-form",
+    "z": "215d6a2c00000046",
+    "name": "Thêm / sửa sinh viên",
+    "group": "215d6a290000000b",
+    "label": "Thêm / sửa sinh viên",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "options": [
+      {
+        "label": "MSSV",
+        "key": "mssv",
+        "type": "text",
+        "required": true,
+        "rows": null
+      },
+      {
+        "label": "Họ tên",
+        "key": "ho_ten",
+        "type": "text",
+        "required": true,
+        "rows": null
+      },
+      {
+        "label": "Mã thẻ RFID (vd 01:02:03:04)",
+        "key": "uid",
+        "type": "text",
+        "required": false,
+        "rows": null
+      }
+    ],
+    "formValue": {
+      "mssv": "",
+      "ho_ten": "",
+      "uid": ""
+    },
+    "payload": "",
+    "submit": "Lưu sinh viên",
+    "cancel": "Xóa ô",
+    "resetOnSubmit": true,
+    "topic": "topic",
+    "topicType": "msg",
+    "splitLayout": "",
+    "className": "",
+    "passthru": false,
+    "dropdownOptions": [],
+    "x": 225,
+    "y": 115,
+    "wires": [
+      [
+        "215d6a2d00000056"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2d00000056",
+    "type": "function",
+    "z": "215d6a2c00000046",
+    "name": "SQL sinh viên",
+    "func": "\n// ===== Tiện ích chung (sinh tự động) =====\nconst pad = (x) => String(x).padStart(2, '0');\nconst ngayNay = (d = new Date()) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());\nconst gioNay = (d = new Date()) => pad(d.getHours()) + ':' + pad(d.getMinutes());\nconst thoiGian = (d = new Date()) => ngayNay(d) + ' ' + gioNay(d) + ':' + pad(d.getSeconds());\nconst doiPhut = (hhmm) => { const [h, m] = String(hhmm).split(':').map(Number); return h * 60 + m; };\nconst phutSangGio = (p) => pad(Math.floor(((p % 1440) + 1440) % 1440 / 60)) + ':' + pad(((p % 60) + 60) % 60);\nconst khongDau = (s) => String(s || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toUpperCase();\n// =========================================\nconst p = msg.payload;\nmsg.topic = \"INSERT INTO sinh_vien (mssv, ho_ten, uid) VALUES ($a, $b, $c) ON CONFLICT(mssv) DO UPDATE SET ho_ten = excluded.ho_ten, uid = excluded.uid\";\nmsg.payload = [String(p.mssv).trim(), String(p.ho_ten).trim(), p.uid ? String(p.uid).trim().toUpperCase() : null];\nmsg.thong_bao = 'Da luu sinh vien ' + msg.payload[0];\nreturn msg;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 600,
+    "y": 115,
+    "wires": [
+      [
+        "215d6a2c00000052"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2d00000057",
+    "type": "ui-form",
+    "z": "215d6a2c00000046",
+    "name": "Xóa sinh viên",
+    "group": "215d6a290000000b",
+    "label": "Xóa sinh viên",
+    "order": 2,
+    "width": 0,
+    "height": 0,
+    "options": [
+      {
+        "label": "MSSV cần xóa",
+        "key": "mssv",
+        "type": "text",
+        "required": true,
+        "rows": null
+      }
+    ],
+    "formValue": {
+      "mssv": ""
+    },
+    "payload": "",
+    "submit": "Xóa",
+    "cancel": "Xóa ô",
+    "resetOnSubmit": true,
+    "topic": "topic",
+    "topicType": "msg",
+    "splitLayout": "",
+    "className": "",
+    "passthru": false,
+    "dropdownOptions": [],
+    "x": 225,
+    "y": 184,
+    "wires": [
+      [
+        "215d6a2d00000059"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2d00000058",
+    "type": "sqlite",
+    "z": "215d6a2c00000046",
+    "mydb": "215d6a2900000002",
+    "sqlquery": "batch",
+    "sql": "",
+    "name": "Xóa (batch)",
+    "x": 960,
+    "y": 253,
+    "wires": [
+      [
+        "215d6a2c00000053"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2d00000059",
+    "type": "function",
+    "z": "215d6a2c00000046",
+    "name": "SQL xóa sinh viên",
+    "func": "\n// ===== Tiện ích chung (sinh tự động) =====\nconst pad = (x) => String(x).padStart(2, '0');\nconst ngayNay = (d = new Date()) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());\nconst gioNay = (d = new Date()) => pad(d.getHours()) + ':' + pad(d.getMinutes());\nconst thoiGian = (d = new Date()) => ngayNay(d) + ' ' + gioNay(d) + ':' + pad(d.getSeconds());\nconst doiPhut = (hhmm) => { const [h, m] = String(hhmm).split(':').map(Number); return h * 60 + m; };\nconst phutSangGio = (p) => pad(Math.floor(((p % 1440) + 1440) % 1440 / 60)) + ':' + pad(((p % 60) + 60) % 60);\nconst khongDau = (s) => String(s || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toUpperCase();\n// =========================================\nconst m = String(msg.payload.mssv).trim();\nmsg.topic = \"DELETE FROM dang_ky_thi WHERE mssv = '\" + m.replace(/'/g, \"''\") + \"'; DELETE FROM sinh_vien WHERE mssv = '\" + m.replace(/'/g, \"''\") + \"';\";\nmsg.thong_bao = 'Da xoa sinh vien ' + m;\nreturn msg;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 600,
+    "y": 184,
+    "wires": [
+      [
+        "215d6a2d00000058"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2d0000005b",
+    "type": "function",
+    "z": "215d6a2c00000046",
+    "name": "Lệnh chụp dataset",
+    "func": "\n// ===== Tiện ích chung (sinh tự động) =====\nconst pad = (x) => String(x).padStart(2, '0');\nconst ngayNay = (d = new Date()) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());\nconst gioNay = (d = new Date()) => pad(d.getHours()) + ':' + pad(d.getMinutes());\nconst thoiGian = (d = new Date()) => ngayNay(d) + ' ' + gioNay(d) + ':' + pad(d.getSeconds());\nconst doiPhut = (hhmm) => { const [h, m] = String(hhmm).split(':').map(Number); return h * 60 + m; };\nconst phutSangGio = (p) => pad(Math.floor(((p % 1440) + 1440) % 1440 / 60)) + ':' + pad(((p % 60) + 60) % 60);\nconst khongDau = (s) => String(s || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toUpperCase();\n// =========================================\nconst m = String(msg.payload.mssv).trim();\nreturn [{ topic: 'n21/cam01/enroll', payload: { mssv: m, so_anh: 20 } }, { payload: 'Da gui lenh chup khuon mat cho ' + m + '. Nhin thang vao webcam, xoay nhe dau.' }];\n",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 600,
+    "y": 598,
+    "wires": [
+      [
+        "215d6a2c00000048"
+      ],
+      [
+        "215d6a2c00000047"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2d0000005c",
+    "type": "function",
+    "z": "215d6a2c00000046",
+    "name": "Cập nhật đã có khuôn mặt",
+    "func": "\n// ===== Tiện ích chung (sinh tự động) =====\nconst pad = (x) => String(x).padStart(2, '0');\nconst ngayNay = (d = new Date()) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());\nconst gioNay = (d = new Date()) => pad(d.getHours()) + ':' + pad(d.getMinutes());\nconst thoiGian = (d = new Date()) => ngayNay(d) + ' ' + gioNay(d) + ':' + pad(d.getSeconds());\nconst doiPhut = (hhmm) => { const [h, m] = String(hhmm).split(':').map(Number); return h * 60 + m; };\nconst phutSangGio = (p) => pad(Math.floor(((p % 1440) + 1440) % 1440 / 60)) + ':' + pad(((p % 60) + 60) % 60);\nconst khongDau = (s) => String(s || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toUpperCase();\n// =========================================\nconst p = msg.payload || {};\nif (!p.ok) return [null, { payload: 'Chup khuon mat ' + (p.mssv || '') + ' THAT BAI: ' + (p.loi || 'khong ro') }];\nreturn [{ topic: \"UPDATE sinh_vien SET da_dang_ky_mat = 1 WHERE mssv = $a\", payload: [p.mssv], thong_bao: 'Da luu khuon mat ' + p.mssv + ' (' + p.so_anh + ' anh)' }, null];\n",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 600,
+    "y": 690,
+    "wires": [
+      [
+        "215d6a2c00000052"
+      ],
+      [
+        "215d6a2c00000047"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2d0000005d",
+    "type": "mqtt in",
+    "z": "215d6a2c00000046",
+    "name": "n21/cam01/enrolled",
+    "topic": "n21/cam01/enrolled",
+    "qos": "1",
+    "datatype": "json",
+    "broker": "215d6a2900000001",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 240,
+    "y": 690,
+    "wires": [
+      [
+        "215d6a2d0000005c"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2d0000005e",
+    "type": "ui-form",
+    "z": "215d6a2c00000046",
+    "name": "Tạo ca thi",
+    "group": "215d6a290000000c",
+    "label": "Tạo ca thi",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "options": [
+      {
+        "label": "Môn thi",
+        "key": "ten_mon",
+        "type": "text",
+        "required": true,
+        "rows": null
+      },
+      {
+        "label": "Ngày",
+        "key": "ngay",
+        "type": "date",
+        "required": true,
+        "rows": null
+      },
+      {
+        "label": "Giờ bắt đầu",
+        "key": "gio_bat_dau",
+        "type": "time",
+        "required": true,
+        "rows": null
+      },
+      {
+        "label": "Giờ kết thúc",
+        "key": "gio_ket_thuc",
+        "type": "time",
+        "required": true,
+        "rows": null
+      },
+      {
+        "label": "Phòng (A104 = cổng gate01)",
+        "key": "ma_phong",
+        "type": "text",
+        "required": true,
+        "rows": null
+      }
+    ],
+    "formValue": {
+      "ten_mon": "",
+      "ngay": "",
+      "gio_bat_dau": "",
+      "gio_ket_thuc": "",
+      "ma_phong": ""
+    },
+    "payload": "",
+    "submit": "Tạo ca",
+    "cancel": "Xóa ô",
+    "resetOnSubmit": false,
+    "topic": "topic",
+    "topicType": "msg",
+    "splitLayout": "",
+    "className": "",
+    "passthru": false,
+    "dropdownOptions": [],
+    "x": 225,
+    "y": 322,
+    "wires": [
+      [
+        "215d6a2d0000005f"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2d0000005f",
+    "type": "function",
+    "z": "215d6a2c00000046",
+    "name": "SQL ca thi",
+    "func": "function validateExamInput(input) {\n    const p=input||{}\n    const ten_mon=String(p.ten_mon||'').trim(), ngay=String(p.ngay||'').trim()\n    const start=String(p.gio_bat_dau||'').trim(), end=String(p.gio_ket_thuc||'').trim()\n    if(!ten_mon) throw new Error('Vui lòng nhập tên môn thi.')\n    if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(ngay)) throw new Error('Ngày thi không hợp lệ. Hãy chọn lại ngày thi.')\n    const d=new Date(ngay+'T00:00:00'),parts=ngay.split('-').map(Number)\n    if(!Number.isFinite(d.getTime())||d.getFullYear()!==parts[0]||d.getMonth()+1!==parts[1]||d.getDate()!==parts[2]) throw new Error('Ngày thi không tồn tại.')\n    const time=/^(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d)?$/\n    if(!time.test(start)||!time.test(end)) throw new Error('Giờ thi không hợp lệ. Vui lòng nhập giờ từ 00:00 đến 23:59.')\n    const gio_bat_dau=start.slice(0,5),gio_ket_thuc=end.slice(0,5)\n    if(gio_ket_thuc<=gio_bat_dau) throw new Error(`Giờ kết thúc (${gio_ket_thuc}) phải lớn hơn giờ bắt đầu (${gio_bat_dau}) trong cùng ngày. Ca thi chưa được tạo.`)\n    return {ten_mon,ngay,gio_bat_dau,gio_ket_thuc,ma_phong:String(p.ma_phong||'A104').trim().toUpperCase()}\n}\ntry {\n const p=validateExamInput(msg.payload);\n msg.topic='INSERT INTO ca_thi (ten_mon,ngay,gio_bat_dau,gio_ket_thuc,ma_phong) VALUES ($a,$b,$c,$d,$e)';\n msg.payload=[p.ten_mon,p.ngay,p.gio_bat_dau,p.gio_ket_thuc,p.ma_phong];\n msg.thong_bao='Đã tạo ca thi '+p.ten_mon+' ngày '+p.ngay;\n return [msg,null];\n} catch(e) {\n msg.payload=e.message; delete msg.topic; return [null,msg];\n}\n",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 600,
+    "y": 322,
+    "wires": [
+      [
+        "215d6a2c00000052"
+      ],
+      [
+        "215d6a2c00000047"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2d00000060",
+    "type": "ui-form",
+    "z": "215d6a2c00000046",
+    "name": "Đặt lại ca demo",
+    "group": "215d6a290000000c",
+    "label": "Đặt lại ca demo (để test luật R2)",
+    "order": 2,
+    "width": 0,
+    "height": 0,
+    "options": [
+      {
+        "label": "Ca 1 bắt đầu cách đây bao nhiêu phút? (-10 = 10 phút nữa)",
+        "key": "tre_phut",
+        "type": "number",
+        "required": true,
+        "rows": null
+      }
+    ],
+    "formValue": {
+      "tre_phut": ""
+    },
+    "payload": "",
+    "submit": "Đặt lại",
+    "cancel": "Xóa ô",
+    "resetOnSubmit": true,
+    "topic": "topic",
+    "topicType": "msg",
+    "splitLayout": "",
+    "className": "",
+    "passthru": false,
+    "dropdownOptions": [],
+    "x": 225,
+    "y": 391,
+    "wires": [
+      [
+        "215d6a2d00000061"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2d00000061",
+    "type": "function",
+    "z": "215d6a2c00000046",
+    "name": "SQL ca demo",
+    "func": "if (global.get('n21_face_active')) { node.warn('Dung camera truoc khi dat lai ca demo'); return null; }\n\n// ===== Tiện ích chung (sinh tự động) =====\nconst pad = (x) => String(x).padStart(2, '0');\nconst ngayNay = (d = new Date()) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());\nconst gioNay = (d = new Date()) => pad(d.getHours()) + ':' + pad(d.getMinutes());\nconst thoiGian = (d = new Date()) => ngayNay(d) + ' ' + gioNay(d) + ':' + pad(d.getSeconds());\nconst doiPhut = (hhmm) => { const [h, m] = String(hhmm).split(':').map(Number); return h * 60 + m; };\nconst phutSangGio = (p) => pad(Math.floor(((p % 1440) + 1440) % 1440 / 60)) + ':' + pad(((p % 60) + 60) % 60);\nconst khongDau = (s) => String(s || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toUpperCase();\n// =========================================\n// Ca 1: bắt đầu cách đây tre_phut phút, 120 phút, phòng A104 (cổng gate01) -> N21_01, N21_02\n// Ca 2: bắt đầu sau 3 giờ -> N21_03 (thẻ Yellow) để test SAI_CA\nconst tre = Number(msg.tre_phut ?? (msg.payload && msg.payload.tre_phut) ?? 5) || 0;\nconst bay = doiPhut(gioNay());\n// Không cho ca vượt qua nửa đêm: rút ngắn giờ kết thúc thay vì dời giờ bắt đầu\nconst bd1 = Math.max(0, Math.min(bay - tre, 1438));\nconst bd2 = (bay + 180 <= 1378) ? bay + 180 : Math.min(bay + 31, 1438);   // ca 2 luôn chưa mở cửa (> 30 phút nữa)\nconst ngay = ngayNay();\nmsg.topic = [\n  \"DELETE FROM camera_vao WHERE ma_ca IN (1, 2)\",\n  \"DELETE FROM diem_danh WHERE ma_ca IN (1, 2)\",\n  \"DELETE FROM dang_ky_thi WHERE ma_ca IN (1, 2)\",\n  \"DELETE FROM ca_thi WHERE ma_ca IN (1, 2)\",\n  \"INSERT INTO ca_thi (ma_ca, ten_mon, ngay, gio_bat_dau, gio_ket_thuc, ma_phong) VALUES (1, 'Internet of Things', '\" + ngay + \"', '\" + phutSangGio(bd1) + \"', '\" + phutSangGio(Math.min(bd1 + 120, 1439)) + \"', 'A104')\",\n  \"INSERT INTO ca_thi (ma_ca, ten_mon, ngay, gio_bat_dau, gio_ket_thuc, ma_phong) VALUES (2, 'Mang may tinh', '\" + ngay + \"', '\" + phutSangGio(bd2) + \"', '\" + phutSangGio(Math.min(bd2 + 60, 1439)) + \"', 'A104')\",\n  \"INSERT OR IGNORE INTO dang_ky_thi VALUES (1, 'N21_01'), (1, 'N21_02'), (2, 'N21_03')\"\n].join(';\\n') + ';';\nmsg.thong_bao = 'Ca demo: ca 1 bat dau ' + phutSangGio(bd1) + ' (tre ' + tre + ' phut), ca 2 bat dau ' + phutSangGio(bd2);\nreturn msg;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 600,
+    "y": 391,
+    "wires": [
+      [
+        "215d6a2d00000062"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2d00000062",
+    "type": "sqlite",
+    "z": "215d6a2c00000046",
+    "mydb": "215d6a2900000002",
+    "sqlquery": "batch",
+    "sql": "",
+    "name": "Ghi ca demo (batch)",
+    "x": 960,
+    "y": 391,
+    "wires": [
+      [
+        "215d6a2c00000053"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2d00000064",
+    "type": "function",
+    "z": "215d6a2c00000046",
+    "name": "SQL đăng ký",
+    "func": "\n// ===== Tiện ích chung (sinh tự động) =====\nconst pad = (x) => String(x).padStart(2, '0');\nconst ngayNay = (d = new Date()) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());\nconst gioNay = (d = new Date()) => pad(d.getHours()) + ':' + pad(d.getMinutes());\nconst thoiGian = (d = new Date()) => ngayNay(d) + ' ' + gioNay(d) + ':' + pad(d.getSeconds());\nconst doiPhut = (hhmm) => { const [h, m] = String(hhmm).split(':').map(Number); return h * 60 + m; };\nconst phutSangGio = (p) => pad(Math.floor(((p % 1440) + 1440) % 1440 / 60)) + ':' + pad(((p % 60) + 60) % 60);\nconst khongDau = (s) => String(s || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toUpperCase();\n// =========================================\nconst p = msg.payload;\nmsg.topic = \"INSERT OR IGNORE INTO dang_ky_thi (ma_ca, mssv) VALUES ($a, $b)\";\nmsg.payload = [Number(p.ma_ca), String(p.mssv).trim()];\nmsg.thong_bao = 'Da dang ky ' + msg.payload[1] + ' vao ca ' + msg.payload[0];\nreturn msg;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 600,
+    "y": 483,
+    "wires": [
+      [
+        "215d6a2c00000052"
+      ]
+    ]
+  },
+  {
+    "id": "215d6a2d00000066",
+    "type": "function",
+    "z": "215d6a2c00000046",
+    "name": "SQL hủy đăng ký",
+    "func": "\n// ===== Tiện ích chung (sinh tự động) =====\nconst pad = (x) => String(x).padStart(2, '0');\nconst ngayNay = (d = new Date()) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());\nconst gioNay = (d = new Date()) => pad(d.getHours()) + ':' + pad(d.getMinutes());\nconst thoiGian = (d = new Date()) => ngayNay(d) + ' ' + gioNay(d) + ':' + pad(d.getSeconds());\nconst doiPhut = (hhmm) => { const [h, m] = String(hhmm).split(':').map(Number); return h * 60 + m; };\nconst phutSangGio = (p) => pad(Math.floor(((p % 1440) + 1440) % 1440 / 60)) + ':' + pad(((p % 60) + 60) % 60);\nconst khongDau = (s) => String(s || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toUpperCase();\n// =========================================\nconst p = msg.payload;\nmsg.topic = \"DELETE FROM dang_ky_thi WHERE ma_ca = $a AND mssv = $b\";\nmsg.payload = [Number(p.ma_ca), String(p.mssv).trim()];\nmsg.thong_bao = 'Da huy dang ky ' + msg.payload[1] + ' khoi ca ' + msg.payload[0];\nreturn msg;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 600,
+    "y": 529,
+    "wires": [
+      [
+        "215d6a2c00000052"
+      ]
+    ]
+  },
+  {
+    "id": "f521000000000001",
+    "type": "ui-page",
+    "name": "Điểm danh theo ca",
+    "ui": "215d6a2900000003",
+    "path": "/diem-danh",
+    "icon": "clipboard-check-outline",
+    "layout": "grid",
+    "theme": "215d6a2900000004",
+    "breakpoints": [
+      {
+        "name": "Default",
+        "px": "0",
+        "cols": "3"
+      },
+      {
+        "name": "Tablet",
+        "px": "576",
+        "cols": "6"
+      },
+      {
+        "name": "Small Desktop",
+        "px": "768",
+        "cols": "9"
+      },
+      {
+        "name": "Desktop",
+        "px": "1024",
+        "cols": "12"
+      }
+    ],
+    "order": 3,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "f521000000000013",
+    "type": "ui-page",
+    "name": "Thiết bị & RFID",
+    "ui": "215d6a2900000003",
+    "path": "/thiet-bi",
+    "icon": "devices",
+    "layout": "grid",
+    "theme": "215d6a2900000004",
+    "breakpoints": [
+      {
+        "name": "Default",
+        "px": "0",
+        "cols": "3"
+      },
+      {
+        "name": "Tablet",
+        "px": "576",
+        "cols": "6"
+      },
+      {
+        "name": "Small Desktop",
+        "px": "768",
+        "cols": "9"
+      },
+      {
+        "name": "Desktop",
+        "px": "1024",
+        "cols": "12"
+      }
+    ],
+    "order": 4,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "f521000000000002",
+    "type": "ui-group",
+    "name": "Nhận diện theo ca",
+    "page": "215d6a2900000005",
+    "width": "12",
+    "height": "1",
+    "order": 1,
+    "showTitle": false,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "f521000000000003",
+    "type": "ui-group",
+    "name": "Tra cứu điểm danh",
+    "page": "f521000000000001",
+    "width": "12",
+    "height": "1",
+    "order": 1,
+    "showTitle": false,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "f521000000000004",
+    "type": "ui-template",
+    "z": "215d6a290000000e",
+    "group": "f521000000000002",
+    "page": "",
+    "ui": "",
+    "name": "Camera theo ca",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "head": "",
+    "format": "<template>\r\n  <section class=\"n21-camera\">\r\n    <div class=\"n21-heading\"><div><h2>{{chiTheMat?'Theo dõi sinh viên vào phòng theo ca':'Đón sinh viên theo ca thi'}}</h2><p>{{chiTheMat?'Sinh viên quẹt thẻ ở cổng, camera xác minh khuôn mặt; cổng chỉ mở khi cả hai hợp lệ.':'Chọn ca, mở camera và nhận diện từng sinh viên để vào phòng.'}}</p></div><a href=\"/dashboard/diem-danh\">Tra cứu điểm danh →</a></div>\r\n    <div class=\"n21-health\"><span :class=\"state.gate_ready?'ok':'warn'\">● {{state.gate_ready?'Cổng sẵn sàng':'Cổng chưa sẵn sàng · cần firmware v5'}}</span><span :class=\"state.camera_ready?'ok':'warn'\">● {{state.camera_ready?'Camera sẵn sàng':'Camera chưa sẵn sàng · chạy lại Camera AI'}}</span></div>\r\n    <div v-if=\"error\" class=\"n21-alert error\" role=\"alert\">{{error}}</div>\r\n    <div class=\"n21-top\">\r\n      <aside class=\"n21-panel\"><h3>1. Chọn ca thi</h3><input v-model=\"search\" placeholder=\"Tìm môn thi, phòng hoặc mã ca\" aria-label=\"Tìm ca thi\" :disabled=\"!!state.session\">\r\n        <div class=\"n21-date-filters\"><label>Từ ngày<input type=\"date\" v-model=\"dateFrom\" :disabled=\"!!state.session\" aria-label=\"Giám sát: từ ngày\"></label><label>Đến ngày<input type=\"date\" v-model=\"dateTo\" :disabled=\"!!state.session\" aria-label=\"Giám sát: đến ngày\"></label></div><div class=\"n21-actions\"><button :disabled=\"!!state.session\" @click=\"today\">Hôm nay</button><button :disabled=\"!!state.session\" @click=\"dateFrom='';dateTo=''\">Bỏ lọc ngày</button></div><p v-if=\"dateFrom&&dateTo&&dateFrom>dateTo\" class=\"n21-alert error\">Từ ngày phải trước hoặc bằng Đến ngày.</p>\r\n        <div class=\"n21-exams\"><button v-for=\"c in filteredExams\" :key=\"c.ma_ca\" class=\"n21-exam\" :class=\"{selected:Number(selected)===c.ma_ca}\" :disabled=\"busy || !!state.session\" @click=\"selectExam(c)\"><strong>Ca {{c.ma_ca}} · {{c.ten_mon}}</strong><span>{{date(c.ngay)}} · {{c.gio_bat_dau}}–{{c.gio_ket_thuc}} · {{c.ma_phong}}</span><small class=\"n21-badge\" :class=\"c.ma_trang_thai\">{{c.trang_thai}}</small></button><p v-if=\"!filteredExams.length\" class=\"n21-muted\">Không có ca thi phù hợp bộ lọc.</p></div>\r\n        <p class=\"n21-muted\">Ca đã đóng vẫn xem được nhưng không nhận thêm sinh viên. Bỏ lọc ngày để xem tất cả các ca.</p>\r\n      </aside>\r\n      <div class=\"n21-panel\"><h3>{{chiTheMat?'2. Vào phòng bằng thẻ + khuôn mặt':'2. Nhận diện và mở cổng'}}</h3><div v-if=\"current\"><strong>{{current.ten_mon}} · {{current.ma_phong}}</strong><p class=\"n21-muted\">Nhận sinh viên từ 30 phút trước giờ thi; cho phép trễ tối đa 15 phút.</p><p v-if=\"!current.cho_vao\" class=\"warn\">{{current.ly_do}}</p></div><p v-else class=\"n21-muted\">Chọn một ca thi ở bên trái để bắt đầu.</p>\r\n        <div v-if=\"chiTheMat\" class=\"n21-alert info\" role=\"status\"><strong>Cổng chỉ mở khi thẻ hợp lệ và khuôn mặt khớp chủ thẻ.</strong><small>Sinh viên quẹt thẻ ở đầu đọc rồi nhìn vào camera. Theo dõi từng lượt ở <a href=\"/dashboard/thiet-bi\">Thiết bị &amp; RFID</a>.</small></div>\r\n        <template v-else>\r\n        <div class=\"n21-preview\"><img v-if=\"state.session && preview\" :src=\"preview\" alt=\"Camera trực tiếp\" @error=\"previewFailed=true\" @load=\"previewFailed=false\"><div v-if=\"!state.session || previewFailed\" class=\"n21-preview-label\">{{state.session?'Đang chờ hình từ camera…':'Camera chưa mở'}}</div></div>\r\n        <div class=\"n21-actions\"><button class=\"primary\" :disabled=\"busy || !current || !current.cho_vao || !!state.session || !state.camera_ready || !state.gate_ready\" @click=\"start\">{{busy?'Đang xử lý…':'Mở camera · bắt đầu nhận diện'}}</button><button v-if=\"state.session\" :disabled=\"busy || state.session.owner!==owner\" @click=\"stop\">Dừng camera</button></div>\r\n        <p v-if=\"state.camera_note\" class=\"warn\">{{state.camera_note}}</p><p v-if=\"state.session\" class=\"n21-muted\">Mỗi lượt một người. Rời khung hình khoảng 2 giây trước khi quét lại. Đổi ca: dừng camera trước.</p>\r\n        <div v-if=\"state.latest\" class=\"n21-alert\" :class=\"eventClass\" role=\"status\" aria-live=\"polite\"><strong>{{state.latest.text}}</strong><small>{{state.latest.at}}</small></div>\r\n        </template>\r\n      </div>\r\n    </div>\r\n    <div class=\"n21-panel n21-roster\"><div class=\"n21-heading\"><h3>3. Sinh viên đăng ký {{current?'· Ca '+current.ma_ca:''}}</h3><div class=\"n21-count\"><b>{{present}}</b> đã vào / {{rows.length}} đăng ký</div></div><input v-model=\"studentSearch\" placeholder=\"Tìm họ tên hoặc MSSV\" aria-label=\"Tìm sinh viên\">\r\n      <div class=\"n21-table-wrap\"><table><thead><tr><th>MSSV</th><th>Họ tên</th><th>Khuôn mặt</th><th>Điểm danh</th><th>Thời gian vào</th></tr></thead><tbody><tr v-for=\"s in filteredStudents\" :key=\"s.mssv\"><td>{{s.mssv}}</td><td>{{s.ho_ten}}</td><td><span :class=\"s.da_dang_ky_mat?'ok':'warn'\">{{s.da_dang_ky_mat?'Đã đăng ký':'Chưa đăng ký'}}</span></td><td><span class=\"n21-badge\" :class=\"s.gio_vao?'present':s.xu_ly==='CAN_KIEM_TRA'?'review':''\">{{status(s)}}</span></td><td>{{s.gio_vao||'—'}}</td></tr><tr v-if=\"!filteredStudents.length\"><td colspan=\"5\">{{selected?'Chưa có sinh viên phù hợp.':'Hãy chọn ca thi.'}}</td></tr></tbody></table></div><p class=\"n21-muted\">{{chiTheMat?'Giờ vào là lúc thẻ và khuôn mặt cùng hợp lệ. Quẹt lại khi đã vào sẽ báo Đã điểm danh, cổng không mở.':'Giờ vào được ghi khi ESP32 xác nhận mở cổng. Nhận diện lại người đã vào sẽ báo lỗi và không mở cổng lần nữa.'}}</p>\r\n    </div>\r\n  </section>\r\n</template>\r\n<script>\r\nexport default {\r\n  data(){return{state:{exams:[],roster:[],session:null},selected:'',dateFrom:'',dateTo:'',search:'',studentSearch:'',error:'',busy:false,loading:false,preview:'',previewFailed:false,owner:'',lastBeat:0,timer:null,previewTimer:null}},\r\n  computed:{chiTheMat(){return this.state.mo_cong_bang_mat===false},current(){return(this.state.exams||[]).find(c=>c.ma_ca===Number(this.selected))},rows(){return this.state.roster||[]},present(){return this.rows.filter(s=>s.gio_vao).length},filteredExams(){const q=this.search.toLocaleLowerCase('vi');return(this.state.exams||[]).filter(c=>(!this.dateFrom||c.ngay>=this.dateFrom)&&(!this.dateTo||c.ngay<=this.dateTo)&&`${c.ma_ca} ${c.ten_mon} ${c.ma_phong} ${c.ngay}`.toLocaleLowerCase('vi').includes(q))},filteredStudents(){const q=this.studentSearch.toLocaleLowerCase('vi');return this.rows.filter(s=>`${s.mssv} ${s.ho_ten}`.toLocaleLowerCase('vi').includes(q))},eventClass(){return this.state.latest?.code==='DA_VAO'?'success':['SAN_SANG','DANG_MO'].includes(this.state.latest?.code)?'info':'error'}},\r\n  watch:{filteredExams(list){if(this.selected&&!this.state.session&&!list.some(c=>c.ma_ca===Number(this.selected))){this.selected='';this.state.roster=[]}}},\r\n  methods:{\r\n    today(){const d=new Date(),p=n=>String(n).padStart(2,'0');this.dateFrom=this.dateTo=`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`},\r\n    date(s){return s.split('-').reverse().join('/')},status(s){return s.gio_vao?'Đã vào':s.xu_ly==='CAN_KIEM_TRA'?'Cần kiểm tra cổng':s.xu_ly==='DANG_MO'?'Đang mở cổng':'Chưa vào'},\r\n    async api(action,body){const r=await fetch('/n21/api/'+action,{method:body?'POST':'GET',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined,cache:'no-store'});const j=await r.json();if(!r.ok)throw new Error(j.error||'Không kết nối được hệ thống.');return j},\r\n    async refresh(){if(this.loading)return;this.loading=true;try{this.state=await this.api('overview'+(this.selected?'?ma_ca='+encodeURIComponent(this.selected):''));if(this.state.session && Number(this.selected)!==this.state.session.ma_ca){this.selected=this.state.session.ma_ca;this.state=await this.api('overview?ma_ca='+this.selected)}if(this.state.session?.owner===this.owner && Date.now()-this.lastBeat>7000){await this.api('heartbeat',{owner:this.owner});this.lastBeat=Date.now()}if(!this.state.session)this.preview=''}catch(e){this.error=e.message}finally{this.loading=false}},\r\n    async selectExam(c){this.selected=c.ma_ca;this.error='';await this.refresh()},\r\n    async start(){this.error='';this.busy=true;try{this.state=await this.api('start',{ma_ca:Number(this.selected),owner:this.owner});this.lastBeat=Date.now()}catch(e){this.error=e.message}finally{this.busy=false}},\r\n    async stop(){this.error='';this.busy=true;try{await this.api('stop',{owner:this.owner});await this.refresh()}catch(e){this.error=e.message}finally{this.busy=false}}\r\n  },\r\n  mounted(){this.today();this.owner=sessionStorage.getItem('n21-face-owner')||crypto.randomUUID();sessionStorage.setItem('n21-face-owner',this.owner);this.refresh();this.timer=setInterval(()=>this.refresh(),2000);this.previewTimer=setInterval(()=>{if(this.state.session)this.preview='/n21/api/preview?t='+Date.now()},800)},\r\n  beforeUnmount(){clearInterval(this.timer);clearInterval(this.previewTimer);if(this.state.session?.owner===this.owner)fetch('/n21/api/stop',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({owner:this.owner}),keepalive:true}).catch(()=>{})}\r\n}\r\n</script>\r\n",
+    "storeOutMessages": false,
+    "passthru": false,
+    "resendOnRefresh": false,
+    "templateScope": "local",
+    "className": "",
+    "x": 600,
+    "y": 1260,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "f521000000000005",
+    "type": "ui-template",
+    "z": "215d6a290000000e",
+    "group": "215d6a290000000d",
+    "page": "",
+    "ui": "",
+    "name": "Đăng ký bằng danh sách ca",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "head": "",
+    "format": "<template>\r\n<section class=\"n21-camera n21-registration\"><h3>Đăng ký sinh viên vào ca thi</h3><p class=\"n21-muted\">Chọn khoảng ngày để tìm ca thi chưa bắt đầu, kể cả những ngày sắp tới. Để trống ngày để xem tất cả ca còn được đăng ký.</p>\r\n  <div class=\"n21-date-filters\"><label>Từ ngày<input type=\"date\" v-model=\"dateFrom\" aria-label=\"Đăng ký dự thi: từ ngày\" :disabled=\"busy\"></label><label>Đến ngày<input type=\"date\" v-model=\"dateTo\" aria-label=\"Đăng ký dự thi: đến ngày\" :disabled=\"busy\"></label></div>\r\n  <div class=\"n21-actions\"><button :disabled=\"busy\" @click=\"dateFrom='';dateTo=''\">Bỏ lọc ngày</button></div>\r\n  <p v-if=\"invalidDates\" class=\"n21-alert error\" role=\"alert\">Từ ngày phải trước hoặc bằng Đến ngày.</p>\r\n  <div class=\"n21-form-grid\"><label>Ca thi<select v-model=\"selected\" @change=\"loadRoster\" :disabled=\"busy||invalidDates\" aria-label=\"Ca thi đăng ký\"><option value=\"\">Chọn ca thi</option><option v-for=\"c in filteredExams\" :value=\"c.ma_ca\" :key=\"c.ma_ca\" :disabled=\"!c.lich_hop_le\">Ca {{c.ma_ca}} · {{c.ten_mon}} · {{c.ngay.split('-').reverse().join('/')}} {{c.gio_bat_dau}}–{{c.gio_ket_thuc}} · {{c.ma_phong}}{{c.lich_hop_le?'':' · Giờ thi không hợp lệ'}}</option></select></label><label>Tìm sinh viên<input v-model=\"search\" placeholder=\"Họ tên hoặc MSSV\"></label><label>Sinh viên<select v-model=\"student\"><option value=\"\">Chọn sinh viên</option><option v-for=\"s in filtered\" :value=\"s.mssv\" :key=\"s.mssv\">{{s.mssv}} · {{s.ho_ten}}</option></select></label></div>\r\n  <p v-if=\"!invalidDates&&!filteredExams.length\" class=\"n21-muted\">Không có ca thi chưa bắt đầu trong khoảng ngày đã chọn.</p><p v-for=\"c in filteredExams.filter(c=>!c.lich_hop_le)\" :key=\"'loi-'+c.ma_ca\" class=\"n21-alert error\">Ca {{c.ma_ca}} · {{c.ten_mon}}: {{c.loi_lich}}</p>\r\n  <div class=\"n21-actions\"><button class=\"primary\" :disabled=\"busy||invalidDates||!selected||!student\" @click=\"register\">Đăng ký vào ca</button><a href=\"/dashboard/giam-sat\">Mở trang nhận diện →</a></div>\r\n  <div v-if=\"notice\" class=\"n21-alert\" :class=\"error?'error':'success'\" role=\"status\">{{notice}}</div>\r\n  <div class=\"n21-table-wrap\"><table><thead><tr><th>MSSV</th><th>Họ tên</th><th>Khuôn mặt</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody><tr v-for=\"s in roster\" :key=\"s.mssv\"><td>{{s.mssv}}</td><td>{{s.ho_ten}}</td><td>{{s.da_dang_ky_mat?'Đã đăng ký':'Chưa đăng ký'}}</td><td>{{s.gio_vao?'Đã vào':s.xu_ly==='CHUA_VAO'?'Chưa vào':'Đang xử lý / cần kiểm tra'}}</td><td><button :disabled=\"busy||!!s.gio_vao||s.xu_ly!=='CHUA_VAO'\" @click=\"remove(s)\">Hủy đăng ký</button></td></tr><tr v-if=\"!roster.length\"><td colspan=\"5\">{{selected?'Ca này chưa có sinh viên đăng ký.':'Chọn ca để xem danh sách.'}}</td></tr></tbody></table></div>\r\n</section>\r\n</template>\r\n<script>\r\nexport default {\r\n data(){return{exams:[],students:[],roster:[],selected:'',dateFrom:'',dateTo:'',student:'',search:'',notice:'',error:false,busy:false,timer:null,loading:false}},\r\n computed:{invalidDates(){return !!(this.dateFrom&&this.dateTo&&this.dateFrom>this.dateTo)},filteredExams(){return this.invalidDates?[]:this.exams.filter(c=>(!this.dateFrom||c.ngay>=this.dateFrom)&&(!this.dateTo||c.ngay<=this.dateTo))},filtered(){let q=this.search.toLocaleLowerCase('vi');return this.students.filter(s=>`${s.mssv} ${s.ho_ten}`.toLocaleLowerCase('vi').includes(q))}},\r\n watch:{filteredExams(list){if(this.selected&&!list.some(c=>c.ma_ca===Number(this.selected))){this.selected='';this.roster=[]}}},\r\n methods:{async api(a,b){let r=await fetch('/n21/api/'+a,{method:b?'POST':'GET',headers:b?{'Content-Type':'application/json'}:{},body:b?JSON.stringify(b):undefined,cache:'no-store'});let j=await r.json();if(!r.ok)throw new Error(j.error);return j},async refresh(){if(this.loading)return;this.loading=true;try{const j=await this.api('exams?scope=registration');this.exams=j.exams;this.students=j.students;if(this.selected&&!this.exams.some(c=>c.ma_ca===Number(this.selected))){this.selected='';this.roster=[]}await this.loadRoster()}catch(e){this.notice=e.message;this.error=true}finally{this.loading=false}},async loadRoster(){if(!this.selected){this.roster=[];return}try{this.roster=(await this.api('roster?ma_ca='+this.selected)).students}catch(e){this.notice=e.message;this.error=true}},async register(){this.busy=true;try{const j=await this.api('register',{ma_ca:Number(this.selected),mssv:this.student});this.notice=j.text;this.error=false;await this.loadRoster()}catch(e){this.notice=e.message;this.error=true}finally{this.busy=false}},async remove(s){if(!confirm('Hủy đăng ký ca này của '+s.ho_ten+'?'))return;this.busy=true;try{let j=await this.api('unregister',{ma_ca:Number(this.selected),mssv:s.mssv});this.notice=j.text;this.error=false;await this.loadRoster()}catch(e){this.notice=e.message;this.error=true}finally{this.busy=false}}},\r\n mounted(){this.refresh();this.timer=setInterval(()=>this.refresh(),5000)},beforeUnmount(){clearInterval(this.timer)}\r\n}\r\n</script>\r\n",
+    "storeOutMessages": false,
+    "passthru": false,
+    "resendOnRefresh": false,
+    "templateScope": "local",
+    "className": "",
+    "x": 600,
+    "y": 1300,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "f521000000000006",
+    "type": "ui-template",
+    "z": "215d6a290000000e",
+    "group": "f521000000000003",
+    "page": "",
+    "ui": "",
+    "name": "Danh sách đã vào / chưa vào",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "head": "",
+    "format": "<template>\r\n<section class=\"n21-camera\"><div class=\"n21-heading\"><div><h2>Điểm danh theo ca</h2><p>Xem ai đã vào, ai chưa vào và giờ vào phòng thi. Bao gồm cả các ca đã kết thúc.</p></div><a href=\"/dashboard/giam-sat\">Nhận diện tại cổng →</a></div>\r\n  <div class=\"n21-date-filters\"><label>Từ ngày<input type=\"date\" v-model=\"dateFrom\" aria-label=\"Điểm danh: từ ngày\"></label><label>Đến ngày<input type=\"date\" v-model=\"dateTo\" aria-label=\"Điểm danh: đến ngày\"></label></div><div class=\"n21-actions\"><button @click=\"today\">Hôm nay</button><button @click=\"dateFrom='';dateTo=''\">Bỏ lọc ngày</button></div><p v-if=\"dateFrom&&dateTo&&dateFrom>dateTo\" class=\"n21-alert error\">Từ ngày phải trước hoặc bằng Đến ngày.</p>\r\n  <div class=\"n21-form-grid\"><label>Tìm ca thi<input v-model=\"search\" placeholder=\"Môn thi, ngày, phòng hoặc mã ca\"></label><label>Ca thi<select v-model=\"selected\" @change=\"loadRoster\"><option value=\"\">Chọn ca thi</option><option v-for=\"c in filteredExams\" :key=\"c.ma_ca\" :value=\"c.ma_ca\">Ca {{c.ma_ca}} · {{c.ten_mon}} · {{c.ngay.split('-').reverse().join('/')}} {{c.gio_bat_dau}} · {{c.ma_phong}} · {{c.trang_thai}}</option></select></label></div>\r\n  <div v-if=\"error\" class=\"n21-alert error\" role=\"alert\">{{error}}</div>\r\n  <div v-if=\"exam\" class=\"n21-panel\"><h3>Ca {{exam.ma_ca}} · {{exam.ten_mon}}</h3><p>{{exam.ngay.split('-').reverse().join('/')}} · {{exam.gio_bat_dau}}–{{exam.gio_ket_thuc}} · Phòng {{exam.ma_phong}}</p><div class=\"n21-stats\"><div><b>{{roster.length}}</b><span>Đăng ký</span></div><div><b class=\"ok\">{{present}}</b><span>Đã vào</span></div><div><b>{{roster.length-present}}</b><span>Chưa ghi nhận vào</span></div></div></div>\r\n  <div class=\"n21-form-grid\"><label>Tìm sinh viên<input v-model=\"studentSearch\" placeholder=\"Họ tên hoặc MSSV\"></label><label>Trạng thái<select v-model=\"filter\"><option value=\"all\">Tất cả sinh viên</option><option value=\"present\">Đã vào</option><option value=\"absent\">Chưa vào</option></select></label></div>\r\n  <div class=\"n21-table-wrap\"><table><thead><tr><th>MSSV</th><th>Họ tên</th><th>Trạng thái</th><th>Thời gian vào</th><th v-if=\"needsReview\">Giám thị đối soát</th></tr></thead><tbody><tr v-for=\"s in visibleStudents\" :key=\"s.mssv\"><td>{{s.mssv}}</td><td>{{s.ho_ten}}</td><td><span class=\"n21-badge\" :class=\"s.gio_vao?'present':s.xu_ly==='CAN_KIEM_TRA'?'review':''\">{{s.gio_vao?'Đã vào':s.xu_ly==='CAN_KIEM_TRA'?'Cần kiểm tra cổng':s.xu_ly==='DANG_MO'?'Đang mở cổng':'Chưa vào'}}</span></td><td>{{s.gio_vao||'—'}}</td><td v-if=\"needsReview\"><div v-if=\"s.xu_ly==='CAN_KIEM_TRA'&&!s.gio_vao\" class=\"n21-actions\"><button :disabled=\"busy\" @click=\"reconcile(s,true)\">Xác nhận đã vào</button><button :disabled=\"busy\" @click=\"reconcile(s,false)\">Chưa vào, thử lại</button></div></td></tr><tr v-if=\"!visibleStudents.length\"><td :colspan=\"needsReview?5:4\">{{selected?'Không có sinh viên phù hợp bộ lọc.':'Chọn ca thi để xem điểm danh.'}}</td></tr></tbody></table></div>\r\n  <p class=\"n21-muted\">Danh sách tự cập nhật. “Chưa vào” nghĩa là chưa có lượt mở cổng thành công được ghi nhận trong ca này.</p>\r\n</section>\r\n</template>\r\n<script>\r\nexport default {\r\n data(){return{exams:[],selected:'',dateFrom:'',dateTo:'',search:'',studentSearch:'',filter:'all',roster:[],exam:null,error:'',timer:null,busy:false,loading:false}},\r\n computed:{filteredExams(){const q=this.search.toLocaleLowerCase('vi');return this.exams.filter(c=>(!this.dateFrom||c.ngay>=this.dateFrom)&&(!this.dateTo||c.ngay<=this.dateTo)&&`${c.ma_ca} ${c.ten_mon} ${c.ma_phong} ${c.ngay} ${c.ngay.split('-').reverse().join('/')}`.toLocaleLowerCase('vi').includes(q))},present(){return this.roster.filter(s=>s.gio_vao).length},needsReview(){return this.roster.some(s=>s.xu_ly==='CAN_KIEM_TRA'&&!s.gio_vao)},visibleStudents(){const q=this.studentSearch.toLocaleLowerCase('vi');return this.roster.filter(s=>`${s.mssv} ${s.ho_ten}`.toLocaleLowerCase('vi').includes(q)&&(this.filter==='all'||(this.filter==='present'?!!s.gio_vao:!s.gio_vao)))}},\r\n watch:{filteredExams(list){if(this.selected&&!list.some(c=>c.ma_ca===Number(this.selected))){this.selected='';this.exam=null;this.roster=[]}}},\r\n methods:{today(){const d=new Date(),p=n=>String(n).padStart(2,'0');this.dateFrom=this.dateTo=`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`},async api(a,b){const r=await fetch('/n21/api/'+a,{method:b?'POST':'GET',headers:b?{'Content-Type':'application/json'}:{},body:b?JSON.stringify(b):undefined,cache:'no-store'});const j=await r.json();if(!r.ok)throw new Error(j.error);return j},async refresh(){if(this.loading)return;this.loading=true;try{this.exams=(await this.api('exams?all=1')).exams;await this.loadRoster()}catch(e){this.error=e.message}finally{this.loading=false}},async loadRoster(){if(!this.selected){this.roster=[];this.exam=null;return}try{let j=await this.api('roster?ma_ca='+this.selected);this.roster=j.students;this.exam=j.exam;this.error=''}catch(e){this.error=e.message}},async reconcile(s,entered){if(!confirm(entered?'Xác nhận bạn đã kiểm tra thực tế: '+s.ho_ten+' đã vào phòng? Giờ ghi nhận là lúc đối soát.':'Xác nhận '+s.ho_ten+' chưa vào phòng và cho phép nhận diện lại?'))return;this.busy=true;try{await this.api('reconcile',{ma_ca:Number(this.selected),mssv:s.mssv,entered});await this.loadRoster()}catch(e){this.error=e.message}finally{this.busy=false}}},\r\n mounted(){this.refresh();this.timer=setInterval(()=>this.refresh(),3000)},beforeUnmount(){clearInterval(this.timer)}\r\n}\r\n</script>\r\n",
+    "storeOutMessages": false,
+    "passthru": false,
+    "resendOnRefresh": false,
+    "templateScope": "local",
+    "className": "",
+    "x": 600,
+    "y": 1340,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "f521000000000014",
+    "type": "ui-template",
+    "z": "215d6a290000000e",
+    "group": "215d6a290000000c",
+    "page": "",
+    "ui": "",
+    "name": "Danh sách ca và lọc ngày",
+    "order": 9,
+    "width": 0,
+    "height": 0,
+    "head": "",
+    "format": "<template>\n<section class=\"n21-camera n21-exam-list\">\n  <h3>Danh sách ca thi</h3>\n  <p class=\"n21-muted\">Chuẩn bị mở: chưa tới giờ bắt đầu. Đang mở: từ giờ bắt đầu đến hết 15 phút đầu. Đã đóng: quá giờ bắt đầu 15 phút hoặc ca đã kết thúc.</p>\n  <div class=\"n21-date-filters\"><label>Từ ngày<input type=\"date\" v-model=\"dateFrom\" aria-label=\"Danh sách ca: từ ngày\"></label><label>Đến ngày<input type=\"date\" v-model=\"dateTo\" aria-label=\"Danh sách ca: đến ngày\"></label></div>\n  <div class=\"n21-actions\"><button @click=\"today\">Hôm nay</button><button @click=\"dateFrom='';dateTo=''\">Bỏ lọc ngày</button><span class=\"n21-muted\">{{filtered.length}} ca thi</span></div>\n  <input v-model=\"search\" placeholder=\"Tìm môn thi, mã ca hoặc phòng\" aria-label=\"Tìm trong danh sách ca\">\n  <p v-if=\"dateFrom&&dateTo&&dateFrom>dateTo\" class=\"n21-alert error\">Ngày bắt đầu lọc phải trước hoặc bằng ngày kết thúc lọc.</p><p v-if=\"error\" class=\"n21-alert error\">{{error}}</p>\n  <div class=\"n21-table-wrap\"><table><thead><tr><th>Mã ca</th><th>Môn thi</th><th>Ngày</th><th>Giờ thi</th><th>Phòng</th><th>Trạng thái</th></tr></thead><tbody><tr v-for=\"c in filtered\" :key=\"c.ma_ca\"><td>{{c.ma_ca}}</td><td>{{c.ten_mon}}</td><td>{{c.ngay.split('-').reverse().join('/')}}</td><td>{{c.gio_bat_dau}}–{{c.gio_ket_thuc}}</td><td>{{c.ma_phong}}</td><td><span class=\"n21-badge\" :class=\"c.ma_trang_thai\">{{c.trang_thai}}</span></td></tr><tr v-if=\"!filtered.length\"><td colspan=\"6\">Không có ca thi phù hợp bộ lọc.</td></tr></tbody></table></div>\n</section>\n</template>\n<script>\nexport default {\n data(){return{exams:[],dateFrom:'',dateTo:'',search:'',error:'',timer:null,loading:false}},\n computed:{filtered(){const q=this.search.toLocaleLowerCase('vi');return this.exams.filter(c=>(!this.dateFrom||c.ngay>=this.dateFrom)&&(!this.dateTo||c.ngay<=this.dateTo)&&`${c.ma_ca} ${c.ten_mon} ${c.ma_phong}`.toLocaleLowerCase('vi').includes(q))}},\n methods:{today(){const d=new Date(),p=n=>String(n).padStart(2,'0');this.dateFrom=this.dateTo=`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`},async refresh(){if(this.loading)return;this.loading=true;try{const r=await fetch('/n21/api/exams?all=1',{cache:'no-store'});const j=await r.json();if(!r.ok)throw new Error(j.error);this.exams=j.exams;this.error=''}catch(e){this.error=e.message}finally{this.loading=false}}},\n mounted(){this.refresh();this.timer=setInterval(()=>this.refresh(),2000)},beforeUnmount(){clearInterval(this.timer)}\n}\n</script>\n",
+    "storeOutMessages": false,
+    "passthru": false,
+    "resendOnRefresh": false,
+    "templateScope": "local",
+    "className": "",
+    "x": 600,
+    "y": 1660,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "f521000000000015",
+    "type": "ui-page",
+    "name": "Thông tin sinh viên",
+    "ui": "215d6a2900000003",
+    "path": "/sinh-vien",
+    "icon": "account-school-outline",
+    "layout": "grid",
+    "theme": "215d6a2900000004",
+    "breakpoints": [
+      {
+        "name": "Default",
+        "px": "0",
+        "cols": "3"
+      },
+      {
+        "name": "Tablet",
+        "px": "576",
+        "cols": "6"
+      },
+      {
+        "name": "Small Desktop",
+        "px": "768",
+        "cols": "9"
+      },
+      {
+        "name": "Desktop",
+        "px": "1024",
+        "cols": "12"
+      }
+    ],
+    "order": 5,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "f521000000000016",
+    "type": "ui-group",
+    "name": "Hồ sơ sinh viên",
+    "page": "f521000000000015",
+    "width": "12",
+    "height": "1",
+    "order": 1,
+    "showTitle": false,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "f521000000000018",
+    "type": "ui-group",
+    "name": "Đăng ký khuôn mặt trực tiếp",
+    "page": "215d6a2900000006",
+    "width": "12",
+    "height": "1",
+    "order": 2,
+    "showTitle": false,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "f521000000000017",
+    "type": "ui-template",
+    "z": "215d6a290000000e",
+    "group": "f521000000000016",
+    "page": "",
+    "ui": "",
+    "name": "Thông tin sinh viên và ảnh",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "head": "",
+    "format": "<template>\n  <section class=\"n21-camera\">\n    <div class=\"n21-heading\"><div><h2>Thông tin sinh viên</h2><p>Xem hồ sơ và ảnh khuôn mặt đã đăng ký.</p></div><a href=\"/dashboard/quan-ly#dang-ky-khuon-mat\">Đăng ký khuôn mặt →</a></div>\n    <div v-if=\"error\" class=\"n21-alert error\" role=\"alert\">{{error}}</div>\n    <div class=\"n21-form-grid\"><label>Tìm sinh viên<input v-model=\"search\" placeholder=\"Họ tên, MSSV hoặc mã thẻ RFID\" aria-label=\"Tìm thông tin sinh viên\"></label><label>Khuôn mặt<select v-model=\"filter\" aria-label=\"Lọc đăng ký khuôn mặt\"><option value=\"all\">Tất cả sinh viên</option><option value=\"yes\">Đã đăng ký khuôn mặt</option><option value=\"no\">Chưa đăng ký khuôn mặt</option></select></label></div>\n    <p class=\"n21-muted\">Hiển thị {{filtered.length}} / {{students.length}} sinh viên · {{students.filter(s=>s.da_dang_ky_mat).length}} đã đăng ký khuôn mặt</p>\n    <div class=\"n21-student-grid\"><article class=\"n21-panel n21-student-card\" v-for=\"s in filtered\" :key=\"s.mssv\">\n      <div class=\"n21-portrait\"><img v-if=\"s.photo&&!failed[s.mssv]\" :src=\"s.photo\" :alt=\"'Ảnh khuôn mặt của '+s.ho_ten\" @error=\"failed[s.mssv]=true\"><span v-else>{{s.da_dang_ky_mat?'Chưa có ảnh mẫu để hiển thị':'Chưa đăng ký khuôn mặt'}}</span></div>\n      <div class=\"n21-student-detail\"><h3>{{s.ho_ten}}</h3><dl><dt>MSSV</dt><dd>{{s.mssv}}</dd><dt>Thẻ RFID</dt><dd>{{s.uid||'Chưa gán thẻ'}}</dd></dl><span class=\"n21-badge\" :class=\"s.da_dang_ky_mat?'present':''\">{{s.da_dang_ky_mat?'Đã đăng ký khuôn mặt':'Chưa đăng ký khuôn mặt'}}</span><p><a :href=\"'/dashboard/quan-ly?mssv='+encodeURIComponent(s.mssv)+'#dang-ky-khuon-mat'\">{{s.da_dang_ky_mat?'Đăng ký lại khuôn mặt':'Đăng ký khuôn mặt'}} →</a></p></div>\n    </article></div>\n    <div v-if=\"!filtered.length\" class=\"n21-panel n21-muted\">{{students.length?'Không có sinh viên phù hợp bộ lọc.':'Chưa có sinh viên trong hệ thống.'}}</div>\n  </section>\n</template>\n<script>\nexport default {\n  data(){return{students:[],search:'',filter:'all',error:'',failed:{},loading:false,timer:null}},\n  computed:{filtered(){const q=this.search.toLocaleLowerCase('vi');return this.students.filter(s=>(this.filter==='all'||!!s.da_dang_ky_mat===(this.filter==='yes'))&&`${s.mssv} ${s.ho_ten} ${s.uid||''}`.toLocaleLowerCase('vi').includes(q))}},\n  methods:{async refresh(){if(this.loading)return;this.loading=true;try{const r=await fetch('/n21/api/students',{cache:'no-store'}),j=await r.json();if(!r.ok)throw Error(j.error||'Không tải được sinh viên.');for(const s of j.students)if(this.students.find(old=>old.mssv===s.mssv)?.photo!==s.photo)delete this.failed[s.mssv];this.students=j.students;this.error=''}catch(e){this.error=e.message}finally{this.loading=false}}},\n  mounted(){this.refresh();this.timer=setInterval(()=>this.refresh(),5000)},beforeUnmount(){clearInterval(this.timer)}\n}\n</script>\n",
+    "storeOutMessages": false,
+    "passthru": false,
+    "resendOnRefresh": false,
+    "templateScope": "local",
+    "className": "",
+    "x": 600,
+    "y": 1780,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "f521000000000019",
+    "type": "ui-template",
+    "z": "215d6a290000000e",
+    "group": "f521000000000018",
+    "page": "",
+    "ui": "",
+    "name": "Camera đăng ký khuôn mặt",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "head": "",
+    "format": "<template>\n  <section class=\"n21-camera\" id=\"dang-ky-khuon-mat\">\n    <div class=\"n21-heading\"><div><h2>Đăng ký khuôn mặt</h2><p>Bật camera để canh khuôn mặt, sau đó chụp 20 ảnh cho sinh viên đã chọn.</p></div><a href=\"/dashboard/sinh-vien\">Xem thông tin sinh viên →</a></div>\n    <div class=\"n21-health\"><span :class=\"state.camera_ready&&state.supported?'ok':'warn'\">● {{state.camera_ready&&state.supported?'Camera sẵn sàng':'Hãy chạy Camera AI bản mới'}}</span><span v-if=\"state.attendance_active\" class=\"warn\">Đang nhận diện vào thi; hãy dừng ở trang Giám sát cổng.</span></div>\n    <div v-if=\"error\" role=\"alert\" class=\"n21-alert error\">{{error}}</div>\n    <label class=\"n21-field\">Sinh viên đăng ký khuôn mặt\n      <input v-model=\"search\" placeholder=\"Tìm theo MSSV hoặc họ tên\" aria-label=\"Tìm sinh viên đăng ký mặt\" :disabled=\"capturing\">\n      <select v-model=\"selected\" aria-label=\"Sinh viên đăng ký khuôn mặt\" :disabled=\"capturing||busy\"><option value=\"\">Chọn sinh viên</option><option v-for=\"s in options\" :key=\"s.mssv\" :value=\"s.mssv\">{{s.mssv}} · {{s.ho_ten}}{{s.da_dang_ky_mat?' · Đã có mẫu':''}}</option></select>\n    </label>\n    <p v-if=\"!students.length\" class=\"n21-muted\">Chưa có sinh viên. Hãy dùng biểu mẫu Thêm / sửa sinh viên trước.</p>\n    <div class=\"n21-preview\"><img v-if=\"mine&&preview\" :src=\"preview\" alt=\"Camera đăng ký khuôn mặt trực tiếp\" @load=\"previewFailed=false\" @error=\"previewFailed=true\"><div v-if=\"!mine||previewFailed||!preview\" class=\"n21-preview-label\">{{state.preview&&!mine?'Camera đang được sử dụng ở cửa sổ khác':mine?'Đang chờ hình từ camera…':'Camera chưa mở'}}</div></div>\n    <div class=\"n21-actions\">\n      <button class=\"primary\" :disabled=\"busy||!!state.preview||state.attendance_active||!state.camera_ready||!state.supported||state.camera_busy\" @click=\"act('enroll-start')\">Bật camera đăng ký</button>\n      <button v-if=\"mine\" :disabled=\"busy\" @click=\"act('enroll-stop')\">Tắt camera</button>\n      <button class=\"primary\" :disabled=\"busy||!mine||!selected||capturing||previewFailed||!preview\" @click=\"capture\">{{capturing?'Đang chụp…':current?.da_dang_ky_mat?'Chụp lại 20 ảnh':'Chụp 20 ảnh khuôn mặt'}}</button>\n    </div>\n    <p class=\"n21-muted\">Mỗi lần một người, nhìn thẳng rồi xoay nhẹ đầu. Tắt camera trong lúc chụp sẽ hủy lượt đang chụp và giữ mẫu cũ.</p>\n    <div v-if=\"state.job\" class=\"n21-alert\" :class=\"state.job.state==='success'?'success':['error','cancelled'].includes(state.job.state)?'error':''\" role=\"status\" aria-live=\"polite\"><strong>{{state.job.mssv}} · {{state.job.text}}</strong><small>{{state.job.count}} / {{state.job.total}} ảnh</small><progress :value=\"state.job.count\" :max=\"state.job.total\" aria-label=\"Tiến độ chụp khuôn mặt\"></progress></div>\n    <div v-if=\"current?.photo\" class=\"n21-saved-photo\"><img :src=\"current.photo\" alt=\"Ảnh khuôn mặt đã lưu\"><div><strong>{{current.ho_ten}}</strong><p class=\"n21-muted\">Ảnh khuôn mặt đã lưu · {{current.mssv}}</p></div></div>\n  </section>\n</template>\n<script>\nexport default {\n  data(){return{students:[],state:{},selected:'',search:'',owner:'',error:'',busy:false,loading:false,preview:'',previewFailed:true,lastBeat:0,timer:null,previewTimer:null}},\n  computed:{mine(){return this.state.preview?.owner===this.owner},capturing(){return ['pending','capturing'].includes(this.state.job?.state)},current(){return this.students.find(s=>s.mssv===this.selected)},options(){const q=this.search.toLocaleLowerCase('vi');return this.students.filter(s=>s.mssv===this.selected||`${s.mssv} ${s.ho_ten}`.toLocaleLowerCase('vi').includes(q))}},\n  methods:{\n    async api(action,body){const r=await fetch('/n21/api/'+action,{method:body?'POST':'GET',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined,cache:'no-store'});const j=await r.json();if(!r.ok)throw Error(j.error||'Không kết nối được hệ thống.');return j},\n    async refresh(){if(this.loading||this.busy)return;this.loading=true;try{const [state,data]=await Promise.all([this.api('enroll-state'),this.api('students')]);this.state=state;this.students=data.students;if(this.mine&&Date.now()-this.lastBeat>6000){await this.api('enroll-heartbeat',{owner:this.owner});this.lastBeat=Date.now()}if(!this.mine){this.preview='';this.previewFailed=true}}catch(e){this.error=e.message}finally{this.loading=false}},\n    async act(action){this.busy=true;this.error='';try{this.state=await this.api(action,{owner:this.owner,mssv:this.selected});if(action==='enroll-start')this.lastBeat=Date.now();if(action==='enroll-stop'){this.preview='';this.previewFailed=true}}catch(e){this.error=e.message}finally{this.busy=false}},\n    async capture(){if(this.current?.da_dang_ky_mat&&!window.confirm('Chụp lại khuôn mặt cho '+this.current.ho_ten+' ('+this.selected+')? Mẫu mới sẽ thay mẫu cũ khi chụp thành công.'))return;await this.act('enroll-capture')},\n    leave(){if(this.mine)fetch('/n21/api/enroll-stop',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({owner:this.owner}),keepalive:true}).catch(()=>{})}\n  },\n  mounted(){this.owner=crypto.randomUUID();this.selected=new URLSearchParams(location.search).get('mssv')||'';this.refresh();this.timer=setInterval(()=>this.refresh(),1000);this.previewTimer=setInterval(()=>{if(this.mine)this.preview='/n21/api/enroll-preview?t='+Date.now()},800);window.addEventListener('pagehide',this.leave)},\n  beforeUnmount(){clearInterval(this.timer);clearInterval(this.previewTimer);window.removeEventListener('pagehide',this.leave);this.leave()}\n}\n</script>\n",
+    "storeOutMessages": false,
+    "passthru": false,
+    "resendOnRefresh": false,
+    "templateScope": "local",
+    "className": "",
+    "x": 600,
+    "y": 1860,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "f521000000000007",
+    "type": "ui-template",
+    "z": "215d6a290000000e",
+    "group": "",
+    "page": "",
+    "ui": "215d6a2900000003",
+    "name": "Giao diện camera",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "head": "",
+    "format": ".n21-camera {font-family:inherit;color:#172435;padding:4px;line-height:1.5}\n.n21-camera h2 {font-size:1.5rem;margin:0 0 6px;font-weight:750;letter-spacing:-.03em}\n.n21-camera h3 {font-size:1.08rem;margin:0 0 14px;font-weight:700}\n.n21-camera p {margin:6px 0 14px}\n.n21-heading {display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:16px;flex-wrap:wrap}\n.n21-camera a {color:#087b5a;font-weight:650;text-decoration:none}\n.n21-health {display:flex;gap:20px;flex-wrap:wrap;background:#f3f7f7;padding:10px 14px;border-radius:9px;margin-bottom:18px;font-size:.88rem}\n.n21-camera .ok {color:#087f5b}.n21-camera .warn {color:#9a5b05}\n.n21-top {display:grid;grid-template-columns:minmax(240px,1fr) minmax(300px,2fr);gap:20px}\n.n21-panel {border:1px solid #dce4e8;background:white;border-radius:12px;padding:20px}\n.n21-camera input,.n21-camera select {width:100%;padding:10px 12px;border:1px solid #bdcbd4;border-radius:7px;background:#fff;color:#172435;font:inherit;min-height:44px}\n.n21-camera input:focus,.n21-camera select:focus,.n21-camera button:focus-visible {outline:3px solid #a1dfce;outline-offset:2px}\n.n21-camera button {border:1px solid #bdcbd4;border-radius:7px;padding:9px 14px;background:white;color:#213b4c;font:inherit;cursor:pointer;min-height:42px}\n.n21-camera button:disabled {opacity:.5;cursor:not-allowed}.n21-camera button.primary {background:#07825e;border-color:#07825e;color:white;font-weight:650}\n.n21-camera .n21-exam {display:flex;flex-direction:column;align-items:flex-start;text-align:left;width:100%;gap:5px;margin:9px 0;padding:13px}\n.n21-camera .n21-exam.selected {border:2px solid #07825e;background:#edf9f5;opacity:1}\n.n21-exam span,.n21-exam small {font-size:.84rem}.n21-exams {max-height:390px;overflow:auto;margin-top:14px}\n.n21-muted {color:#687b88;font-size:.86rem}.n21-preview {position:relative;background:#102433;border-radius:10px;aspect-ratio:16/9;max-height:330px;overflow:hidden;margin:15px 0;display:flex;justify-content:center;align-items:center}\n.n21-preview img {height:100%;width:100%;object-fit:contain}.n21-preview-label {position:absolute;color:#d2e1e7;padding:12px;text-align:center}\n.n21-actions {display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}\n.n21-alert {border-radius:8px;padding:13px 16px;margin:12px 0;background:#eaf1fb;color:#234d77;border-left:4px solid #4074b1}\n.n21-alert small {display:block;margin-top:5px}.n21-alert.success {background:#e8f8ef;color:#136d46;border-color:#15945d}.n21-alert.error {background:#fff0ee;color:#a52f27;border-color:#cf4539}\n.n21-roster {margin-top:20px}.n21-count {font-size:.95rem}.n21-count b {color:#087f5b;font-size:1.3rem}\n.n21-table-wrap {overflow:auto;margin-top:14px}.n21-camera table {border-collapse:collapse;width:100%;text-align:left;font-size:.92rem}\n.n21-camera th {background:#f4f7f8;color:#526774;font-size:.8rem;font-weight:700;white-space:nowrap}\n.n21-camera th,.n21-camera td {padding:13px 14px;border-bottom:1px solid #e4ebee;vertical-align:middle}.n21-camera td {white-space:nowrap}\n.n21-badge {display:inline-block;border-radius:20px;background:#f0f3f5;color:#687986;padding:4px 10px;font-size:.8rem}.n21-badge.present {background:#dff4e9;color:#087448}.n21-badge.review {background:#fff0cf;color:#8e5705}\n.n21-form-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:18px 0}.n21-form-grid label {display:flex;flex-direction:column;gap:7px;font-weight:600;font-size:.9rem}\n.n21-date-filters {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}.n21-date-filters label{display:flex;flex-direction:column;gap:5px;font-size:.85rem;font-weight:600}.n21-date-filters input{min-width:0}\n.n21-badge.CHUAN_BI_MO{background:#e8f0ff;color:#295d98}.n21-badge.DANG_MO{background:#dff4e9;color:#087448}.n21-badge.DA_DONG{background:#f0f1f4;color:#596779}.n21-badge.LOI_LICH{background:#fff0ee;color:#a52f27}\n.n21-stats {display:flex;gap:50px;margin:15px 0}.n21-stats div {display:flex;flex-direction:column}.n21-stats b {font-size:1.9rem}.n21-stats span {font-size:.85rem;color:#687986}\n.n21-field {display:flex;flex-direction:column;gap:9px;font-size:.9rem;font-weight:600}\n.n21-camera progress {width:100%;height:14px;margin-top:10px;accent-color:#07825e}\n.n21-saved-photo {display:flex;gap:18px;align-items:center;margin:16px 0}.n21-saved-photo img {width:96px;height:96px;border-radius:9px;object-fit:cover}\n.n21-student-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px}\n.n21-student-card {display:flex;align-items:flex-start;gap:18px}.n21-portrait {width:112px;height:112px;flex-shrink:0;border-radius:10px;overflow:hidden;background:#edf2f5;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.78rem;color:#687b88}.n21-portrait img {width:100%;height:100%;object-fit:cover}.n21-portrait span {padding:10px}.n21-student-detail {min-width:0;overflow-wrap:anywhere}.n21-student-detail h3 {margin-bottom:10px}.n21-student-detail dl {margin-bottom:10px}.n21-student-detail dt {font-size:.75rem;color:#687b88}.n21-student-detail dd {margin:0 0 8px;font-size:.92rem}.n21-student-detail a {font-size:.84rem}\n@media(max-width:800px){.n21-top{grid-template-columns:1fr}.n21-panel{padding:14px}.n21-exams{max-height:230px}.n21-stats{gap:25px}.n21-heading{align-items:flex-start}.n21-camera h2{font-size:1.25rem}}\n",
+    "storeOutMessages": false,
+    "passthru": false,
+    "resendOnRefresh": false,
+    "templateScope": "site:style",
+    "className": "",
+    "x": 600,
+    "y": 1380,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "f521000000000008",
+    "type": "tab",
+    "label": "W7 - Camera theo ca",
+    "disabled": false,
+    "info": "Nhận diện 1:N; chờ ACK ESP32 v5; API dùng cùng đăng nhập Dashboard. Từ 21/11/2026: không tự mở cổng bằng khuôn mặt, chỉ mở khi quẹt thẻ + khuôn mặt."
+  },
+  {
+    "id": "f521000000000009",
+    "type": "http in",
+    "z": "f521000000000008",
+    "name": "API GET",
+    "url": "/n21/api/:action",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 180,
+    "y": 120,
+    "wires": [
+      [
+        "f521000000000011"
+      ]
+    ]
+  },
+  {
+    "id": "f521000000000010",
+    "type": "http in",
+    "z": "f521000000000008",
+    "name": "API POST",
+    "url": "/n21/api/:action",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 180,
+    "y": 200,
+    "wires": [
+      [
+        "f521000000000011"
+      ]
+    ]
+  },
+  {
+    "id": "f521000000000011",
+    "type": "n21-face-service",
+    "z": "f521000000000008",
+    "name": "Ca thi · Camera · Điểm danh",
+    "x": 470,
+    "y": 160,
+    "wires": [
+      [
+        "f521000000000012"
+      ]
+    ]
+  },
+  {
+    "id": "f521000000000012",
+    "type": "http response",
+    "z": "f521000000000008",
+    "name": "JSON / ảnh camera",
+    "statusCode": "",
+    "headers": {},
+    "x": 760,
+    "y": 160,
+    "wires": []
+  }
+]
