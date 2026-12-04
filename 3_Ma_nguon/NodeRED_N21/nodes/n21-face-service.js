@@ -11,7 +11,14 @@ module.exports = function(RED) {
         node.context().global.set('n21_face_active',false)
         node.on('input',(msg,send,done)=>{
             service.enqueue(()=>service.handle(msg.req.method,msg.req.params.action,msg.req.query,msg.payload||{}))
-                .then(payload=>{msg.payload=payload;msg.statusCode=200;msg.headers={'Cache-Control':'no-store','Content-Type':Buffer.isBuffer(payload)?'image/jpeg':'application/json'};send(msg);done()})
+                .then(payload=>{
+                    if(payload&&payload._tep) {   // tệp tải về (tệp Excel mẫu)
+                        msg.payload=payload._tep.du_lieu;msg.statusCode=200
+                        msg.headers={'Cache-Control':'no-store','Content-Type':payload._tep.kieu,'Content-Disposition':`attachment; filename="${payload._tep.ten}"`}
+                        send(msg);done();return
+                    }
+                    msg.payload=payload;msg.statusCode=200;msg.headers={'Cache-Control':'no-store','Content-Type':Buffer.isBuffer(payload)?'image/jpeg':'application/json'};send(msg);done()
+                })
                 .catch(e=>{msg.statusCode=400;msg.payload={error:e.message};msg.headers={'Cache-Control':'no-store','Content-Type':'application/json'};send(msg);done()})
         })
         node.on('close',(_removed,done)=>service.close().then(()=>done(),done))

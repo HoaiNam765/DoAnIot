@@ -36,7 +36,9 @@ test('Danh sách chọn chỉ có ca chưa kết thúc; lịch sử vẫn có ca
  assert.equal((await service.roster(12)).length,1)
  await assert.rejects(service.register({ma_ca:10,mssv:'N21_02'}),/chưa đến giờ/)
  await service.exec("INSERT INTO ca_thi VALUES(14,'Sắp thi','2026-10-23','09:15','11:00','A104')")
- await service.register({ma_ca:14,mssv:'N21_02'})
+ // Từ 04/12/2026: N21_02 đã có ca 10 (09:00–11:00) nên không đăng ký thêm ca 14 trùng giờ được; dùng N21_03
+ await assert.rejects(service.register({ma_ca:14,mssv:'N21_02'}),/trùng giờ/)
+ await service.register({ma_ca:14,mssv:'N21_03'})
  assert.equal((await service.roster(14)).length,1)
  assert.deepEqual((await service.registrationExams()).map(c=>c.ma_ca),[14,12])
  await assert.rejects(service.start(12,'browser-owner'),/Chưa đến giờ/)

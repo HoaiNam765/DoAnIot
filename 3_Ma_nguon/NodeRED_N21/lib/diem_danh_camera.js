@@ -6,6 +6,7 @@ const { randomUUID } = require('crypto')
 const fs = require('fs/promises')
 const path = require('path')
 const {validateExamInput,beforeExamStart,examStatus} = require('./lich_thi')
+const nhapExcel = require('./nhap_excel')
 const pad = n => String(n).padStart(2, '0')
 const localTime = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`
 const stamp = (c, field) => new Date(`${c.ngay}T${c[field]}:00`).getTime()
@@ -17,6 +18,10 @@ function windowFor(c, now) {
     if (now > start+15*60000) return 'QUA_MUON'
     return now > start ? 'MUON' : 'HOP_LE'
 }
+// Kết quả ghi trong diem_danh mà không phải là một lần bị từ chối ở cổng
+const KHONG_PHAI_TU_CHOI = ['HOP_LE','MUON','DA_DIEM_DANH','MO_TU_XA','DOI_SOAT','DU_PHONG','CHO_CAMERA','DANG_NHAN_DIEN']
+// Tên ảnh camera lưu trong anh_chup/ (phục vụ ở /anh/): chỉ nhận tên tệp .jpg đơn giản
+const anhHopLe = a => typeof a === 'string' && /^[\w.-]+\.jpg$/.test(a) ? a : null
 const messages = {
     CHUA_MO: 'Chưa đến giờ nhận sinh viên (mở trước giờ thi 30 phút).',
     DA_KET_THUC: 'Ca thi đã kết thúc.', QUA_MUON: 'Đã quá thời gian vào thi (trễ hơn 15 phút).',
@@ -97,12 +102,24 @@ class DiemDanhCamera {
         })
     }
     async roster(id) {
-        return this.all(`SELECT s.mssv,s.ho_ten,s.da_dang_ky_mat,
+        const rows=await this.all(`SELECT s.mssv,s.ho_ten,s.da_dang_ky_mat,
             (SELECT MIN(d.thoi_gian) FROM diem_danh d WHERE d.ma_ca=k.ma_ca AND d.mssv=k.mssv AND d.ket_qua IN ('HOP_LE','MUON')) AS gio_vao,
             COALESCE(v.trang_thai,'CHUA_VAO') AS xu_ly
             FROM dang_ky_thi k JOIN sinh_vien s ON s.mssv=k.mssv
             LEFT JOIN camera_vao v ON v.ma_ca=k.ma_ca AND v.mssv=k.mssv
             WHERE k.ma_ca=? ORDER BY s.ho_ten,s.mssv`,[Number(id)])
+        // Ảnh camera chụp lúc xác minh khuôn mặt (04/12/2026): lượt vào đầu tiên và lượt bị từ chối gần nhất trong ca này
+        const luot=await this.all('SELECT mssv,thoi_gian,ket_qua,ghi_chu,diem_giong,anh FROM diem_danh WHERE ma_ca=? AND mssv IS NOT NULL ORDER BY id',[Number(id)])
+        const vao=new Map(),tuChoi=new Map(),soTuChoi=new Map()
+        for(const l of luot) {
+            if(['HOP_LE','MUON'].includes(l.ket_qua)) { if(!vao.has(l.mssv)) vao.set(l.mssv,l) }
+            else if(!KHONG_PHAI_TU_CHOI.includes(l.ket_qua)) { tuChoi.set(l.mssv,l); soTuChoi.set(l.mssv,(soTuChoi.get(l.mssv)||0)+1) }
+        }
+        return rows.map(s=>{
+            const v=vao.get(s.mssv),t=tuChoi.get(s.mssv)
+            return {...s,anh_vao:anhHopLe(v?.anh),diem_vao:v?.diem_giong??null,
+                tu_choi:t?{thoi_gian:t.thoi_gian,ket_qua:t.ket_qua,ghi_chu:t.ghi_chu||'',anh:anhHopLe(t.anh),diem:t.diem_giong??null,so_lan:soTuChoi.get(s.mssv)}:null}
+        })
     }
     async overview(id) {
         return {exams:await this.exams(true), roster:id?await this.roster(id):[], latest:this.latest, mo_cong_bang_mat:this.moCongBangMat,
@@ -224,6 +241,14 @@ class DiemDanhCamera {
             }
         }
     }
+    // Ca khác mà sinh viên đã đăng ký, trùng giờ với ca c (04/12/2026): cùng ngày và khoảng [bắt đầu, kết thúc) giao nhau.
+    // Hai ca nối tiếp (một ca kết thúc 10:00, ca kia bắt đầu 10:00) không tính là trùng.
+    async caTrungGio(mssv,c) {
+        return this.all(`SELECT c2.ma_ca,c2.ten_mon,c2.gio_bat_dau,c2.gio_ket_thuc,c2.ma_phong
+            FROM dang_ky_thi k JOIN ca_thi c2 ON c2.ma_ca=k.ma_ca
+            WHERE k.mssv=? AND c2.ma_ca<>? AND c2.ngay=? AND c2.gio_bat_dau<? AND ?<c2.gio_ket_thuc
+            ORDER BY c2.gio_bat_dau`,[mssv,c.ma_ca,c.ngay,c.gio_ket_thuc,c.gio_bat_dau])
+    }
     async register(body,remove=false) {
         const c=await this.exam(body.ma_ca)
         if(!remove) validateExamInput(c)
@@ -233,6 +258,10 @@ class DiemDanhCamera {
         }
         const s=await this.all('SELECT mssv FROM sinh_vien WHERE mssv=?',[String(body.mssv||'')])
         if(!s.length) throw new Error('Không tìm thấy sinh viên.')
+        if(!remove) {
+            const t=(await this.caTrungGio(body.mssv,c))[0]
+            if(t) throw new Error(`Không đăng ký được: ${body.mssv} đã có ca ${t.ma_ca} (${t.ten_mon}, ${t.gio_bat_dau}–${t.gio_ket_thuc}, phòng ${t.ma_phong}) trùng giờ với ca ${c.ma_ca} (${c.gio_bat_dau}–${c.gio_ket_thuc}). Một sinh viên không thi hai ca trùng giờ.`)
+        }
         if(remove) {
             const r=(await this.roster(c.ma_ca)).find(r=>r.mssv===body.mssv)
             if(r&&(r.gio_vao||r.xu_ly!=='CHUA_VAO')) throw new Error('Không thể hủy đăng ký của sinh viên đã vào hoặc đang chờ xác nhận.')
@@ -259,6 +288,53 @@ class DiemDanhCamera {
             }
             return {...s,photo}
         }))
+    }
+    // Nhập danh sách sinh viên từ tệp Excel vào một ca chưa bắt đầu (04/12/2026).
+    // MSSV mới: tạo sinh viên rồi đăng ký. MSSV đã có: giữ thông tin cũ (chỉ điền mã thẻ nếu đang trống), đăng ký vào ca.
+    // Cả lần nhập là một giao dịch: lỗi giữa chừng thì không ghi gì. Trả danh sách sinh viên chưa có khuôn mặt để giám thị đi đăng ký.
+    async importStudents(body) {
+        const c=await this.exam(body.ma_ca)
+        validateExamInput(c)
+        if(!beforeExamStart(c,this.clock())) throw new Error('Chỉ nhập được vào ca thi chưa đến giờ bắt đầu.')
+        if(typeof body.du_lieu!=='string'||!body.du_lieu) throw new Error('Chưa chọn tệp Excel.')
+        const doc=await nhapExcel.docTepExcel(Buffer.from(body.du_lieu,'base64'))
+        const kq={ma_ca:c.ma_ca,ten_mon:c.ten_mon,ten_tep:String(body.ten_tep||'').slice(0,200),
+            so_dong:doc.dong.length+doc.bo_qua.length,tao_moi:0,da_co:0,dien_the:0,dang_ky_moi:0,da_dang_ky:0,
+            bo_qua:doc.bo_qua,canh_bao:[...doc.canh_bao],chua_co_mat:[]}
+        await this.exec('BEGIN IMMEDIATE')
+        try {
+            for(const d of doc.dong) {
+                const cu=(await this.all('SELECT mssv,ho_ten,uid,da_dang_ky_mat FROM sinh_vien WHERE mssv=? COLLATE NOCASE',[d.mssv]))[0]
+                // Chỉ ghi MSSV: sinh viên đã có thì dùng thông tin trong hệ thống; MSSV mới thì cần họ tên để tạo
+                if(!cu&&!d.ho_ten) { kq.bo_qua.push({dong:d.dong,mssv:d.mssv,ly_do:'MSSV chưa có trong hệ thống nên cần họ tên'}); continue }
+                const mssv=cu?cu.mssv:d.mssv
+                // Sinh viên đã có ca khác trùng giờ thì không đăng ký (kiểm trước khi ghi gì cho dòng này)
+                const t=cu?(await this.caTrungGio(mssv,c))[0]:null
+                if(t) { kq.bo_qua.push({dong:d.dong,mssv,ly_do:`Trùng giờ với ca ${t.ma_ca} (${t.ten_mon}, ${t.gio_bat_dau}–${t.gio_ket_thuc}) đã đăng ký`}); continue }
+                let uid=d.uid||null
+                if(uid) {
+                    const chu=(await this.all('SELECT mssv FROM sinh_vien WHERE uid=? COLLATE NOCASE AND mssv<>?',[uid,mssv]))[0]
+                    if(chu){kq.canh_bao.push({dong:d.dong,mssv,noi_dung:`Mã thẻ ${uid} đang thuộc sinh viên ${chu.mssv}, chưa gán`});uid=null}
+                }
+                if(!cu) {
+                    await this.run('INSERT INTO sinh_vien(mssv,ho_ten,uid,da_dang_ky_mat) VALUES(?,?,?,0)',[mssv,d.ho_ten,uid])
+                    kq.tao_moi++
+                } else {
+                    kq.da_co++
+                    if(d.ho_ten&&!nhapExcel.cungTen(cu.ho_ten,d.ho_ten)) kq.canh_bao.push({dong:d.dong,mssv,noi_dung:`Họ tên trong tệp "${d.ho_ten}" khác hệ thống "${cu.ho_ten}", giữ theo hệ thống`})
+                    if(uid&&!cu.uid) { await this.run('UPDATE sinh_vien SET uid=? WHERE mssv=?',[uid,mssv]); kq.dien_the++ }
+                    else if(uid&&String(cu.uid).toUpperCase()!==uid) kq.canh_bao.push({dong:d.dong,mssv,noi_dung:`Mã thẻ trong tệp ${uid} khác hệ thống ${cu.uid}, giữ theo hệ thống`})
+                }
+                const r=await this.run('INSERT OR IGNORE INTO dang_ky_thi(ma_ca,mssv) VALUES(?,?)',[c.ma_ca,mssv])
+                if(r.changes) kq.dang_ky_moi++; else kq.da_dang_ky++
+                if(!cu||!cu.da_dang_ky_mat) kq.chua_co_mat.push({mssv,ho_ten:cu?cu.ho_ten:d.ho_ten,moi:!cu})
+            }
+            await this.exec('COMMIT')
+        } catch(e) { await this.exec('ROLLBACK').catch(()=>{}); throw e }
+        kq.bo_qua.sort((a,b)=>a.dong-b.dong)
+        kq.text=`Đã nhập vào ca ${c.ma_ca} (${c.ten_mon}): tạo mới ${kq.tao_moi}, đã có ${kq.da_co} sinh viên; đăng ký mới ${kq.dang_ky_moi}, đã đăng ký từ trước ${kq.da_dang_ky}.`
+            +(kq.dien_the?` Điền mã thẻ cho ${kq.dien_the} sinh viên.`:'')+(kq.bo_qua.length?` Bỏ qua ${kq.bo_qua.length} dòng.`:'')
+        return kq
     }
     enrollmentState() {
         return {camera_ready:!!this.cameraReady(),supported:this.camera.version>=3,
@@ -307,6 +383,7 @@ class DiemDanhCamera {
         if(method==='GET') {
             if(action==='students')return {students:await this.students()}
             if(action==='enroll-state')return this.enrollmentState()
+            if(action==='import-template')return {_tep:{ten:'mau_danh_sach_sinh_vien.xlsx',kieu:nhapExcel.KIEU_XLSX,du_lieu:await nhapExcel.taoTepMau()}}
             if(action==='student-photo') {
                 const mssv=String(query.mssv||'')
                 if(!/^[A-Za-z0-9_-]{1,64}$/.test(mssv))throw new Error('MSSV không hợp lệ.')
@@ -350,6 +427,7 @@ class DiemDanhCamera {
             }
             if(action==='register') return this.register(body)
             if(action==='unregister') return this.register(body,true)
+            if(action==='import-students') return this.importStudents(body)
             if(action==='reconcile') return this.reconcile(body)
         }
         throw new Error('Yêu cầu không hợp lệ.')
