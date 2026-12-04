@@ -2350,5 +2350,137 @@
     "x": 760,
     "y": 160,
     "wires": []
+  },
+  {
+    "id": "f6d1000000000001",
+    "type": "comment",
+    "z": "215d6a290000000e",
+    "name": "⑥ Tự động vận hành: hết ca tự xuất báo cáo CSV (bao_cao_ca/) và sao lưu CSDL; sao lưu khi khởi động và 23:55 hằng ngày (lib/tu_dong.js)",
+    "info": "",
+    "x": 560,
+    "y": 1950,
+    "wires": []
+  },
+  {
+    "id": "f6d1000000000002",
+    "type": "inject",
+    "z": "215d6a290000000e",
+    "name": "Mỗi 60 giây: có ca vừa kết thúc?",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "60",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "20",
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 230,
+    "y": 2010,
+    "wires": [
+      [
+        "f6d1000000000003"
+      ]
+    ]
+  },
+  {
+    "id": "f6d1000000000003",
+    "type": "function",
+    "z": "215d6a290000000e",
+    "name": "Tự xuất báo cáo cuối ca",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 560,
+    "y": 2010,
+    "wires": [
+      [
+        "215d6a290000000f",
+        "215d6a2a00000012"
+      ]
+    ],
+    "func": "// Ca nào đã kết thúc mà chưa có báo cáo -> xuất CSV vào bao_cao_ca/ (tải ở /bao-cao/<tên file>) rồi sao lưu CSDL\nconst tuDong = global.get('tuDong');\nif (!tuDong) { node.warn('Chua nap lib/tu_dong.js (kiem tra settings.js)'); return null; }\ntuDong.xuLyCuoiCa(new Date()).then((kq) => {\n    if (!kq.length) return node.done();\n    node.status({ fill: 'green', shape: 'dot', text: 'da xuat ' + kq.map((r) => r.ten_file).join(', ') });\n    node.send([kq.map((r) => ({ bao_cao: r, payload: 'Ca ' + r.ma_ca + ' (' + r.ten_mon + ') da ket thuc: co mat ' + r.co_mat + '/' + r.tong + ', vang ' + r.vang + '. Bao cao: /bao-cao/' + r.ten_file }))]);\n    node.done();\n}).catch((e) => { node.status({ fill: 'red', shape: 'ring', text: e.message }); node.error('Tu dong cuoi ca loi: ' + e.message, msg); });\nreturn null;\n"
+  },
+  {
+    "id": "f6d1000000000004",
+    "type": "inject",
+    "z": "215d6a290000000e",
+    "name": "Khi khởi động",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "30",
+    "topic": "khoi_dong",
+    "payload": "",
+    "payloadType": "date",
+    "x": 200,
+    "y": 2070,
+    "wires": [
+      [
+        "f6d1000000000006"
+      ]
+    ]
+  },
+  {
+    "id": "f6d1000000000005",
+    "type": "inject",
+    "z": "215d6a290000000e",
+    "name": "23:55 hằng ngày",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "55 23 * * *",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "hang_ngay",
+    "payload": "",
+    "payloadType": "date",
+    "x": 210,
+    "y": 2120,
+    "wires": [
+      [
+        "f6d1000000000006"
+      ]
+    ]
+  },
+  {
+    "id": "f6d1000000000006",
+    "type": "function",
+    "z": "215d6a290000000e",
+    "name": "Sao lưu CSDL",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 540,
+    "y": 2095,
+    "wires": [
+      []
+    ],
+    "func": "// Sao lưu n21.db vào sao_luu_csdl/ (giữ 30 bản). Khi khởi động: bỏ qua nếu bản gần nhất mới hơn 6 giờ; 23:55: luôn sao lưu\nconst tuDong = global.get('tuDong');\nif (!tuDong) { node.warn('Chua nap lib/tu_dong.js (kiem tra settings.js)'); return null; }\nconst viec = msg.topic === 'hang_ngay' ? tuDong.saoLuuCSDL(new Date(), { lyDo: 'hang_ngay' }) : tuDong.saoLuuNeuCan(new Date(), { lyDo: 'khoi_dong' });\nviec.then((kq) => {\n    node.status(kq.bo_qua ? { fill: 'grey', shape: 'ring', text: 'bo qua, gan nhat ' + kq.gan_nhat } : { fill: 'green', shape: 'dot', text: 'da sao luu ' + kq.ten_file });\n    node.done();\n}).catch((e) => { node.status({ fill: 'red', shape: 'ring', text: e.message }); node.error('Sao luu loi: ' + e.message, msg); });\nreturn null;\n"
   }
 ]

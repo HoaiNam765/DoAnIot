@@ -4,7 +4,8 @@
   "private": true,
   "description": "N21 - Tang 3 (Node-RED + SQLite) va Tang 4 (Dashboard) cho cong thi RFID + Camera AI",
   "scripts": {
-    "start": "node-red --userDir . --settings settings.js"
+    "start": "node-red --userDir . --settings settings.js",
+    "test": "node kiem_thu/chay_tat_ca.js"
   },
   "dependencies": {
     "@flowfuse/node-red-dashboard": "^1.33.0",

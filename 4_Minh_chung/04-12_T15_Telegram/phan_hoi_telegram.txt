@@ -1,0 +1,24 @@
+﻿T15 – Báo cáo ca qua Telegram (luật R4) – chạy ngày 04/12/2026
+
+Hệ thống: Node-RED + SQLite trên laptop, khởi động bằng chay_he_thong.bat; bot Telegram của nhóm (token cài bằng cai_telegram.bat).
+Cách chạy: tạo ca thử ngắn trong CSDL, 2 sinh viên đăng ký (N21_01, N21_02), không ai quẹt thẻ; để hệ thống tự gửi tin.
+  - Ca 12 "Kiem thu T15 Telegram", phòng A104, 12:11–12:14.
+  - Ca 13 "Kiem thu T15 Telegram lan 2", phòng A104, 12:18–12:19.
+Ghi phản hồi: từ 12:11:32 bật node debug "Kết quả Telegram" (nối sau node http request "Gửi Telegram") và ghi lại phản hồi
+của Telegram Bot API cho từng tin. Đã bỏ token, chat_id và tên tài khoản.
+Tin bắt đầu ca 12 được Node-RED gửi lúc 12:11, trước khi bật ghi, nên không có phản hồi để đối chiếu.
+
+Kết quả: ca 13 có đủ 3 tin (bắt đầu ca, đã xuất báo cáo cuối ca, kết thúc ca), Telegram trả ok cả 3 → T15 đạt.
+Mỗi ca kết thúc đều tự xuất báo cáo CSV (ca12_2026-12-04.csv, ca13_2026-12-04.csv, kèm trong thư mục này) và tự sao lưu CSDL.
+
+Giờ ghi  | Phản hồi Telegram | Nội dung tin
+12:15:06  ok=true  message_id=4  Telegram ghi nhận lúc 12:15:04
+          [N21 Cong thi] Ca 12 (Kiem thu T15 Telegram) da ket thuc: co mat 0/2, vang 2. Bao cao: /bao-cao/ca12_2026-12-04.csv
+12:15:19  ok=true  message_id=5  Telegram ghi nhận lúc 12:15:17
+          [N21 Cong thi] Ca 12 (Kiem thu T15 Telegram) KET THUC. Co mat 0/2, vang 2
+12:18:19  ok=true  message_id=6  Telegram ghi nhận lúc 12:18:17
+          [N21 Cong thi] Ca 13 (Kiem thu T15 Telegram lan 2, phong A104) BAT DAU 12:18. Da vao: 0/2
+12:20:06  ok=true  message_id=7  Telegram ghi nhận lúc 12:20:04
+          [N21 Cong thi] Ca 13 (Kiem thu T15 Telegram lan 2) da ket thuc: co mat 0/2, vang 2. Bao cao: /bao-cao/ca13_2026-12-04.csv
+12:20:19  ok=true  message_id=8  Telegram ghi nhận lúc 12:20:17
+          [N21 Cong thi] Ca 13 (Kiem thu T15 Telegram lan 2) KET THUC. Co mat 0/2, vang 2

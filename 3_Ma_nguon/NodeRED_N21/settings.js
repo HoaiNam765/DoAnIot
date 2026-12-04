@@ -4,6 +4,7 @@
  *   - Trinh soan flow : http://127.0.0.1:1880
  *   - Dashboard        : http://127.0.0.1:1880/dashboard  (dang nhap tai khoan giam thi, xem bi_mat.json)
  *   - Anh camera       : http://127.0.0.1:1880/anh/<ten file>
+ *   - Bao cao cuoi ca  : http://127.0.0.1:1880/bao-cao/ca<ma ca>_<ngay>.csv  (tu xuat khi ca ket thuc)
  */
 const fs = require('fs')
 const path = require('path')
@@ -19,6 +20,12 @@ try {
 // Thư mục ảnh do camera AI lưu (dùng chung với CameraAI_N21)
 const thuMucAnh = path.join(__dirname, 'anh_chup')
 if (!fs.existsSync(thuMucAnh)) fs.mkdirSync(thuMucAnh)
+
+// Tự động vận hành (lib/tu_dong.js): báo cáo CSV cuối ca và bản sao lưu CSDL
+const tuDong = require('./lib/tu_dong')
+for (const d of [tuDong.MAC_DINH.thuMucBaoCao, tuDong.MAC_DINH.thuMucSaoLuu]) {
+    if (!fs.existsSync(d)) fs.mkdirSync(d)
+}
 
 // Chỉ khi tự kiểm thử giao diện trên máy: đặt biến môi trường N21_TAT_DANG_NHAP=1 để tạm bỏ đăng nhập
 const tatDangNhap = process.env.N21_TAT_DANG_NHAP === '1'
@@ -36,12 +43,16 @@ module.exports = {
     // Phân quyền cơ bản: dashboard và ảnh chụp cần đăng nhập tài khoản giám thị
     httpNodeAuth: xacThuc,
     httpStaticAuth: xacThuc,
-    httpStatic: [{ path: thuMucAnh, root: '/anh/' }],
+    httpStatic: [
+        { path: thuMucAnh, root: '/anh/' },
+        { path: tuDong.MAC_DINH.thuMucBaoCao, root: '/bao-cao/' }   // tải báo cáo CSV cuối ca (cũng cần đăng nhập)
+    ],
 
     // Biến dùng chung cho các function node
     functionGlobalContext: {
         telegram: biMat.telegram || { token: '', chat_id: '' },
-        thuMucAnh: thuMucAnh
+        thuMucAnh: thuMucAnh,
+        tuDong: tuDong
     },
     functionExternalModules: false,
 

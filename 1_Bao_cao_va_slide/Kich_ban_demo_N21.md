@@ -14,6 +14,24 @@ Tài liệu này dùng để chạy hệ thống, thêm sinh viên mới, quay v
 
 ## 1. Chạy hệ thống (mỗi lần demo)
 
+**Cách nhanh (từ 04/12/2026):** bấm đúp `chay_he_thong.bat` ở thư mục chứa `NodeRED_N21`, `CameraAI_N21`. Script này:
+
+- Lần đầu tự cài thư viện Node-RED (`npm install`) và môi trường Python của camera.
+- Mở Node-RED và Camera AI trong hai cửa sổ. Bị tắt hay lỗi thì tự chạy lại sau 3 giây, có ghi vào `nhat_ky_chay/giu_chay.log`.
+- Chờ Node-RED sẵn sàng rồi mở Dashboard và mở VS Code ở thư mục Wokwi. Chỉ còn bấm `F1` → **Wokwi: Start Simulator**.
+
+Các tham số thêm:
+
+- `.\chay_he_thong.ps1 -Camera 1`: dùng webcam khác.
+- `-KhongCamera`: không chạy camera AI.
+- `-CuaSoCamera`: hiện khung xem trước của camera.
+
+Tắt hết: bấm đúp `tat_he_thong.bat`.
+
+Camera AI tự mở lại webcam nếu mất hình quá 3 giây (rút cáp, ứng dụng khác chiếm webcam).
+
+**Cách chạy tay từng phần** (khi cần xem log riêng hoặc gỡ lỗi):
+
 1. **Node-RED** (Terminal 1):
    - Chạy `cd C:\IOT\Project\NodeRED_N21`, rồi `npm start`.
    - Chờ hai dòng `Server now running at http://127.0.0.1:1880/` và `Connected to broker`.
@@ -124,7 +142,7 @@ Nếu đã bật Telegram, quay thêm màn hình điện thoại lúc nhận c�
 
 Minh chứng: lưu ảnh vào `Nop_cuoi_N21/minh_chung/`, đặt tên theo mã (ví dụ `T05_the_va_mat.png`), hoặc ghi mốc giây trong video.
 
-Đã chạy ngày 27–28/11/2026 với firmware v6 trên Wokwi web, Node-RED, SQLite và webcam (khuôn mặt thật của Nam). Ảnh ở `minh_chung/28-11_Kiem_thu_toan_trinh/`, video `N21_Demo_CongThi_RFID_CameraAI.mp4`.
+Đã chạy ngày 27–28/11/2026 với firmware v6 trên Wokwi web, Node-RED, SQLite và webcam (khuôn mặt thật của Nam). Ảnh ở `minh_chung/28-11_Kiem_thu_toan_trinh/`, video `N21_Demo_CongThi_RFID_CameraAI.mp4`. Riêng T15 chạy ngày 04/12/2026 sau khi tạo bot Telegram; phản hồi của Telegram ở `minh_chung/04-12_T15_Telegram/`.
 
 | Mã | Nội dung | Luật / tầng | Kết quả mong đợi | Kết quả thực tế | Đạt? | Minh chứng |
 |---|---|---|---|---|---|---|
@@ -142,7 +160,7 @@ Minh chứng: lưu ảnh vào `Nop_cuoi_N21/minh_chung/`, đặt tên theo mã (
 | T12 | Tra cứu điểm danh | Tầng 4 | Đúng danh sách và giờ vào | N21_01 Đã vào 00:10:34; 2 SV Chưa vào | Đạt | `T12_diem_danh_theo_ca_Dashboard.png` |
 | T13 | Đến muộn (tuỳ chọn) | R2 | Trễ ≤ 15 phút: `MUON` (vẫn phải khớp mặt); trễ hơn: từ chối | Trễ 14 phút: `MUON 14 PHUT`, mở; trễ 17 phút: `QUA GIO VAO THI` | Đạt | `T09_T13_*.png`, `T13_qua_muon_Wokwi.png` |
 | T14 | Node-RED tắt | Dự phòng | Sau 5 s LCD `MAT KET NOI`, không mở | Sau 5 s `MAT KET NOI`, không mở | Đạt | `T14_mat_Node-RED_Wokwi.png` |
-| T15 | Báo cáo ca qua Telegram (tuỳ chọn) | Tầng 4 | Tin báo sĩ số lúc bắt đầu và kết thúc ca | Chưa chạy: chưa tạo bot | Chưa kiểm được | – |
+| T15 | Báo cáo ca qua Telegram (tuỳ chọn) | Tầng 4 | Tin báo sĩ số lúc bắt đầu và kết thúc ca | 04/12, ca thử 12:18–12:19 (2 SV đăng ký, không ai vào): tin `BAT DAU` (đã vào 0/2), tin đã xuất báo cáo CSV, tin `KET THUC` (có mặt 0/2, vắng 2); Telegram trả `ok` cả 3 tin | Đạt | `04-12_T15_Telegram/phan_hoi_telegram.txt` |
 
 Lưu ý: trên Wokwi, thẻ ảo **NFC Tag** chỉ đọc được 4 byte đầu (`04:11:22:33`). Muốn dùng thẻ này cho sinh viên mới thì điền mã `04:11:22:33`; Key Fob `C0:FF:EE:99` dùng bình thường.
 
@@ -190,13 +208,44 @@ Kết quả đo ngày 28/11/2026 (CSV `kiem_thu/ket_qua_do/do_20261128_*.csv`):
 
 Thời gian: quẹt thẻ → lệnh có so mặt trung bình 934 ms (3 lần, 917–959); không qua camera 168 ms (6 lần); chụp → kết quả xác minh 1:1 trung bình 385 ms (20 lần, 236–619).
 
+## 7b. Báo cáo cuối ca, sao lưu và kiểm thử (tự động)
+
+**Báo cáo cuối ca.** Mỗi 60 giây, Node-RED kiểm tra ca nào đã qua giờ kết thúc mà chưa có báo cáo, rồi tự tạo tệp `NodeRED_N21/bao_cao_ca/ca<mã ca>_<ngày>.csv`.
+
+- Các cột: STT, MSSV, họ tên, mã thẻ, có mặt/vắng, giờ vào, kết quả, số lượt bị từ chối, lần từ chối gần nhất.
+- Mở bằng Excel được, có tiếng Việt.
+- Dashboard hiện thông báo; nếu đã bật Telegram thì tin cũng về điện thoại.
+- Tải trên trình duyệt ở `http://127.0.0.1:1880/bao-cao/<tên tệp>` (đăng nhập tài khoản giám thị).
+- Node-RED tắt đúng lúc ca kết thúc thì lần chạy sau vẫn tự bù báo cáo của hôm nay và hôm qua.
+
+**Sao lưu CSDL.** Cơ sở dữ liệu tự sao lưu vào `NodeRED_N21/sao_luu_csdl/`, giữ 30 bản gần nhất, vào các lúc:
+
+- Khi khởi động, nếu bản gần nhất đã cũ hơn 6 giờ.
+- Sau mỗi ca.
+- 23:55 hằng ngày.
+
+Khôi phục: tắt hệ thống, chép bản sao lưu đè lên `NodeRED_N21/n21.db`, chạy lại.
+
+**Kiểm thử.** Chạy `npm test` trong thư mục `NodeRED_N21`. Lệnh này chạy hết kiểm thử Node.js (28) và Python (13 của camera, 4 của công cụ đo).
+
 ## 8. Bật Telegram (làm một lần, trước buổi demo)
 
+Bot Telegram **miễn phí**: tạo qua `@BotFather`, không mua gì, chỉ cần một tài khoản Telegram. Bot chỉ gửi tin một chiều tới nhóm giám thị:
+
+- Cảnh báo: thẻ lạ, sai ca, sai phòng, quá giờ, nghi thi hộ (kèm ảnh), không thấy mặt, camera lỗi, chưa đăng ký mặt.
+- Cổng hay camera mất kết nối.
+- Sĩ số lúc ca bắt đầu và kết thúc.
+- Thông báo đã xuất báo cáo cuối ca.
+
 1. Trên Telegram, nhắn `@BotFather` lệnh `/newbot`, đặt tên bot, nhận **token**.
-2. Nhắn một tin bất kỳ cho bot, hoặc thêm bot vào nhóm chat của 3 bạn rồi nhắn trong nhóm.
-3. Mở `https://api.telegram.org/bot<TOKEN>/getUpdates` trên trình duyệt, lấy số ở `"chat":{"id": ...}` (nếu là nhóm thì số này âm).
-4. Điền vào `NodeRED_N21/bi_mat.json`: `"telegram": {"token": "<TOKEN>", "chat_id": "<ID>"}`, rồi khởi động lại Node-RED.
+2. Mở bot vừa tạo, bấm **Start** và nhắn một tin bất kỳ (hoặc thêm bot vào nhóm chat của 3 bạn rồi nhắn trong nhóm).
+3. Bấm đúp `cai_telegram.bat` ở thư mục gốc dự án, dán token rồi Enter. Script kiểm tra token với Telegram, tự lấy `chat_id` từ tin vừa nhắn, ghi vào `NodeRED_N21/bi_mat.json` và hỏi có gửi tin thử không.
+4. Chạy lại hệ thống (`tat_he_thong.bat` rồi `chay_he_thong.bat`) để Node-RED đọc token mới.
 5. Thử: quẹt thẻ Red → điện thoại nhận `[N21 Cong thi] The la - cong gate01 ...`. Cảnh báo nghi thi hộ sẽ kèm ảnh.
+
+Làm tay thay cho bước 3: mở `https://api.telegram.org/bot<TOKEN>/getUpdates` trên trình duyệt, lấy số ở `"chat":{"id": ...}` (nếu là nhóm thì số này âm), rồi điền `"telegram": {"token": "<TOKEN>", "chat_id": "<ID>"}` vào `NodeRED_N21/bi_mat.json`.
+
+Thử báo sĩ số (T15) mà không cần quẹt thẻ: tạo một ca dài 1 phút bắt đầu sau 2 phút, có vài sinh viên đăng ký. Lúc ca bắt đầu, bot gửi tin `BAT DAU`. Sau giờ kết thúc khoảng 1 phút, bot gửi tin đã xuất báo cáo và tin `KET THUC`.
 
 Không gửi token cho ai và không nộp `bi_mat.json`.
 

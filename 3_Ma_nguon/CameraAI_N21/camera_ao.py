@@ -31,6 +31,7 @@ import numpy as np
 import paho.mqtt.client as mqtt
 from nhan_dien_tu_dong import NhanDienTuDong
 from dang_ky_khuon_mat import DangKyKhuonMat
+from webcam import Webcam
 
 try:
     cv2.utils.logging.setLogLevel(cv2.utils.logging.LOG_LEVEL_ERROR)  # an canh bao dnn cua OpenCV 5
@@ -135,16 +136,15 @@ def main():
         cam = None
         print(f"[{gio()}] Dung anh tinh: {args.anh}")
     else:
-        cam = cv2.VideoCapture(args.camera, cv2.CAP_DSHOW)
-        if not cam.isOpened():
-            raise SystemExit(f"Khong mo duoc webcam {args.camera}")
-        print(f"[{gio()}] Da mo webcam {args.camera}")
+        # Webcam tự hồi phục: mất hình quá 3 s thì tự mở lại; chưa mở được thì vẫn chạy và thử lại mỗi 3 s
+        cam = Webcam(lambda: cv2.VideoCapture(args.camera, cv2.CAP_DSHOW), log=lambda s: print(f"[{gio()}] {s}"))
+        if cam.dang_mo:
+            print(f"[{gio()}] Da mo webcam {args.camera}")
 
     def doc_khung():
         if cam is None:
             return anh_tinh.copy()
-        ok, k = cam.read()
-        return k if ok else None
+        return cam.doc()
 
     # ---------- MQTT ----------
     hang_doi = queue.Queue()
