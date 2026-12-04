@@ -37,6 +37,8 @@ class DiemDanhCamera {
         this.enrollment = null; this.enrollJob = null
         this.dataset = options.dataset || path.resolve(this.root,'../CameraAI_N21/dataset')
         this.camera = {}; this.gate = {}; this.sequence = Promise.resolve(); this.closed = false
+        // Từ firmware v7 (04/12/2026): trạng thái cổng lấy từ n21/gate01/status (LWT) và n21/gate01/state
+        this.gateLink = {}; this.gateState = {}
         this.ready = this.exec(`CREATE TABLE IF NOT EXISTS camera_vao (
             ma_ca INTEGER NOT NULL, mssv TEXT NOT NULL, ma_lenh TEXT NOT NULL UNIQUE,
             trang_thai TEXT NOT NULL, thoi_gian TEXT, du_lieu TEXT NOT NULL,
@@ -47,12 +49,17 @@ class DiemDanhCamera {
             clean: true, queueQoSZero: false
         })
         this.client.on('connect', () => {
-            this.client.subscribe(['n21/cam01/recognized', 'n21/cam01/auto_status', 'n21/cam01/enroll_status', 'n21/gate01/ack'], { qos: 1 })
+            this.client.subscribe(['n21/cam01/recognized', 'n21/cam01/auto_status', 'n21/cam01/enroll_status', 'n21/gate01/ack',
+                'n21/gate01/status', 'n21/gate01/state'], { qos: 1 })
             this.ping()
         })
         this.client.on('message', (topic, raw) => {
-            this.enqueue(async () => { let p; try { p = JSON.parse(raw.toString()) } catch { return }
-                if (topic === 'n21/cam01/auto_status') this.camera = { ...p, seen: this.clock() }
+            this.enqueue(async () => {
+                // status là chữ online/offline (LWT, giữ lại), không phải JSON
+                if (topic === 'n21/gate01/status') { this.gateLink = { online: raw.toString().trim() === 'online', seen: this.clock() }; return }
+                let p; try { p = JSON.parse(raw.toString()) } catch { return }
+                if (topic === 'n21/gate01/state') this.gateState = { ...p, seen: this.clock() }
+                else if (topic === 'n21/cam01/auto_status') this.camera = { ...p, seen: this.clock() }
                 else if (topic === 'n21/cam01/enroll_status') await this.enrollStatus(p)
                 else if (topic === 'n21/gate01/ack') await this.ack(p)
                 else if (topic === 'n21/cam01/recognized') await this.recognized(p)
@@ -67,9 +74,13 @@ class DiemDanhCamera {
     run(sql,args=[]) { return new Promise((resolve,reject) => this.db.run(sql,args,function(e) { e ? reject(e) : resolve({changes:this.changes,id:this.lastID}) })) }
     exec(sql) { return new Promise((resolve,reject) => this.db.exec(sql,e => e ? reject(e) : resolve())) }
     publish(topic,payload) { if (this.client.connected) this.client.publish(topic, JSON.stringify(payload), {qos:1,retain:false}) }
-    ping() { this.publish('n21/gate01/cmd',{act:'face_ping'}); this.publish('n21/cam01/auto',{act:'ping'}) }
+    // face_ping chỉ dùng cho chế độ nhận diện 1:N cũ; chế độ thẻ + mặt không gửi nữa (firmware v7 đã bỏ lệnh face_*)
+    ping() { if (this.moCongBangMat) this.publish('n21/gate01/cmd',{act:'face_ping'}); this.publish('n21/cam01/auto',{act:'ping'}) }
     cameraReady() { return this.camera.version >= 2 && this.camera.frame_ok && this.clock()-this.camera.seen < 15000 }
-    gateReady() { return this.gate.version >= 5 && this.clock()-this.gate.seen < 15000 }
+    gateReady() {
+        if (!this.moCongBangMat) return this.gateLink.online === true   // thẻ + mặt: theo LWT của cổng
+        return this.gate.version >= 5 && this.clock()-this.gate.seen < 15000
+    }
     event(code,text,extra={}) { this.latest = {id:randomUUID(),code,text,at:localTime(new Date(this.clock())),...extra}; return this.latest }
     async exams(includePast=false) {
         const rows = await this.all('SELECT c.*,p.ma_cong FROM ca_thi c JOIN phong_thi p ON p.ma_phong=c.ma_phong ORDER BY c.ngay,c.gio_bat_dau,c.ma_ca')
@@ -97,6 +108,7 @@ class DiemDanhCamera {
         return {exams:await this.exams(true), roster:id?await this.roster(id):[], latest:this.latest, mo_cong_bang_mat:this.moCongBangMat,
             session:this.session?{id:this.session.id,ma_ca:this.session.ma_ca,owner:this.session.owner}:null,
             camera_ready:this.cameraReady(), gate_ready:this.gateReady(),
+            gate_state:this.gateState.trang_thai?{trang_thai:this.gateState.trang_thai,cong_mo:!!this.gateState.cong_mo}:null,
             models:this.camera.models || [], mqtt_ready:!!this.client.connected,
             camera_note:this.camera.busy?'Camera đang đăng ký/xác minh khuôn mặt.':''}
     }

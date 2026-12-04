@@ -4,9 +4,11 @@ Từ 21/11/2026, cổng **chỉ mở khi thẻ RFID hợp lệ VÀ khuôn mặt 
 
 - Sinh viên chưa đăng ký khuôn mặt bị từ chối.
 - Trang Giám sát cổng không còn tự mở cổng bằng khuôn mặt.
-- Mất Node-RED thì ESP32 (firmware v6) cũng không mở.
+- Mất Node-RED thì ESP32 cũng không mở (từ firmware v6; bản hiện tại là v7).
 
 Riêng nút **Mở cổng từ xa** là giám thị mở tay, không tính là điểm danh.
+
+Từ 04/12/2026 (firmware v7), cổng có thêm IC **74HC595** điều khiển 7 đèn báo trạng thái và một **module relay** đóng, nhả khoá từ (trên Wokwi là LED tím "KHOA TU"). Xem mục 2b và 6b.
 
 Tài liệu này dùng để chạy hệ thống, thêm sinh viên mới, quay video demo và điền **kết quả thật** vào bảng kiểm thử. Chưa chạy thì để trống, không ghi trước.
 
@@ -21,7 +23,8 @@ Tài liệu này dùng để chạy hệ thống, thêm sinh viên mới, quay v
    - Chờ dòng `Da mo webcam 0` và dòng `MQTT ket noi ... Success`.
 3. **ESP32 trên Wokwi** (VS Code):
    - Mở thư mục `Wokwi_N21_VSCode`, bấm **Build** của PlatformIO, rồi `F1` → **Wokwi: Start Simulator**.
-   - Serial phải hiện `He thong san sang (firmware v6 - the + khuon mat)`.
+   - Hoặc dùng Wokwi web: dán `phien_ban/v7_74hc595_relay.ino` vào `sketch.ino`, dán `diagram.json`, thêm 5 thư viện MFRC522, LiquidCrystal I2C, ESP32Servo, PubSubClient, ArduinoJson.
+   - Serial phải hiện `He thong san sang (firmware v7 - the + khuon mat, 74HC595 + relay)`, rồi `Wi-Fi OK`, `MQTT OK`. Ba đèn WIFI, MQTT, CHO sáng.
 4. **Dashboard**:
    - Mở http://127.0.0.1:1880/dashboard và đăng nhập. Tài khoản và mật khẩu nằm ở mục `dashboard` trong `NodeRED_N21/bi_mat.json`.
    - Trang **Thiết bị & RFID** phải báo gate01 và cam01 đều online.
@@ -40,8 +43,31 @@ Quẹt thẻ: bấm vào RC522, chọn thẻ (hoặc gõ phím tắt), rồi b�
 | Green (`g`) | `11:22:33:44` | N21_02 – Bùi Phụ Nhiên |
 | Yellow (`y`) | `55:66:77:88` | N21_03 – Nguyễn Nhật Trường |
 | Red (`r`) | `AA:BB:CC:DD` | Không có trong CSDL, dùng để demo thẻ lạ |
-| NFC Tag (`n`) | `04:11:22:33:44:55:66` | **Còn trống**, dùng cho sinh viên mới |
+| NFC Tag (`n`) | `04:11:22:33:44:55:66` (Wokwi chỉ đọc được `04:11:22:33`) | **Còn trống**, dùng cho sinh viên mới |
 | Key Fob (`k`) | `C0:FF:EE:99` | **Còn trống**, dùng cho sinh viên mới |
+
+## 2b. Đèn 74HC595 và relay (firmware v7)
+
+7 đèn ở góc trên bên phải mạch nối Q0–Q6 của 74HC595, mỗi đèn qua điện trở 220 Ω. Q7 nối chân IN của module relay.
+
+| Đèn | Sáng khi |
+|---|---|
+| WIFI (Q0, xanh dương) | Đã kết nối Wi-Fi |
+| MQTT (Q1, xanh dương) | Đã kết nối broker MQTT |
+| CHO (Q2, xanh lá) | Cổng đang chờ quẹt thẻ |
+| DUYET (Q3, vàng) | Đã gửi mã thẻ, đang chờ Node-RED (và camera) |
+| MO (Q4, xanh lá) | Cổng đang mở |
+| LOI (Q5, đỏ) | Cổng đang báo lỗi |
+| DU PHONG (Q6, cam) | Lần quẹt gần nhất không có Node-RED trả lời |
+| KHOA TU (LED tím qua relay) | Cổng mở: relay đóng, khoá từ nhả |
+
+Trạng thái và mặt nạ đèn cũng được gửi lên topic `n21/gate01/state` (giữ lại). Ví dụ `{"trang_thai":"CHO","cong_mo":false,"den":7}`; `den` = 7 là WIFI + MQTT + CHO, `den` = 147 là WIFI + MQTT + MO + relay. Trang **Giám sát cổng** hiện dòng "Cổng đang chờ quẹt thẻ / Đang kiểm tra thẻ + khuôn mặt / Cổng đang mở / Cổng đang báo lỗi".
+
+Lệnh thử bằng HiveMQ Web Client (`broker.hivemq.com`, cổng 8884, bật SSL), publish lên `n21/gate01/cmd`:
+
+- `{"act":"open"}`: mở từ xa (chỉ khi cổng đang chờ). Đèn MO và LED khoá từ sáng 10 giây.
+- `{"act":"den","mask":85}`: thử đèn. Q0, Q2, Q4, Q6 sáng trong 5 giây rồi trả về đèn trạng thái.
+- `{"act":"den","mask":300}` hoặc chuỗi không phải JSON: bị bỏ qua, Serial in lý do.
 
 ## 3. Thêm sinh viên mới vào thẻ RFID
 
@@ -78,10 +104,10 @@ Kịch bản viết cho trường hợp chỉ có Nam đứng trước webcam. N
 |---|---|---|---|
 | Mở đầu | – | Giới thiệu kiến trúc 4 tầng, mạch Wokwi, các trang Dashboard | – |
 | 1 | T01 | Wokwi đang chạy, mở trang **Thiết bị & RFID** | gate01 và cam01 đều online |
-| 2 | T02 | Quẹt thẻ **Red** | `THE_LA`: LCD `THE KHONG HOP LE`, đèn đỏ, bíp 3 lần; có cảnh báo |
+| 2 | T02 | Quẹt thẻ **Red** | `THE_LA`: LCD `THE KHONG HOP LE`, đèn đỏ, bíp 3 lần; đèn DUYET rồi LOI; có cảnh báo |
 | 3 | T03 | Quẹt thẻ **Yellow** | `SAI_CA`: LCD `SAI CA THI! / Hom nay ko co ca`; có cảnh báo |
 | 4 | T04 | Nam nhìn camera, quẹt thẻ **Green** (thẻ của Nhiên) | LCD `NHIN VAO CAMERA`, rồi `SAI_NGUOI` (LCD `SAI NGUOI!`); cảnh báo nghi thi hộ kèm ảnh |
-| 5 | T05 | Nam nhìn camera, quẹt thẻ **Blue**; khi cổng mở, bấm **Simulate motion** ở PIR | Mặt khớp → LCD `MOI VAO / DANG HOAI NAM`, servo mở; PIR thấy người → cổng đóng sau khoảng 1 giây |
+| 5 | T05 | Nam nhìn camera, quẹt thẻ **Blue**; khi cổng mở, bấm **Simulate motion** ở PIR | Mặt khớp → LCD `MOI VAO / DANG HOAI NAM`, servo mở, đèn MO và LED khoá từ sáng; PIR thấy người → cổng đóng sau khoảng 1 giây |
 | 6 | T06 | Quẹt thẻ **Blue** lần nữa | `DA_DIEM_DANH`, bíp 1 lần, cổng không mở |
 | 7 | T07 | Quẹt thẻ của sinh viên chưa đăng ký khuôn mặt (ví dụ Key Fob đã gán thẻ nhưng chưa chụp mặt) | `CHUA_DANG_KY_MAT`: LCD `CHUA CO MAU MAT`, không mở |
 | 8 | T08 | Tắt camera (`Ctrl + C` ở Terminal 2), quẹt thẻ **Green** | cam01 offline kèm cảnh báo; sau 10 giây `CAMERA_LOI`, không mở. Sau bước này bật lại camera |
@@ -89,7 +115,7 @@ Kịch bản viết cho trường hợp chỉ có Nam đứng trước webcam. N
 | 10 | T10 | Bấm **Mở cổng từ xa** | LCD `MOI VAO / MO TU XA`, cổng tự đóng sau 10 giây (giám thị mở tay, không tính điểm danh) |
 | 11 | T11 | **Pause Simulation** khoảng 30 giây rồi **Resume** | gate01 offline kèm cảnh báo, rồi online lại |
 | 12 | T12 | Mở **Điểm danh theo ca**, chọn ca Demo | N21_01 "Đã vào" kèm giờ vào; N21_02 "Chưa vào" |
-| 13 | T14 | Tắt Node-RED (`Ctrl + C` ở Terminal 1), quẹt thẻ **Blue** | Sau 5 giây LCD `MAT KET NOI / Goi giam thi`, không mở. Bật lại Node-RED |
+| 13 | T14 | Tắt Node-RED (`Ctrl + C` ở Terminal 1), quẹt thẻ **Blue** | Sau 5 giây LCD `MAT KET NOI / Goi giam thi`, không mở, đèn DU PHONG sáng. Bật lại Node-RED |
 | Kết | – | Tóm tắt: cổng chỉ mở khi đủ thẻ + khuôn mặt; luồng lên (thiết bị → Dashboard) và luồng xuống (Dashboard → servo) | – |
 
 Nếu đã bật Telegram, quay thêm màn hình điện thoại lúc nhận cảnh báo. Lúc ca bắt đầu và sau khi ca kết thúc, Telegram cũng gửi tin báo sĩ số.
@@ -119,6 +145,27 @@ Minh chứng: lưu ảnh vào `Nop_cuoi_N21/minh_chung/`, đặt tên theo mã (
 | T15 | Báo cáo ca qua Telegram (tuỳ chọn) | Tầng 4 | Tin báo sĩ số lúc bắt đầu và kết thúc ca | Chưa chạy: chưa tạo bot | Chưa kiểm được | – |
 
 Lưu ý: trên Wokwi, thẻ ảo **NFC Tag** chỉ đọc được 4 byte đầu (`04:11:22:33`). Muốn dùng thẻ này cho sinh viên mới thì điền mã `04:11:22:33`; Key Fob `C0:FF:EE:99` dùng bình thường.
+
+## 6b. Kiểm tra firmware v7 (đã điền)
+
+Firmware v7 không đổi luồng thẻ + khuôn mặt, nên T01–T14 ở trên (chạy trên v6) vẫn đúng. Ngày 04/12/2026 nhóm chạy riêng phần mới trên Wokwi web, hai lượt:
+
+- Lượt 1 (00:22–00:36): có Node-RED thật, camera không chạy, 7 đèn chưa có điện trở.
+- Lượt 2 (00:57–01:02): mạch đã thêm điện trở. Node-RED tắt; công cụ thử `cong_cu_thu/may_thu.py tra_loi` đóng vai Node-RED.
+
+Minh chứng ở `minh_chung/04-12_Firmware_v7_74HC595_relay/` (10 ảnh, log Serial và MQTT), video `N21_Demo_v7_74HC595_relay.mp4`.
+
+| Mã | Nội dung | Kết quả mong đợi | Kết quả thực tế | Đạt? | Minh chứng |
+|---|---|---|---|---|---|
+| V1 | Khởi động | Wi-Fi, MQTT OK; đèn WIFI, MQTT, CHO | `den` = 7; `status` online | Đạt | ảnh 1, 8 |
+| V2 | Mở từ xa `{"act":"open"}` | Mở 10 s; đèn MO và relay bật | `den` = 147, LED khoá từ sáng; 10 s sau về `den` = 7 | Đạt | ảnh 2 |
+| V3 | Thử đèn `{"act":"den","mask":85}` | Q0, Q2, Q4, Q6 sáng 5 s | Đúng, rồi về `den` = 7 | Đạt | ảnh 3 |
+| V4 | Lệnh sai: mask 300, chuỗi không phải JSON, `{"act":"abc"}` | Bỏ qua, in lý do | Cả ba bị bỏ qua, cổng không đổi | Đạt | `serial_log_v7.txt` |
+| V5 | Thẻ Red, thẻ Yellow (Node-RED thật) | `THE_LA`, `SAI_CA`; đèn DUYET rồi LOI | Đúng; CSDL ghi `THE_LA`, `SAI_CA` | Đạt | ảnh 6 |
+| V6 | Tắt Node-RED, quẹt Blue | Dự phòng, không mở, đèn DU PHONG | Gửi `CHUA_XAC_MINH_MAT`; `den` 99 → 71 | Đạt | ảnh 7 |
+| V7 | Quẹt Blue, công cụ thử trả `wait` rồi `open` có `ma_yc` | Mở, relay bật; PIR đóng sau 1 s | Đúng; `den` = 147 | Đạt | ảnh 9 |
+| V8 | Quẹt Green, công cụ thử trả `deny` với `bip` = 99 | Chặn còn 10 tiếng | `BAO_LOI` kéo dài 6,7 s (≈ 10 tiếng + 1,5 s) | Đạt | ảnh 10 |
+| V9 | Dashboard Giám sát cổng | Hiện trạng thái cổng | "Cổng sẵn sàng · Cổng đang chờ quẹt thẻ"; dừng mô phỏng → "Cổng chưa kết nối" | Đạt | ảnh 5 |
 
 ## 7. Đo số liệu cho báo cáo
 
@@ -158,4 +205,5 @@ Không gửi token cho ai và không nộp `bi_mat.json`.
 - Chạy thử một lần trước, rồi tạo ca mới để quay lại từ đầu với dữ liệu sạch.
 - Quay toàn màn hình 1080p bằng Snipping Tool (`Win + Shift + R`) hoặc OBS. Thuyết minh hoặc chèn chữ ngắn cho từng bước theo mã test.
 - Đặt tên video `N21_Demo_CongThi_RFID_CameraAI.mp4`. Không để lộ mật khẩu hay token trên màn hình.
+- Video ngắn cho phần cứng v7 (74HC595, relay) là `N21_Demo_v7_74HC595_relay.mp4`.
 - Dữ liệu đã dọn ngày 20/11/2026: chỉ N21_01, N21_02, N21_03 còn mẫu khuôn mặt (xem `sao_luu/don_du_lieu_20261120/KHOI_PHUC.md`).

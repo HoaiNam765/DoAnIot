@@ -1,0 +1,30 @@
+﻿00:20:54.098 n21/gate01/status [retained] offline
+00:22:40.813 n21/gate01/status online
+00:22:41.053 n21/gate01/state {"trang_thai":"CHO","cong_mo":false,"den":7}
+00:23:13.862 n21/gate01/cmd {"act": "open"}
+00:23:14.455 n21/gate01/state {"trang_thai":"MO_CONG","cong_mo":true,"den":147}
+00:23:24.732 n21/gate01/state {"trang_thai":"CHO","cong_mo":false,"den":7}
+00:23:55.727 n21/gate01/cmd {"act": "den", "mask": 85}
+00:23:56.380 n21/gate01/state {"trang_thai":"CHO","cong_mo":false,"den":85}
+00:24:01.140 n21/gate01/state {"trang_thai":"CHO","cong_mo":false,"den":7}
+00:24:15.381 n21/gate01/cmd {"act": "den", "mask": 300}
+00:24:27.786 n21/gate01/cmd day khong phai JSON
+00:24:40.186 n21/gate01/cmd {"act": "abc"}
+00:27:11.604 n21/gate01/status offline
+00:33:20.233 n21/gate01/status online
+00:33:20.480 n21/gate01/state {"trang_thai":"CHO","cong_mo":false,"den":7}
+00:35:59.764 n21/gate01/rfid {"uid":"AA:BB:CC:DD","ma_yc":39759}
+00:35:59.933 n21/gate01/cmd {"act":"deny","d1":"THE KHONG HOP LE","d2":"Lien he giam thi","bip":3,"ma_yc":39759}
+00:36:00.106 n21/gate01/state {"trang_thai":"CHO_DUYET","cong_mo":false,"den":11}
+00:36:00.662 n21/gate01/state {"trang_thai":"BAO_LOI","cong_mo":false,"den":35}
+00:36:04.374 n21/gate01/state {"trang_thai":"CHO","cong_mo":false,"den":7}
+00:36:09.318 n21/gate01/rfid {"uid":"55:66:77:88","ma_yc":39760}
+00:36:09.489 n21/gate01/cmd {"act":"deny","d1":"SAI CA THI!","d2":"Ca 2 luc 03:25","bip":3,"ma_yc":39760}
+00:36:09.807 n21/gate01/state {"trang_thai":"CHO_DUYET","cong_mo":false,"den":11}
+00:36:10.281 n21/gate01/state {"trang_thai":"BAO_LOI","cong_mo":false,"den":35}
+00:36:13.744 n21/gate01/state {"trang_thai":"CHO","cong_mo":false,"den":7}
+00:36:34.025 n21/gate01/rfid {"uid":"01:02:03:04","ma_yc":39761}
+00:36:34.319 n21/gate01/state {"trang_thai":"CHO_DUYET","cong_mo":false,"den":11}
+00:36:39.756 n21/gate01/rfid {"uid":"01:02:03:04","ket_qua":"CHUA_XAC_MINH_MAT","che_do":"DU_PHONG"}
+00:36:40.013 n21/gate01/state {"trang_thai":"BAO_LOI","cong_mo":false,"den":99}
+00:36:43.486 n21/gate01/state {"trang_thai":"CHO","cong_mo":false,"den":71}

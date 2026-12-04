@@ -1,7 +1,7 @@
 <template>
   <section class="n21-camera">
     <div class="n21-heading"><div><h2>{{chiTheMat?'Theo dõi sinh viên vào phòng theo ca':'Đón sinh viên theo ca thi'}}</h2><p>{{chiTheMat?'Sinh viên quẹt thẻ ở cổng, camera xác minh khuôn mặt; cổng chỉ mở khi cả hai hợp lệ.':'Chọn ca, mở camera và nhận diện từng sinh viên để vào phòng.'}}</p></div><a href="/dashboard/diem-danh">Tra cứu điểm danh →</a></div>
-    <div class="n21-health"><span :class="state.gate_ready?'ok':'warn'">● {{state.gate_ready?'Cổng sẵn sàng':'Cổng chưa sẵn sàng · cần firmware v5'}}</span><span :class="state.camera_ready?'ok':'warn'">● {{state.camera_ready?'Camera sẵn sàng':'Camera chưa sẵn sàng · chạy lại Camera AI'}}</span></div>
+    <div class="n21-health"><span :class="state.gate_ready?'ok':'warn'">● {{state.gate_ready?'Cổng sẵn sàng':(chiTheMat?'Cổng chưa kết nối (gate01 offline)':'Cổng chưa sẵn sàng · cần firmware v5')}}</span><span v-if="chiTheMat&&state.gate_ready&&state.gate_state" :class="state.gate_state.trang_thai==='BAO_LOI'?'warn':'ok'">● {{tenCong(state.gate_state.trang_thai)}}</span><span :class="state.camera_ready?'ok':'warn'">● {{state.camera_ready?'Camera sẵn sàng':'Camera chưa sẵn sàng · chạy lại Camera AI'}}</span></div>
     <div v-if="error" class="n21-alert error" role="alert">{{error}}</div>
     <div class="n21-top">
       <aside class="n21-panel"><h3>1. Chọn ca thi</h3><input v-model="search" placeholder="Tìm môn thi, phòng hoặc mã ca" aria-label="Tìm ca thi" :disabled="!!state.session">
@@ -31,6 +31,7 @@ export default {
   watch:{filteredExams(list){if(this.selected&&!this.state.session&&!list.some(c=>c.ma_ca===Number(this.selected))){this.selected='';this.state.roster=[]}}},
   methods:{
     today(){const d=new Date(),p=n=>String(n).padStart(2,'0');this.dateFrom=this.dateTo=`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`},
+    tenCong(t){return({CHO:'Cổng đang chờ quẹt thẻ',CHO_DUYET:'Đang kiểm tra thẻ + khuôn mặt',MO_CONG:'Cổng đang mở',BAO_LOI:'Cổng đang báo lỗi'})[t]||t},
     date(s){return s.split('-').reverse().join('/')},status(s){return s.gio_vao?'Đã vào':s.xu_ly==='CAN_KIEM_TRA'?'Cần kiểm tra cổng':s.xu_ly==='DANG_MO'?'Đang mở cổng':'Chưa vào'},
     async api(action,body){const r=await fetch('/n21/api/'+action,{method:body?'POST':'GET',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined,cache:'no-store'});const j=await r.json();if(!r.ok)throw new Error(j.error||'Không kết nối được hệ thống.');return j},
     async refresh(){if(this.loading)return;this.loading=true;try{this.state=await this.api('overview'+(this.selected?'?ma_ca='+encodeURIComponent(this.selected):''));if(this.state.session && Number(this.selected)!==this.state.session.ma_ca){this.selected=this.state.session.ma_ca;this.state=await this.api('overview?ma_ca='+this.selected)}if(this.state.session?.owner===this.owner && Date.now()-this.lastBeat>7000){await this.api('heartbeat',{owner:this.owner});this.lastBeat=Date.now()}if(!this.state.session)this.preview=''}catch(e){this.error=e.message}finally{this.loading=false}},

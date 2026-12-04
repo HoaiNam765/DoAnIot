@@ -1,18 +1,18 @@
 /*
- * N21 - Cong thi RFID + Camera AI  (Firmware v6: bat buoc the + khuon mat)
- * Tuan 5-6: ESP32 chi doc the va thuc thi lenh. Node-RED tra SQLite, ap luat (dung ca, den muon,
- *           dung phong, xac minh khuon mat) roi gui lenh mo / tu choi xuong cong.
- * v6 (21/11/2026): cong chi mo khi the hop le VA khuon mat khop chu the (Node-RED quyet dinh).
- *  - Quet the  -> gui {"uid":"01:02:03:04","ma_yc":N} len n21/gate01/rfid, cho lenh (trang thai CHO_DUYET)
- *  - Lenh      -> n21/gate01/cmd: {"act":"open|deny|wait","ma_yc":N,"d1":"...","d2":"...","bip":3,"them_ms":12000}
- *  - Mat mang / Node-RED khong tra loi sau 5 s -> che do du phong: KHONG mo cong (khong xac minh duoc mat),
- *    chi bao ly do tren LCD; the la / sai ca / da diem danh van bao nhu cu
- * 25/11/2026: chinh theo cau truc mau "ESP32 + 74HC595 + MQTT" cua mon:
- *  - Cau hinh tach ra include/config.h
- *  - Dang ky topic lenh voi QoS 1
- *  - Doc lenh JSON bang ArduinoJson; JSON sai / lenh la thi bao loi va bo qua; gioi han bip, them_ms
- *  - Bao trang thai len n21/gate01/state moi khi doi: {"trang_thai":"MO_CONG","cong_mo":true}
- * Linh kien: ESP32, RFID RC522, LCD 1602 I2C, Servo, LED xanh/do, coi, PIR (thay cam bien IR)
+ * N21 - Cong thi RFID + Camera AI  (Firmware v7)
+ * ESP32 doc the va thuc thi lenh; Node-RED tra SQLite, ap luat (dung ca, den muon, dung phong,
+ * xac minh khuon mat) roi gui lenh mo / tu choi xuong cong. Cong chi mo khi the hop le VA mat khop chu the.
+ *  - Quet the -> gui {"uid":"01:02:03:04","ma_yc":N} len n21/gate01/rfid, cho lenh (trang thai CHO_DUYET)
+ *  - Lenh     -> n21/gate01/cmd: {"act":"open|deny|wait","ma_yc":N,"d1":"...","d2":"...","bip":3,"them_ms":12000}
+ *               giam thi: {"act":"open"} (mo tu xa), {"act":"den","mask":0-127} (thu den 74HC595 trong 5 s)
+ *  - Mat mang / Node-RED khong tra loi sau 5 s -> du phong: KHONG mo cong, chi bao ly do tren LCD
+ * v7 (04/12/2026): them 74HC595 (7 den trang thai) + module relay khoa tu; tach ketNoiWiFi()/ketNoiMQTT();
+ *                  chia khiNhanTin() theo loai lenh; bo lenh nhan dien 1:N cu (face_*, topic ack).
+ * Ban do ham theo slide "ESP32 + 74HC595 + MQTT":
+ *   (1) config.h   (2) ghiShift(), capNhatNgoRa(), hienThi(), vao*()   (3) ketNoiWiFi(), coWiFi()
+ *   (4) ketNoiMQTT(), giuKetNoi()   (5) setup()   (6) loop()   (7) khiNhanTin()
+ * Lich su tung phien ban: FIRMWARE.md
+ * Linh kien: ESP32, RC522, LCD 1602 I2C, servo, LED xanh/do, coi, PIR, 74HC595 + 7 LED, module relay
  */
 #include <Arduino.h>   // PlatformIO cần dòng này; dán lên Wokwi web vẫn chạy bình thường
 #include <WiFi.h>
@@ -23,7 +23,7 @@
 #include <Wire.h>
 #include <LiquidCrystal_I2C.h>
 #include <ESP32Servo.h>
-#include "config.h"    // Wi-Fi, broker, topic, chân GPIO, thông số thời gian (include/config.h)
+#include "config.h"    // (1) Wi-Fi, broker, topic, chân GPIO, thông số thời gian (include/config.h)
 
 MFRC522 rfid(RFID_SS, RFID_RST);
 LiquidCrystal_I2C lcd(LCD_DIA_CHI, 16, 2);   // địa chỉ I2C 0x27, màn 16 cột x 2 dòng
@@ -68,10 +68,13 @@ bool coiDangKeu = false;
 // Biến dùng cho kết nối mạng
 unsigned long lanThuMqtt = 0;  // lần thử kết nối MQTT gần nhất
 bool daBaoWifi = false;        // đã in "Wi-Fi OK" chưa
-String phienCamera = "";
-unsigned long hanPhienCamera = 0;
-String lenhCameraDaMo[8];       // QoS 1 có thể gửi lặp: chỉ mở mỗi mã lệnh một lần
-byte viTriLenhCamera = 0;
+
+// Biến dùng cho 74HC595 (đèn trạng thái + relay)
+uint8_t matNaDaGhi = 0;        // mặt nạ Q0–Q7 đang ghi ra 74HC595
+bool canBaoTrangThai = false;  // vừa kết nối MQTT -> báo trạng thái ngay
+bool duPhong = false;          // lần quẹt gần nhất không có Node-RED trả lời
+uint8_t denThu = 0;            // mặt nạ thử từ lệnh "den"
+unsigned long hanDenThu = 0;   // hết thời điểm này thì trả về đèn trạng thái
 
 const char* tenTrangThai(TrangThai t) {
   switch (t) {
@@ -82,16 +85,59 @@ const char* tenTrangThai(TrangThai t) {
   }
 }
 
-// Bài tập 4 của slide: báo trạng thái hiện tại lên topic state mỗi khi đổi.
-// Không retained để khỏi báo sai khi ESP32 đã mất kết nối (lúc đó topic status có LWT "offline").
+// ---------- (2) Ngõ ra qua 74HC595: 7 đèn trạng thái + relay khoá từ ----------
+void ghiShift(uint8_t matNa) {
+  digitalWrite(SR_STCP, LOW);                   // hạ chốt trước khi đẩy bit
+  shiftOut(SR_DS, SR_SHCP, MSBFIRST, matNa);    // đẩy 8 bit, Q7 trước, Q0 sau cùng
+  digitalWrite(SR_STCP, HIGH);                  // chốt: Q0–Q7 đổi cùng lúc
+}
+
+// Mặt nạ đèn theo trạng thái hiện tại (bit n = ngõ ra Qn)
+uint8_t matNaTrangThai() {
+  uint8_t m = 0;
+  if (WiFi.status() == WL_CONNECTED) m |= bit(Q_WIFI);
+  if (mqtt.connected())              m |= bit(Q_MQTT);
+  switch (trangThai) {
+    case CHO:       m |= bit(Q_CHO);       break;
+    case CHO_DUYET: m |= bit(Q_CHO_DUYET); break;
+    case MO_CONG:   m |= bit(Q_MO_CONG);   break;
+    default:        m |= bit(Q_BAO_LOI);   break;
+  }
+  if (duPhong) m |= bit(Q_DU_PHONG);
+  return m;
+}
+
+// Mặt nạ ghi ra 74HC595: đèn trạng thái (hoặc mặt nạ thử) + bit relay luôn theo trạng thái cổng
+uint8_t matNaRa() {
+  uint8_t m = ((long)(millis() - hanDenThu) < 0) ? (uint8_t)(denThu & 0x7F) : matNaTrangThai();
+  if (trangThai == MO_CONG) m |= bit(Q_RELAY);   // relay nhả khoá từ khi cổng mở
+  return m;
+}
+
+// Bài tập 4 của slide: báo trạng thái hiện tại lên topic state mỗi khi đổi (kèm mặt nạ đèn).
+// Giữ lại (retained) để Dashboard vừa mở biết ngay trạng thái; khi ESP32 mất kết nối thì topic status
+// có LWT "offline" và Dashboard không hiện trạng thái cũ.
 void guiTrangThai() {
   if (!mqtt.connected()) return;
   JsonDocument doc;
   doc["trang_thai"] = tenTrangThai(trangThai);
   doc["cong_mo"] = (trangThai == MO_CONG);
-  char buf[96];
+  doc["den"] = matNaDaGhi;                       // Q0–Q7 của 74HC595, bit 7 = relay khoá từ
+  char buf[128];
   size_t n = serializeJson(doc, buf, sizeof(buf));
-  mqtt.publish(TOPIC_STATE, (const uint8_t*)buf, n, false);
+  mqtt.publish(TOPIC_STATE, (const uint8_t*)buf, n, true);
+}
+
+// Gọi mỗi vòng loop và khi đổi trạng thái: chỉ ghi 74HC595 và báo state khi mặt nạ đổi
+void capNhatNgoRa() {
+  uint8_t m = matNaRa();
+  if (m == matNaDaGhi && !canBaoTrangThai) return;
+  if (m != matNaDaGhi) {
+    matNaDaGhi = m;
+    ghiShift(m);
+  }
+  canBaoTrangThai = false;
+  guiTrangThai();
 }
 
 void chuyenTrangThai(TrangThai moi) {
@@ -104,10 +150,9 @@ void chuyenTrangThai(TrangThai moi) {
   }
   trangThai = moi;
   mocBatDau = millis();
-  if (doi) guiTrangThai();
+  if (doi) capNhatNgoRa();       // đèn, relay và topic state đổi cùng lúc với servo/LCD
 }
 
-// ---------- Hàm tiện ích ----------
 void hienThi(String dong1, String dong2) {
   lcd.clear();
   lcd.setCursor(0, 0);
@@ -116,6 +161,7 @@ void hienThi(String dong1, String dong2) {
   lcd.print(dong2.substring(0, 16));
 }
 
+// ---------- Hàm tiện ích ----------
 // Đọc mã thẻ thành chuỗi dạng "01:02:03:04"
 String docUID() {
   String s = "";
@@ -148,21 +194,11 @@ long laySo(JsonVariantConst v, long macDinh) {
   return macDinh;
 }
 
-// ---------- Khai báo trước (dùng trong khiNhanTin) ----------
+// ---------- Khai báo trước (dùng trong phần nhận lệnh) ----------
 void vaoMoCong(String dong1, String dong2);
 void vaoBaoLoi(String dong1, String dong2, int soTiengBip);
 
-void xacNhanCamera(const String& ma, const char* ketQua) {
-  JsonDocument doc;                 // dựng JSON bằng ArduinoJson: mã lệnh có ký tự lạ vẫn ra JSON hợp lệ
-  doc["act"] = "face_open";
-  doc["ma_lenh"] = ma;
-  doc["result"] = ketQua;
-  char buf[192];
-  size_t n = serializeJson(doc, buf, sizeof(buf));
-  mqtt.publish(TOPIC_ACK, (const uint8_t*)buf, n, false);
-}
-
-// ---------- MQTT ----------
+// ---------- Gửi sự kiện quẹt thẻ ----------
 void guiMaThe(String uid) {
   String payload = String("{\"uid\":\"") + uid + "\",\"ma_yc\":" + maYeuCau + "}";
   mqtt.publish(TOPIC_RFID, payload.c_str());
@@ -180,7 +216,58 @@ void guiKetQuaDuPhong(String uid, const char* ketQua) {
   Serial.println("[MQTT gui] " + payload);
 }
 
-// Downlink: được gọi mỗi khi có tin nhắn tới topic đã đăng ký
+// ---------- (7) Nhận lệnh MQTT: đọc JSON rồi chia theo loại lệnh ----------
+// Lệnh trả lời cho lần quẹt thẻ (có ma_yc): chỉ nhận khi cổng đang chờ duyệt và đúng mã yêu cầu
+void xuLyLenhQuetThe(JsonDocument& doc, const String& act, long ma) {
+  if (trangThai != CHO_DUYET || (unsigned long)ma != maYeuCau) {
+    Serial.println("   -> Lenh cu / khong khop ma_yc, bo qua");
+    return;
+  }
+  duPhong = false;                               // Node-RED đã trả lời
+  String d1 = doc["d1"] | "";
+  String d2 = doc["d2"] | "";
+  if (act == "open") {
+    Serial.println("   -> NODE-RED CHO VAO");
+    vaoMoCong(d1.length() ? d1 : "MOI VAO", d2);
+  } else if (act == "deny") {
+    Serial.println("   -> NODE-RED TU CHOI");
+    vaoBaoLoi(d1, d2, (int)constrain(laySo(doc["bip"], 3), 0L, BIP_TOI_DA));
+  } else if (act == "wait") {
+    hanCho = millis() + (unsigned long)constrain(laySo(doc["them_ms"], 10000), 0L, THEM_MS_TOI_DA);
+    hienThi(d1, d2);
+    Serial.println("   -> Node-RED dang xac minh khuon mat, cho them");
+  } else {
+    Serial.println("   -> Lenh khong ho tro, bo qua: " + act);
+  }
+}
+
+// Lệnh của giám thị / ứng dụng (không có ma_yc): mở cổng từ xa, thử đèn 74HC595
+void xuLyLenhGiamThi(JsonDocument& doc, const String& act) {
+  if (act == "open") {
+    if (trangThai == CHO) {
+      String d1 = doc["d1"] | "";
+      String d2 = doc["d2"] | "";
+      Serial.println("   -> LENH MO CONG TU XA");
+      vaoMoCong(d1.length() ? d1 : "MOI VAO", d2.length() ? d2 : "MO TU XA");
+    } else {
+      Serial.println("   -> Cong dang ban, bo qua lenh");
+    }
+  } else if (act == "den") {
+    long m = laySo(doc["mask"], -1);             // giống lệnh "set" mask của slide, 7 bit đèn (relay không đổi)
+    if (m < 0 || m > 127) {
+      Serial.println("   -> mask phai tu 0 den 127, bo qua");
+      return;
+    }
+    denThu = (uint8_t)m;
+    hanDenThu = millis() + DEN_THU_MS;
+    Serial.print("   -> THU DEN 74HC595, mask = ");
+    Serial.println(m);
+  } else {
+    Serial.println("   -> Lenh khong ho tro, bo qua: " + act);
+  }
+}
+
+// Được gọi mỗi khi có tin nhắn tới topic đã đăng ký
 void khiNhanTin(char* topic, byte* noiDung, unsigned int doDai) {
   Serial.print("[MQTT nhan] ");
   Serial.print(topic);
@@ -200,117 +287,65 @@ void khiNhanTin(char* topic, byte* noiDung, unsigned int doDai) {
   // Lệnh lưu vào String nên phép == so sánh nội dung (không so địa chỉ con trỏ const char*)
   String act = doc["act"] | "";
   long ma = laySo(doc["ma_yc"], -1);
-  String d1 = doc["d1"] | "";
-  String d2 = doc["d2"] | "";
-  String phien = doc["session"] | "";
-
-  // Chế độ camera: nhận lệnh trực tiếp, không cần quẹt RFID trước.
-  if (act == "face_ping") {
-    mqtt.publish(TOPIC_ACK, "{\"act\":\"face_ready\",\"version\":5}");
-    return;
-  }
-  if (act == "face_session") {
-    phienCamera = phien;
-    hanPhienCamera = millis() + constrain(laySo(doc["ttl_ms"], 20000), 1000L, 20000L);
-    return;
-  }
-  if (act == "face_stop") {
-    if (phien == phienCamera) phienCamera = "";
-    return;
-  }
-  if (act == "face_open" || act == "face_deny") {
-    String maLenh = doc["ma_lenh"] | "";
-    if (act == "face_open") {
-      if (!maLenh.length() || maLenh.length() > 64) return;
-      for (byte i = 0; i < 8; i++) {
-        if (lenhCameraDaMo[i] == maLenh) { xacNhanCamera(maLenh, "opened"); return; }
-      }
-    }
-    bool hopLe = phienCamera.length() && phien == phienCamera && (long)(millis() - hanPhienCamera) < 0;
-    if (!hopLe) { if (act == "face_open") xacNhanCamera(maLenh, "expired"); return; }
-    if (act == "face_deny") {
-      if (trangThai == CHO) vaoBaoLoi(d1, d2, 2);
-      else { hienThi(d1, d2); tone(COI, 800, 200); }
-      return;
-    }
-    if (trangThai != CHO) { xacNhanCamera(maLenh, "busy"); return; }
-    lenhCameraDaMo[viTriLenhCamera] = maLenh;
-    viTriLenhCamera = (viTriLenhCamera + 1) % 8;
-    vaoMoCong(d1.length() ? d1 : "MOI VAO", d2);
-    xacNhanCamera(maLenh, "opened");
-    return;
-  }
-
-  // Lệnh trả lời cho lần quẹt thẻ: phải đúng mã yêu cầu và cổng đang chờ duyệt
-  if (ma >= 0) {
-    if (trangThai != CHO_DUYET || (unsigned long)ma != maYeuCau) {
-      Serial.println("   -> Lenh cu / khong khop ma_yc, bo qua");
-      return;
-    }
-    if (act == "open") {
-      Serial.println("   -> NODE-RED CHO VAO");
-      vaoMoCong(d1.length() ? d1 : "MOI VAO", d2);
-    } else if (act == "deny") {
-      Serial.println("   -> NODE-RED TU CHOI");
-      vaoBaoLoi(d1, d2, (int)constrain(laySo(doc["bip"], 3), 0L, BIP_TOI_DA));
-    } else if (act == "wait") {
-      hanCho = millis() + (unsigned long)constrain(laySo(doc["them_ms"], 10000), 0L, THEM_MS_TOI_DA);
-      hienThi(d1, d2);
-      Serial.println("   -> Node-RED dang xac minh khuon mat, cho them");
-    } else {
-      Serial.println("   -> Lenh khong ho tro, bo qua: " + act);
-    }
-    return;
-  }
-
-  // Lệnh mở cổng từ xa (Dashboard / Web Client), không có ma_yc
-  if (act == "open") {
-    if (trangThai == CHO) {
-      Serial.println("   -> LENH MO CONG TU XA");
-      vaoMoCong(d1.length() ? d1 : "MOI VAO", d2.length() ? d2 : "MO TU XA");
-    } else {
-      Serial.println("   -> Cong dang ban, bo qua lenh");
-    }
-  } else {
-    Serial.println("   -> Lenh khong ho tro, bo qua: " + act);
-  }
+  if (ma >= 0) xuLyLenhQuetThe(doc, act, ma);
+  else xuLyLenhGiamThi(doc, act);
 }
 
-// Giữ kết nối Wi-Fi + MQTT, gọi mỗi vòng loop, không bao giờ đứng chờ lâu
-void giuKetNoi() {
-  if (WiFi.status() != WL_CONNECTED) {             // ESP32 tự kết nối lại Wi-Fi
+// ---------- (3) Wi-Fi: bắt đầu kết nối, không đứng chờ (lõi ESP32 tự nối lại khi rớt mạng) ----------
+void ketNoiWiFi() {
+  Serial.print("Dang ket noi Wi-Fi ");
+  Serial.print(WIFI_SSID);
+  Serial.println("...");
+  WiFi.mode(WIFI_STA);                           // chế độ Station (client)
+  WiFi.begin(WIFI_SSID, WIFI_PASS, WIFI_KENH);   // kênh 6: Wokwi kết nối nhanh hơn
+}
+
+// Gọi mỗi vòng loop: true khi đã có Wi-Fi; in IP một lần khi vừa kết nối
+bool coWiFi() {
+  if (WiFi.status() != WL_CONNECTED) {
     daBaoWifi = false;
-    return;
+    return false;
   }
   if (!daBaoWifi) {
     daBaoWifi = true;
     Serial.print("Wi-Fi OK, IP: ");
     Serial.println(WiFi.localIP());
   }
-  if (mqtt.connected()) {
-    mqtt.loop();                                   // nhận tin + giữ kết nối
-    return;
-  }
-  if (lanThuMqtt != 0 && millis() - lanThuMqtt < THU_LAI_MQTT_MS) return;
-  lanThuMqtt = millis();
+  return true;
+}
 
+// ---------- (4) MQTT: kết nối broker, đặt LWT, đăng ký topic lệnh QoS 1 ----------
+bool ketNoiMQTT() {
   String clientId = "n21-gate01-" + String(random(0xffffff), HEX);   // ID riêng, tránh trùng
   Serial.print("Dang ket noi MQTT ");
   Serial.print(MQTT_HOST);
   Serial.println("...");
   // LWT: nếu ESP32 mất kết nối, broker tự đăng "offline" lên TOPIC_STATUS
-  if (mqtt.connect(clientId.c_str(), nullptr, nullptr, TOPIC_STATUS, 1, true, "offline")) {
-    Serial.println("MQTT OK");
-    mqtt.publish(TOPIC_STATUS, "online", true);
-    mqtt.subscribe(TOPIC_CMD, 1);                  // QoS 1: lệnh không bị mất khi mạng chập chờn
-    Serial.print("Da dang ky nhan lenh (QoS 1): ");
-    Serial.println(TOPIC_CMD);
-    guiTrangThai();                                // báo trạng thái hiện tại ngay khi kết nối (lại)
-  } else {
+  if (!mqtt.connect(clientId.c_str(), nullptr, nullptr, TOPIC_STATUS, 1, true, "offline")) {
     Serial.print("MQTT loi, ma = ");
     Serial.print(mqtt.state());
     Serial.println(" -> thu lai sau 5 s");
+    return false;
   }
+  Serial.println("MQTT OK");
+  mqtt.publish(TOPIC_STATUS, "online", true);
+  mqtt.subscribe(TOPIC_CMD, 1);                  // QoS 1: lệnh không bị mất khi mạng chập chờn
+  Serial.print("Da dang ky nhan lenh (QoS 1): ");
+  Serial.println(TOPIC_CMD);
+  canBaoTrangThai = true;                        // báo trạng thái hiện tại ngay khi kết nối (lại)
+  return true;
+}
+
+// Giữ Wi-Fi + MQTT, gọi mỗi vòng loop, không bao giờ đứng chờ lâu
+void giuKetNoi() {
+  if (!coWiFi()) return;
+  if (mqtt.connected()) {
+    mqtt.loop();                                 // nhận tin + giữ kết nối
+    return;
+  }
+  if (lanThuMqtt != 0 && millis() - lanThuMqtt < THU_LAI_MQTT_MS) return;
+  lanThuMqtt = millis();
+  ketNoiMQTT();
 }
 
 // ---------- VÀO trạng thái: chạy 1 lần lúc chuyển sang ----------
@@ -337,7 +372,7 @@ void vaoMoCong(String dong1, String dong2) {
   cong.write(GOC_MO);
   daThayNguoi = false;
   giayDaHien = -1;
-  chuyenTrangThai(MO_CONG);
+  chuyenTrangThai(MO_CONG);      // relay khoá từ nhả cùng lúc (bit Q7)
   hanDong = mocBatDau + MO_TOI_DA_MS;
 }
 
@@ -348,9 +383,10 @@ void vaoBaoLoi(String dong1, String dong2, int soTiengBip) {
   chuyenTrangThai(BAO_LOI);
 }
 
-// Chế độ dự phòng: tự kiểm tra danh sách trong máy. Từ v6 không bao giờ mở cổng ở đây,
+// Chế độ dự phòng: tự kiểm tra danh sách trong máy. Không bao giờ mở cổng ở đây,
 // vì không có Node-RED thì không xác minh được khuôn mặt (bắt buộc thẻ + khuôn mặt).
 void xuLyDuPhong(String uid) {
+  duPhong = true;                                // bật đèn dự phòng (Q6)
   int i = timSinhVien(uid);
   if (i < 0) {
     Serial.println("   -> [DU PHONG] THE LA");
@@ -373,8 +409,6 @@ void xuLyDuPhong(String uid) {
 
 // ---------- XỬ LÝ trong trạng thái: gọi liên tục mỗi vòng loop ----------
 void xuLyCho() {
-  // Tránh RFID và camera đồng thời cho vào; lease tự hết khi Dashboard/mạng mất.
-  if (phienCamera.length() && (long)(millis() - hanPhienCamera) < 0) return;
   if (!rfid.PICC_IsNewCardPresent() || !rfid.PICC_ReadCardSerial()) return;
 
   String uid = docUID();
@@ -453,11 +487,16 @@ void xuLyBaoLoi() {
   }
 }
 
+// ---------- (5) setup: khởi tạo chân, ngoại vi, gắn callback, bắt đầu Wi-Fi ----------
 void setup() {
   Serial.begin(115200);
   pinMode(LED_XANH, OUTPUT);
   pinMode(LED_DO, OUTPUT);
   pinMode(PIR_PIN, INPUT);
+  pinMode(SR_DS, OUTPUT);        // 3 chân tới 74HC595
+  pinMode(SR_SHCP, OUTPUT);
+  pinMode(SR_STCP, OUTPUT);
+  ghiShift(0);                   // tắt hết đèn, relay nhả: khoá từ giữ cổng lúc mới bật
 
   SPI.begin();                   // SCK 18, MISO 19, MOSI 23
   rfid.PCD_Init();
@@ -471,27 +510,25 @@ void setup() {
   randomSeed(esp_random());
   maYeuCau = random(1, 100000);  // mã yêu cầu bắt đầu ngẫu nhiên, tránh trùng lệnh cũ sau khi khởi động lại
 
-  Serial.println("He thong san sang (firmware v6 - the + khuon mat). Quet the roi nhin vao camera.");
-  Serial.print("Dang ket noi Wi-Fi ");
-  Serial.print(WIFI_SSID);
-  Serial.println("...");
-  WiFi.mode(WIFI_STA);
-  WiFi.begin(WIFI_SSID, WIFI_PASS, WIFI_KENH);   // kênh 6: Wokwi kết nối nhanh hơn
+  Serial.println("He thong san sang (firmware v7 - the + khuon mat, 74HC595 + relay). Quet the roi nhin vao camera.");
+  ketNoiWiFi();                          // (3)
   mqtt.setServer(MQTT_HOST, MQTT_PORT);
-  mqtt.setCallback(khiNhanTin);
+  mqtt.setCallback(khiNhanTin);          // (7) có tin tới -> gọi khiNhanTin
   mqtt.setSocketTimeout(3);              // thử kết nối tối đa 3 s rồi bỏ qua
   mqtt.setBufferSize(MQTT_BO_DEM);       // lệnh từ Node-RED có nội dung LCD, cần bộ đệm lớn hơn mặc định
 
   vaoCho();
 }
 
+// ---------- (6) loop: giữ kết nối, chạy máy trạng thái, cập nhật ngõ ra; không có delay dài ----------
 void loop() {
-  giuKetNoi();                   // Wi-Fi + MQTT (không chặn)
+  giuKetNoi();                   // (3)(4) Wi-Fi + MQTT (không chặn), mqtt.loop() gọi (7) khi có tin
   switch (trangThai) {
     case CHO:       xuLyCho();       break;
     case CHO_DUYET: xuLyChoDuyet();  break;
     case MO_CONG:   xuLyMoCong();    break;
     case BAO_LOI:   xuLyBaoLoi();    break;
   }
+  capNhatNgoRa();                // (2) đèn 74HC595 + relay theo trạng thái, kết nối, lệnh thử đèn
   delay(10);                     // nghỉ rất ngắn để mô phỏng Wokwi chạy nhanh hơn
 }

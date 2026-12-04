@@ -1,0 +1,32 @@
+﻿00:57:11.817 n21/gate01/status offline
+00:57:32.698 n21/gate01/status online
+00:57:32.920 n21/gate01/state {"trang_thai":"CHO","cong_mo":false,"den":7}
+00:58:44.502 n21/gate01/rfid {"uid":"01:02:03:04","ma_yc":93621}
+00:58:44.672 n21/gate01/cmd {"act": "wait", "ma_yc": 93621, "d1": "NHIN VAO CAMERA", "d2": "Dang xac minh..", "them_ms": 6000}
+00:58:44.836 n21/gate01/state {"trang_thai":"CHO_DUYET","cong_mo":false,"den":11}
+00:58:46.674 n21/gate01/cmd {"act": "open", "ma_yc": 93621, "d1": "MOI VAO", "d2": "THU FIRMWARE V6"}
+00:58:47.147 n21/gate01/state {"trang_thai":"MO_CONG","cong_mo":true,"den":147}
+00:58:58.205 n21/gate01/state {"trang_thai":"CHO","cong_mo":false,"den":7}
+00:59:13.580 n21/gate01/rfid {"uid":"01:02:03:04","ma_yc":93622}
+00:59:13.843 n21/gate01/state {"trang_thai":"CHO_DUYET","cong_mo":false,"den":11}
+00:59:19.249 n21/gate01/rfid {"uid":"01:02:03:04","ket_qua":"CHUA_XAC_MINH_MAT","che_do":"DU_PHONG"}
+00:59:19.492 n21/gate01/state {"trang_thai":"BAO_LOI","cong_mo":false,"den":99}
+00:59:22.799 n21/gate01/state {"trang_thai":"CHO","cong_mo":false,"den":71}
+00:59:52.756 n21/gate01/rfid {"uid":"01:02:03:04","ma_yc":93623}
+00:59:52.923 n21/gate01/cmd {"act": "wait", "ma_yc": 93623, "d1": "NHIN VAO CAMERA", "d2": "Dang xac minh..", "them_ms": 6000}
+00:59:53.088 n21/gate01/state {"trang_thai":"CHO_DUYET","cong_mo":false,"den":75}
+00:59:53.730 n21/gate01/state {"trang_thai":"CHO_DUYET","cong_mo":false,"den":11}
+00:59:54.927 n21/gate01/cmd {"act": "open", "ma_yc": 93623, "d1": "MOI VAO", "d2": "GIA NODE-RED"}
+00:59:55.369 n21/gate01/state {"trang_thai":"MO_CONG","cong_mo":true,"den":147}
+01:00:06.253 n21/gate01/state {"trang_thai":"CHO","cong_mo":false,"den":7}
+01:01:10.546 n21/gate01/rfid {"uid":"01:02:03:04","ma_yc":93624}
+01:01:10.720 n21/gate01/cmd {"act": "wait", "ma_yc": 93624, "d1": "NHIN VAO CAMERA", "d2": "Dang xac minh..", "them_ms": 6000}
+01:01:10.898 n21/gate01/state {"trang_thai":"CHO_DUYET","cong_mo":false,"den":11}
+01:01:12.716 n21/gate01/cmd {"act": "open", "ma_yc": 93624, "d1": "MOI VAO", "d2": "GIA NODE-RED"}
+01:01:13.180 n21/gate01/state {"trang_thai":"MO_CONG","cong_mo":true,"den":147}
+01:01:20.860 n21/gate01/state {"trang_thai":"CHO","cong_mo":false,"den":7}
+01:01:38.258 n21/gate01/rfid {"uid":"11:22:33:44","ma_yc":93625}
+01:01:38.424 n21/gate01/cmd {"act": "deny", "ma_yc": 93625, "d1": "THU CHAN BIP", "d2": "bip=99 -> 10", "bip": 99}
+01:01:38.588 n21/gate01/state {"trang_thai":"CHO_DUYET","cong_mo":false,"den":11}
+01:01:38.927 n21/gate01/state {"trang_thai":"BAO_LOI","cong_mo":false,"den":35}
+01:01:45.587 n21/gate01/state {"trang_thai":"CHO","cong_mo":false,"den":7}
