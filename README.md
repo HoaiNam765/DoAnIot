@@ -1,6 +1,6 @@
 # Link project nhóm đã nhờ google studio deploy:
       username: giamthi password: 12345678
-     https://n21-cong-thi.onrender.com/dashboard)
+     https://n21-cong-thi.onrender.com/dashboard
 
 # Cổng thi RFID + Camera AI – nhóm N21
 
