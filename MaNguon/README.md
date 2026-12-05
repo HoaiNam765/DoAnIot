@@ -9,7 +9,7 @@ Cổng thi **chỉ mở khi thẻ RFID hợp lệ và khuôn mặt khớp chủ 
 - Máy chủ là Node-RED + SQLite trên laptop.
 - Giám thị dùng Dashboard trên trình duyệt và nhận cảnh báo qua Telegram.
 
-> **Bản nộp.** Tệp này nằm trong `3_Ma_nguon/`; mọi đường dẫn mã nguồn bên dưới tính từ thư mục này.
+> **Bản nộp.** Tệp này nằm trong `MaNguon/`; mọi đường dẫn mã nguồn bên dưới tính từ thư mục này.
 > So với máy chủ của nhóm, bản nộp thiếu ba thứ:
 >
 > - `NodeRED_N21/bi_mat.json`: Dashboard không hỏi mật khẩu; Telegram tắt cho tới khi chạy `cai_telegram.bat`.
@@ -53,8 +53,20 @@ Một lượt vào phòng diễn ra như sau:
 
 ## 2. Cài đặt (một lần mỗi máy)
 
+**Tải mã nguồn.** Mã nguồn có trên GitHub: https://github.com/HoaiNam765/DoAnIot. Nên tải về đường dẫn ngắn, vì Windows giới hạn đường dẫn 260 ký tự:
+
+```powershell
+cd C:\
+git clone https://github.com/HoaiNam765/DoAnIot.git
+cd C:\DoAnIot\MaNguon
+```
+
+Không dùng Git thì bấm **Code → Download ZIP** trên trang GitHub rồi giải nén. Trong repo, mã nguồn nằm ở thư mục `MaNguon`; báo cáo và slide ở `BaoCaoVaSlide`, sơ đồ ở `SoDo`, minh chứng ở `MinhChung`. Các đường dẫn mã nguồn trong hướng dẫn này tính từ thư mục `MaNguon` của repo.
+
 | Cần có | Ghi chú |
 |---|---|
+| Windows 10/11 | Các script chạy là `.bat` và PowerShell |
+| Git | Để tải mã nguồn (hoặc tải ZIP như trên) |
 | Node.js 22 trở lên | Máy chủ đang dùng bản 24 |
 | Python 3.12 | Gõ được lệnh `python` trong PowerShell |
 | VS Code + extension **Wokwi Simulator** | License Wokwi miễn phí 30 ngày. Hết hạn thì `F1` → **Wokwi: Request a New License** (tự đăng nhập). Cần build lại firmware thì cài thêm extension **PlatformIO IDE** |
@@ -71,7 +83,7 @@ Một lượt vào phòng diễn ra như sau:
    - Lần đầu, PlatformIO tải toolchain khoảng 1–2 GB.
    - Giữ nguyên hai dòng `packages_dir` và `cache_dir` trong `platformio.ini`. Thiếu chúng thì Windows báo lỗi đường dẫn quá dài.
 
-   Lệnh tương đương, chạy ở thư mục `3_Ma_nguon`:
+   Lệnh tương đương, chạy ở thư mục `MaNguon`:
 
    ```powershell
    & "$env:USERPROFILE\.platformio\penv\Scripts\pio.exe" run -d Wokwi_N21_VSCode
@@ -99,7 +111,7 @@ Bảo mật:
 
 ### 3.1 Cách nhanh
 
-1. Bấm đúp `chay_he_thong.bat` ở thư mục `3_Ma_nguon`. Script:
+1. Bấm đúp `chay_he_thong.bat` ở thư mục `MaNguon`. Script:
    - mở hai cửa sổ **N21 - NodeRED** và **N21 - Camera**; thành phần nào bị tắt hay lỗi thì tự chạy lại sau 3 giây;
    - chờ Node-RED sẵn sàng (tối đa 90 giây), mở Dashboard, rồi mở VS Code ở thư mục `Wokwi_N21_VSCode`.
 2. Trong VS Code, bấm `F1` → **Wokwi: Start Simulator**. Chạy đúng thì:
@@ -113,7 +125,7 @@ Tắt hệ thống:
 1. Bấm đúp `tat_he_thong.bat`.
 2. Trong VS Code, bấm `F1` → **Wokwi: Stop Simulator**.
 
-Có thể thêm tham số khi chạy. Gõ trong PowerShell, ở thư mục `3_Ma_nguon`:
+Có thể thêm tham số khi chạy. Gõ trong PowerShell, ở thư mục `MaNguon`:
 
 | Lệnh | Tác dụng |
 |---|---|
@@ -167,7 +179,7 @@ Tắt: bấm `Ctrl + C` ở từng cửa sổ.
 | Trang | Địa chỉ | Dùng để |
 |---|---|---|
 | Giám sát cổng | `/dashboard/giam-sat` | Chọn ca, lọc theo ngày (**Hôm nay** / **Bỏ lọc ngày**). Xem trạng thái cổng: sẵn sàng, đang chờ quẹt thẻ, đang kiểm tra thẻ + khuôn mặt, đang mở, đang báo lỗi. Xem sinh viên của ca: đã vào hay chưa, giờ vào |
-| Quản lý thi | `/dashboard/quan-ly` | Sinh viên: **Thêm / sửa sinh viên**, **Xóa sinh viên**, bảng sinh viên. Ca thi: **Tạo ca thi**, **Đặt lại ca demo**, danh sách ca (lọc ngày, trạng thái ca). Đăng ký: **Đăng ký khuôn mặt**, **Đăng ký dự thi** (từng sinh viên, hoặc nhập cả danh sách từ Excel, xem bên dưới) |
+| Quản lý thi | `/dashboard/quan-ly` | Sinh viên: **Thêm / sửa sinh viên**, **Xóa sinh viên**, bảng sinh viên. Ca thi: **Tạo ca thi**, **Đặt lại ca demo**, danh sách ca (lọc ngày, trạng thái ca, nút **Xóa** ca thi, xem bên dưới). Đăng ký: **Đăng ký khuôn mặt**, **Đăng ký dự thi** (từng sinh viên, hoặc nhập cả danh sách từ Excel, xem bên dưới) |
 | Điểm danh theo ca | `/dashboard/diem-danh` | Tìm ca, kể cả ca cũ. Lọc sinh viên Đã vào / Chưa vào, xem giờ vào. Cột **Ảnh nhận diện**: ảnh camera chụp lúc vào và điểm giống (bấm ảnh để xem lớn); người chưa vào thì hiện số lần bị từ chối, lý do và ảnh lần gần nhất |
 | Thiết bị & RFID | `/dashboard/thiet-bi` | Trạng thái `gate01`, `cam01`. Ca hiện tại và sĩ số. Lần quẹt gần nhất, kèm ảnh camera chụp. Nút **Mở cổng từ xa**. Lịch sử 30 lần quẹt gần nhất |
 | Thông tin sinh viên | `/dashboard/sinh-vien` | Hồ sơ: họ tên, MSSV, mã thẻ, đã hay chưa đăng ký mặt, ảnh mẫu. Tìm theo tên, MSSV hoặc mã thẻ |
@@ -211,6 +223,16 @@ Hai tệp có sẵn để chạy thử, nằm trong `demo/` (tạo lại bằng 
 
 - `1_danh_sach_ca_demo.xlsx`: nhập vào ca 1 sau khi đặt lại ca demo. Có 1 sinh viên mới `N21_THU` (thẻ Key Fob, chưa có khuôn mặt) và 2 sinh viên đã có.
 - `2_phong_A105_co_loi.xlsx`: nhập vào một ca phòng A105. Đăng ký N21_03 kèm 2 cảnh báo, và bỏ qua 3 dòng lỗi.
+
+### Xóa ca thi
+
+Ở trang **Quản lý thi**, bảng **Danh sách ca thi** có cột **Thao tác** luôn nằm ở mép phải bảng (cuộn ngang để xem các cột còn lại). Bấm **Xóa** ở dòng của ca cần xóa:
+
+- Trang hỏi lại trước khi xóa, ghi số đăng ký dự thi sẽ bị bỏ. Nếu ca đã có lượt quẹt thẻ, hoặc đang diễn ra (từ 30 phút trước giờ bắt đầu đến hết ca), hộp hỏi cũng ghi rõ.
+- Xóa ca thì xóa luôn các đăng ký dự thi của ca. Lịch sử quẹt thẻ vẫn giữ trong CSDL để đối soát, giống khi xóa sinh viên, nhưng ca không còn ở trang Điểm danh theo ca.
+- Ca còn lượt vào cổng đang chờ xác nhận hoặc đối soát thì không xóa được. Đối soát xong ở trang **Điểm danh theo ca** rồi mới xóa.
+- Mã ca đã xóa không bị dùng lại cho ca mới. Riêng ca demo 1 và 2 sẽ được tạo lại khi bấm **Đặt lại ca demo** hoặc khởi động lại Node-RED.
+- Dashboard không hoàn tác được. Muốn lấy lại ca đã xóa thì tắt hệ thống, chép bản sao lưu trong `NodeRED_N21/sao_luu_csdl/` đè lên `NodeRED_N21/n21.db` (mục 6.7).
 
 ## 5. Thẻ ảo, đèn, LCD và luật giờ
 
@@ -308,7 +330,7 @@ Lượt thử sẽ thêm ca và lượt quẹt vào CSDL. Muốn giữ bản s�
 1. Trước khi thử, tắt hệ thống và chép `NodeRED_N21/n21.db` ra một tệp khác.
 2. Thử xong, tắt hệ thống và chép đè tệp đó trở lại.
 
-Cột **Mã** là mã ca kiểm thử trong báo cáo (T01–T15, V1–V9), xem [Kich_ban_demo_N21.md](../1_Bao_cao_va_slide/Kich_ban_demo_N21.md). Muốn lưu minh chứng thì chụp màn hình vào một thư mục mới trong `../4_Minh_chung/`.
+Cột **Mã** là mã ca kiểm thử trong báo cáo (T01–T15, V1–V9), xem [Kich_ban_demo_N21.md](../BaoCaoVaSlide/Kich_ban_demo_N21.md). Muốn lưu minh chứng thì chụp màn hình vào một thư mục mới trong `../MinhChung/`.
 
 ### 6.1 Chuẩn bị
 
@@ -395,6 +417,7 @@ Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object Command
 | 7 | **Tạo ca thi** mới bắt đầu sau 30 phút. Ở **Đăng ký dự thi**, chọn ca đó, bấm **Tải tệp mẫu**. Điền 2 dòng: MSSV mới `2001230999`, họ tên `Sinh vien Excel`, mã thẻ `04:11:22:33`; và `N21_02`, `Bùi Phụ Nhiên`. Chọn tệp, bấm **Nhập vào ca** | Tạo mới 1, đã có 1, đăng ký mới 2. Thông báo vàng có `2001230999 · Sinh vien Excel (mới)`; bấm vào thì mở trang đăng ký khuôn mặt chọn sẵn sinh viên đó | – |
 | 8 | Nhập lại đúng tệp đó | Không tạo thêm ai; đăng ký mới 0, đã đăng ký từ trước 2 | – |
 | 9 | **Tạo ca thi** mới trùng giờ với ca ở bước 7 (ví dụ bắt đầu sau 45 phút). Ở **Đăng ký dự thi**, chọn ca mới, chọn `N21_02`, bấm **Đăng ký vào ca** | Báo `Không đăng ký được: N21_02 đã có ca … trùng giờ với ca …`, không đăng ký | – |
+| 10 | Ở **Danh sách ca thi**, bấm **Xóa** ở ca của bước 9. Bấm **Hủy** ở hộp hỏi, rồi bấm **Xóa** lần nữa và đồng ý | Bấm Hủy thì ca còn nguyên. Đồng ý thì có thông báo `Đã xóa ca …`, ca biến mất khỏi danh sách và khỏi ô chọn ca ở **Đăng ký dự thi** | – |
 
 ### 6.7 Báo cáo ca qua Telegram, báo cáo CSV, sao lưu
 
@@ -419,7 +442,7 @@ Thời điểm tự động hoá chạy:
 
 1. **Quản lý thi → Xóa sinh viên**: nhập `N21_THU`, và `2001230999` nếu đã thử nhập Excel ở mục 6.6.
 2. Nếu đã chụp mặt cho `N21_THU`: tắt hệ thống, rồi xoá `CameraAI_N21/dataset/N21_THU/` và `CameraAI_N21/embeddings/N21_THU.npy`.
-3. Các ca thử vẫn nằm trong CSDL, vì Dashboard không có nút xoá ca. Muốn trở về bản sạch thì chép lại `n21.db` đã cất lúc đầu, khi hệ thống đang tắt.
+3. Xóa các ca thử bằng nút **Xóa** ở **Quản lý thi → Danh sách ca thi** (mục 4). Lịch sử quẹt thẻ của các ca này vẫn nằm trong CSDL; muốn trở về bản sạch hoàn toàn thì chép lại `n21.db` đã cất lúc đầu, khi hệ thống đang tắt.
 
 ### 6.9 Kiểm thử tự động và đo số liệu
 
@@ -430,7 +453,7 @@ cd NodeRED_N21
 npm test
 ```
 
-Kết quả đúng là dòng `KET QUA: tat ca kiem thu deu dat`. Lệnh chạy 39 kiểm thử Node.js, 13 của camera và 4 của công cụ đo.
+Kết quả đúng là dòng `KET QUA: tat ca kiem thu deu dat`. Lệnh chạy 43 kiểm thử Node.js, 13 của camera và 4 của công cụ đo.
 
 Đo thời gian phản hồi (tuỳ chọn):
 
@@ -473,7 +496,7 @@ Dùng HiveMQ Web Client: https://www.hivemq.com/demos/websocket-client/
 - `7` = WIFI + MQTT + CHO.
 - `147` = WIFI + MQTT + MO + relay.
 
-Đặc tả đầy đủ: [Dac_ta_MQTT_topic_payload.md](../1_Bao_cao_va_slide/Dac_ta_MQTT_topic_payload.md).
+Đặc tả đầy đủ: [Dac_ta_MQTT_topic_payload.md](../BaoCaoVaSlide/Dac_ta_MQTT_topic_payload.md).
 
 ## 8. Xử lý sự cố
 
@@ -505,16 +528,15 @@ Dùng HiveMQ Web Client: https://www.hivemq.com/demos/websocket-client/
 | `NodeRED_N21/bao_cao_ca/`, `NodeRED_N21/sao_luu_csdl/` | Báo cáo CSV cuối ca và bản sao lưu CSDL, sinh ra khi chạy |
 | `CameraAI_N21/` | Camera AI: `camera_ao.py`, mô hình trong `models/`, mẫu mặt trong `dataset/` và `embeddings/` |
 | `Wokwi_N21_VSCode/` | Firmware v7 (`src/main.cpp`, `include/config.h`), mạch `diagram.json`, các bản firmware cũ trong `phien_ban/` |
-| `../1_Bao_cao_va_slide/` | Báo cáo Word, slide, kịch bản demo, đặc tả MQTT |
-| `../2_So_do/` | Sơ đồ kiến trúc, sơ đồ ghép chân, mạch Wokwi, máy trạng thái |
-| `../4_Minh_chung/` | Ảnh, log kiểm thử, video demo |
+| `../BaoCaoVaSlide/` | Báo cáo Word, slide, kịch bản demo, đặc tả MQTT |
+| `../SoDo/` | Sơ đồ kiến trúc, sơ đồ ghép chân, mạch Wokwi, máy trạng thái |
+| `../MinhChung/` | Ảnh, log kiểm thử, video demo |
 
 Tài liệu chi tiết:
 
-- [Kich_ban_demo_N21.md](../1_Bao_cao_va_slide/Kich_ban_demo_N21.md): kịch bản quay video demo, bảng kết quả T01–T15 và V1–V9, cách đo số liệu.
-- [Dac_ta_MQTT_topic_payload.md](../1_Bao_cao_va_slide/Dac_ta_MQTT_topic_payload.md): topic, payload và mã kết quả.
+- [Kich_ban_demo_N21.md](../BaoCaoVaSlide/Kich_ban_demo_N21.md): kịch bản quay video demo, bảng kết quả T01–T15 và V1–V9, cách đo số liệu.
+- [Dac_ta_MQTT_topic_payload.md](../BaoCaoVaSlide/Dac_ta_MQTT_topic_payload.md): topic, payload và mã kết quả.
 - [FIRMWARE.md](Wokwi_N21_VSCode/FIRMWARE.md): các phiên bản firmware, bản đồ hàm, chân GPIO, cách kết nối Wi-Fi.
-- `../5_Huong_dan_cu/`: hướng dẫn cũ (tuần 5–6, camera theo ca), chỉ để tham khảo.
 
 Không đưa lên GitHub các thư mục và tệp sau:
 

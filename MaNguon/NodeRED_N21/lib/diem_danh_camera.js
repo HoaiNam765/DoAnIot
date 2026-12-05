@@ -88,12 +88,19 @@ class DiemDanhCamera {
     }
     event(code,text,extra={}) { this.latest = {id:randomUUID(),code,text,at:localTime(new Date(this.clock())),...extra}; return this.latest }
     async exams(includePast=false) {
-        const rows = await this.all('SELECT c.*,p.ma_cong FROM ca_thi c JOIN phong_thi p ON p.ma_phong=c.ma_phong ORDER BY c.ngay,c.gio_bat_dau,c.ma_ca')
+        // so_dang_ky, so_luot, dang_dien_ra (04/12/2026): trang Danh sách ca thi dùng để hỏi xác nhận trước khi xóa ca
+        const rows = await this.all(`SELECT c.*,p.ma_cong,
+            (SELECT COUNT(*) FROM dang_ky_thi k WHERE k.ma_ca=c.ma_ca) AS so_dang_ky,
+            (SELECT COUNT(*) FROM diem_danh d WHERE d.ma_ca=c.ma_ca) AS so_luot
+            FROM ca_thi c JOIN phong_thi p ON p.ma_phong=c.ma_phong ORDER BY c.ngay,c.gio_bat_dau,c.ma_ca`)
         return rows.filter(c => includePast || stamp(c,'gio_ket_thuc')>this.clock()).map(c => ({...c,
             ...examStatus(c,this.clock()),
-            cho_vao: ['HOP_LE','MUON'].includes(windowFor(c,this.clock())), ly_do: messages[windowFor(c,this.clock())] || ''
+            cho_vao: ['HOP_LE','MUON'].includes(windowFor(c,this.clock())), ly_do: messages[windowFor(c,this.clock())] || '',
+            dang_dien_ra: this.dangDienRa(c)
         }))
     }
+    // Từ lúc cổng bắt đầu nhận sinh viên (30 phút trước giờ bắt đầu) đến khi hết ca
+    dangDienRa(c) { const now=this.clock(); return stamp(c,'gio_bat_dau')-30*60000<=now && now<stamp(c,'gio_ket_thuc') }
     async exam(id) { const rows=await this.all('SELECT c.*,p.ma_cong FROM ca_thi c JOIN phong_thi p ON p.ma_phong=c.ma_phong WHERE c.ma_ca=?',[Number(id)]); if(!rows.length) throw new Error('Không tìm thấy ca thi.'); return rows[0] }
     async registrationExams() {
         return (await this.exams(true)).filter(c=>beforeExamStart(c,this.clock())).map(c=>{
@@ -269,6 +276,35 @@ class DiemDanhCamera {
         } else await this.run('INSERT OR IGNORE INTO dang_ky_thi(ma_ca,mssv) VALUES(?,?)',[c.ma_ca,body.mssv])
         return {ok:true,text:remove?'Đã hủy đăng ký.':'Đã đăng ký sinh viên vào ca thi.'}
     }
+    // Xóa ca thi (04/12/2026): xóa ca và các đăng ký dự thi của ca trong một giao dịch.
+    // Lịch sử quẹt thẻ (diem_danh, camera_vao) vẫn giữ để đối soát, giống "Xóa sinh viên"; mã ca là AUTOINCREMENT nên không bị
+    // dùng lại cho ca mới (riêng ca demo 1, 2 thì nút "Đặt lại ca demo" tự xóa và tạo lại cả lịch sử).
+    // Ca đã có lượt quẹt, hoặc đang trong giờ mở cổng/đang thi, phải gửi xac_nhan: true. Còn lượt chờ đối soát thì không xóa.
+    async deleteExam(body) {
+        const id=Number(body.ma_ca)
+        if(!Number.isInteger(id)||id<=0) throw new Error('Mã ca không hợp lệ.')
+        const c=(await this.all('SELECT * FROM ca_thi WHERE ma_ca=?',[id]))[0]
+        if(!c) throw new Error('Không tìm thấy ca thi.')
+        if(this.session?.ma_ca===id) throw new Error('Camera nhận diện đang mở cho ca này. Hãy tắt camera trước khi xóa ca.')
+        const dem=async(sql)=>(await this.all(sql,[id]))[0].n
+        const cho=await dem("SELECT COUNT(*) AS n FROM camera_vao WHERE ma_ca=? AND trang_thai IN ('DANG_MO','CAN_KIEM_TRA')")
+        if(cho) throw new Error(`Ca ${id} còn ${cho} lượt vào cổng đang chờ xác nhận hoặc đối soát. Đối soát xong ở trang Điểm danh theo ca rồi mới xóa được.`)
+        const soDangKy=await dem('SELECT COUNT(*) AS n FROM dang_ky_thi WHERE ma_ca=?')
+        const soLuot=await dem('SELECT COUNT(*) AS n FROM diem_danh WHERE ma_ca=?')
+        const dangDienRa=this.dangDienRa(c)
+        if((soLuot||dangDienRa)&&body.xac_nhan!==true)
+            throw new Error(`Ca ${id} ${soLuot?`đã có ${soLuot} lượt quẹt thẻ`:'đang trong giờ mở cổng hoặc đang thi'}. Cần xác nhận lần nữa mới xóa.`)
+        await this.exec('BEGIN IMMEDIATE')
+        try {
+            await this.run('DELETE FROM dang_ky_thi WHERE ma_ca=?',[id])
+            await this.run('DELETE FROM ca_thi WHERE ma_ca=?',[id])
+            await this.exec('COMMIT')
+        } catch(e) { await this.exec('ROLLBACK').catch(()=>{}); throw e }
+        const ngay=String(c.ngay).split('-').reverse().join('/')
+        return {ok:true,ma_ca:id,so_dang_ky:soDangKy,so_luot:soLuot,
+            text:`Đã xóa ca ${id} (${c.ten_mon}, ${ngay} ${c.gio_bat_dau}–${c.gio_ket_thuc})`
+                +(soDangKy?`, bỏ ${soDangKy} đăng ký dự thi`:'')+(soLuot?`; ${soLuot} lượt quẹt thẻ vẫn giữ trong lịch sử`:'')+'.'}
+    }
     async reconcile(body) {
         const rows=await this.all("SELECT * FROM camera_vao WHERE ma_ca=? AND mssv=? AND trang_thai='CAN_KIEM_TRA'",[Number(body.ma_ca),body.mssv])
         if(!rows.length) throw new Error('Không có lượt cần đối soát.')
@@ -428,6 +464,7 @@ class DiemDanhCamera {
             if(action==='register') return this.register(body)
             if(action==='unregister') return this.register(body,true)
             if(action==='import-students') return this.importStudents(body)
+            if(action==='delete-exam') return this.deleteExam(body)
             if(action==='reconcile') return this.reconcile(body)
         }
         throw new Error('Yêu cầu không hợp lệ.')

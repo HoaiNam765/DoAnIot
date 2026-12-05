@@ -9,6 +9,13 @@ Cổng thi **chỉ mở khi thẻ RFID hợp lệ và khuôn mặt khớp chủ 
 - Máy chủ là Node-RED + SQLite trên laptop.
 - Giám thị dùng Dashboard trên trình duyệt và nhận cảnh báo qua Telegram.
 
+> **Bản nộp.** Mã nguồn nằm trong thư mục `MaNguon/`; mọi đường dẫn mã nguồn bên dưới tính từ thư mục này.
+> So với máy chủ của nhóm, bản nộp thiếu ba thứ:
+>
+> - `NodeRED_N21/bi_mat.json`: Dashboard không hỏi mật khẩu; Telegram tắt cho tới khi chạy `cai_telegram.bat`.
+> - Mẫu khuôn mặt (`CameraAI_N21/dataset/`, `CameraAI_N21/embeddings/`). CSDL vẫn ghi N21_01–N21_03 đã đăng ký mặt, nhưng camera chưa có mẫu, nên quẹt thẻ của ba bạn này sẽ ra `SAI_NGUOI`. Chụp lại mẫu trước khi thử (mục 6.3).
+> - `node_modules`, `.venv`: `chay_he_thong.bat` tự cài ở lần chạy đầu.
+
 ## Mục lục
 
 1. [Hệ thống gồm những gì](#1-hệ-thống-gồm-những-gì)
@@ -46,8 +53,20 @@ Một lượt vào phòng diễn ra như sau:
 
 ## 2. Cài đặt (một lần mỗi máy)
 
+**Tải mã nguồn.** Mã nguồn có trên GitHub: https://github.com/HoaiNam765/DoAnIot. Nên tải về đường dẫn ngắn, vì Windows giới hạn đường dẫn 260 ký tự:
+
+```powershell
+cd C:\
+git clone https://github.com/HoaiNam765/DoAnIot.git
+cd C:\DoAnIot\MaNguon
+```
+
+Không dùng Git thì bấm **Code → Download ZIP** trên trang GitHub rồi giải nén. Trong repo, mã nguồn nằm ở thư mục `MaNguon`; báo cáo và slide ở `BaoCaoVaSlide`, sơ đồ ở `SoDo`, minh chứng ở `MinhChung`. Các đường dẫn mã nguồn trong hướng dẫn này tính từ thư mục `MaNguon` của repo.
+
 | Cần có | Ghi chú |
 |---|---|
+| Windows 10/11 | Các script chạy là `.bat` và PowerShell |
+| Git | Để tải mã nguồn (hoặc tải ZIP như trên) |
 | Node.js 22 trở lên | Máy chủ đang dùng bản 24 |
 | Python 3.12 | Gõ được lệnh `python` trong PowerShell |
 | VS Code + extension **Wokwi Simulator** | License Wokwi miễn phí 30 ngày. Hết hạn thì `F1` → **Wokwi: Request a New License** (tự đăng nhập). Cần build lại firmware thì cài thêm extension **PlatformIO IDE** |
@@ -64,7 +83,7 @@ Một lượt vào phòng diễn ra như sau:
    - Lần đầu, PlatformIO tải toolchain khoảng 1–2 GB.
    - Giữ nguyên hai dòng `packages_dir` và `cache_dir` trong `platformio.ini`. Thiếu chúng thì Windows báo lỗi đường dẫn quá dài.
 
-   Lệnh tương đương, chạy ở thư mục gốc dự án:
+   Lệnh tương đương, chạy ở thư mục `MaNguon`:
 
    ```powershell
    & "$env:USERPROFILE\.platformio\penv\Scripts\pio.exe" run -d Wokwi_N21_VSCode
@@ -92,7 +111,7 @@ Bảo mật:
 
 ### 3.1 Cách nhanh
 
-1. Bấm đúp `chay_he_thong.bat` ở thư mục gốc dự án. Script:
+1. Bấm đúp `chay_he_thong.bat` ở thư mục `MaNguon`. Script:
    - mở hai cửa sổ **N21 - NodeRED** và **N21 - Camera**; thành phần nào bị tắt hay lỗi thì tự chạy lại sau 3 giây;
    - chờ Node-RED sẵn sàng (tối đa 90 giây), mở Dashboard, rồi mở VS Code ở thư mục `Wokwi_N21_VSCode`.
 2. Trong VS Code, bấm `F1` → **Wokwi: Start Simulator**. Chạy đúng thì:
@@ -106,7 +125,7 @@ Tắt hệ thống:
 1. Bấm đúp `tat_he_thong.bat`.
 2. Trong VS Code, bấm `F1` → **Wokwi: Stop Simulator**.
 
-Có thể thêm tham số khi chạy. Gõ trong PowerShell, ở thư mục gốc dự án:
+Có thể thêm tham số khi chạy. Gõ trong PowerShell, ở thư mục `MaNguon`:
 
 | Lệnh | Tác dụng |
 |---|---|
@@ -223,7 +242,7 @@ Hai tệp có sẵn để chạy thử, nằm trong `demo/` (tạo lại bằng 
 - **Người đi qua cổng**: bấm vào cảm biến PIR → **Simulate motion**.
 - **Tạm dừng mô phỏng**: trong VS Code, bấm `F1` → **Pause Simulation** / **Resume Simulation**. Wokwi web có nút tạm dừng.
 
-| Thẻ (phím) | UID | Sinh viên | Mẫu khuôn mặt |
+| Thẻ (phím) | UID | Sinh viên | Mẫu khuôn mặt (trên máy chủ) |
 |---|---|---|---|
 | Blue (`b`) | `01:02:03:04` | N21_01 – Đặng Hoài Nam | Có (mặt Nam) |
 | Green (`g`) | `11:22:33:44` | N21_02 – Bùi Phụ Nhiên | Có |
@@ -296,7 +315,11 @@ Khi `gate01` hoặc `cam01` mất kết nối, hệ thống cũng gửi cảnh b
 
 ## 6. Chạy thử tay đủ chức năng
 
-Cả lượt mất khoảng 60 phút. Người đứng trước webcam là Nam (mẫu khuôn mặt của N21_01). Nên:
+Cả lượt mất khoảng 60 phút. Người đứng trước webcam là Nam (mẫu khuôn mặt của N21_01).
+
+**Chạy từ bản nộp:** chưa có mẫu khuôn mặt nào. Trước mục 6.2, làm bước 1–2 của mục 6.3 cho N21_01, với người sẽ đứng trước webcam.
+
+Trong lúc thử, nên:
 
 - chia đôi màn hình: VS Code (mạch Wokwi và Serial) bên trái, Dashboard bên phải;
 - mở Telegram trên điện thoại;
@@ -307,7 +330,7 @@ Lượt thử sẽ thêm ca và lượt quẹt vào CSDL. Muốn giữ bản s�
 1. Trước khi thử, tắt hệ thống và chép `NodeRED_N21/n21.db` ra một tệp khác.
 2. Thử xong, tắt hệ thống và chép đè tệp đó trở lại.
 
-Cột **Mã** là mã ca kiểm thử trong báo cáo (T01–T15, V1–V9), xem [Kich_ban_demo_N21.md](Nop_cuoi_N21/Kich_ban_demo_N21.md). Muốn lưu minh chứng thì chụp màn hình vào một thư mục mới trong `Nop_cuoi_N21/minh_chung/`.
+Cột **Mã** là mã ca kiểm thử trong báo cáo (T01–T15, V1–V9), xem [Kich_ban_demo_N21.md](BaoCaoVaSlide/Kich_ban_demo_N21.md). Muốn lưu minh chứng thì chụp màn hình vào một thư mục mới trong `MinhChung/`.
 
 ### 6.1 Chuẩn bị
 
@@ -345,7 +368,7 @@ Sau bước 3, còn khoảng 40 phút quẹt hợp lệ cho ca 1: 25 phút trư�
 | 3 | **Thông tin sinh viên**: tìm `N21_THU` | Khuôn mặt "Đã đăng ký", có ảnh mẫu | – |
 | 4 | Người vừa đăng ký nhìn webcam, quẹt **Key Fob** | `MOI VAO` / `SINH VIEN THU`, cổng mở | T09 |
 
-Không chụp lại mẫu của N21_01, N21_02, N21_03, vì mẫu cũ sẽ bị ghi đè. Nếu dùng mặt Nam cho `N21_THU` thì thử xong phải xoá (mục 6.8): mỗi người chỉ nên có mẫu mặt dưới một MSSV.
+Trên máy chủ, không chụp lại mẫu của N21_01, N21_02, N21_03, vì mẫu cũ sẽ bị ghi đè. Bản nộp chưa có mẫu nào nên phải chụp. Nếu dùng mặt Nam cho `N21_THU` thì thử xong phải xoá (mục 6.8): mỗi người chỉ nên có mẫu mặt dưới một MSSV.
 
 ### 6.4 Điều khiển từ xa và phần cứng v7
 
@@ -473,7 +496,7 @@ Dùng HiveMQ Web Client: https://www.hivemq.com/demos/websocket-client/
 - `7` = WIFI + MQTT + CHO.
 - `147` = WIFI + MQTT + MO + relay.
 
-Đặc tả đầy đủ: [Dac_ta_MQTT_topic_payload.md](Nop_cuoi_N21/Dac_ta_MQTT_topic_payload.md).
+Đặc tả đầy đủ: [Dac_ta_MQTT_topic_payload.md](BaoCaoVaSlide/Dac_ta_MQTT_topic_payload.md).
 
 ## 8. Xử lý sự cố
 
@@ -505,14 +528,15 @@ Dùng HiveMQ Web Client: https://www.hivemq.com/demos/websocket-client/
 | `NodeRED_N21/bao_cao_ca/`, `NodeRED_N21/sao_luu_csdl/` | Báo cáo CSV cuối ca và bản sao lưu CSDL, sinh ra khi chạy |
 | `CameraAI_N21/` | Camera AI: `camera_ao.py`, mô hình trong `models/`, mẫu mặt trong `dataset/` và `embeddings/` |
 | `Wokwi_N21_VSCode/` | Firmware v7 (`src/main.cpp`, `include/config.h`), mạch `diagram.json`, các bản firmware cũ trong `phien_ban/` |
-| `Nop_cuoi_N21/` | Báo cáo Word, slide, video demo, minh chứng |
+| `BaoCaoVaSlide/` | Báo cáo Word, slide, kịch bản demo, đặc tả MQTT |
+| `SoDo/` | Sơ đồ kiến trúc, sơ đồ ghép chân, mạch Wokwi, máy trạng thái |
+| `MinhChung/` | Ảnh, log kiểm thử, video demo |
 
 Tài liệu chi tiết:
 
-- [Kich_ban_demo_N21.md](Nop_cuoi_N21/Kich_ban_demo_N21.md): kịch bản quay video demo, bảng kết quả T01–T15 và V1–V9, cách đo số liệu.
-- [Dac_ta_MQTT_topic_payload.md](Nop_cuoi_N21/Dac_ta_MQTT_topic_payload.md): topic, payload và mã kết quả.
+- [Kich_ban_demo_N21.md](BaoCaoVaSlide/Kich_ban_demo_N21.md): kịch bản quay video demo, bảng kết quả T01–T15 và V1–V9, cách đo số liệu.
+- [Dac_ta_MQTT_topic_payload.md](BaoCaoVaSlide/Dac_ta_MQTT_topic_payload.md): topic, payload và mã kết quả.
 - [FIRMWARE.md](Wokwi_N21_VSCode/FIRMWARE.md): các phiên bản firmware, bản đồ hàm, chân GPIO, cách kết nối Wi-Fi.
-- `HUONG_DAN_W5_W6.md`, `HUONG_DAN_CAMERA_THEO_CA.md`: hướng dẫn cũ, chỉ để tham khảo.
 
 Không đưa lên GitHub các thư mục và tệp sau:
 
