@@ -1,5 +1,6 @@
 # Link project nhóm đã nhờ google studio deploy:
-      https://ais-dev-5v5h6x3hw5b2ml43gx6snn-111064686312.asia-southeast1.run.app/
+      username: giamthi password: 12345678
+     https://n21-cong-thi.onrender.com/dashboard)](https://n21-cong-thi.onrender.com/dashboard/giam-sat
 
 # Cổng thi RFID + Camera AI – nhóm N21
 
